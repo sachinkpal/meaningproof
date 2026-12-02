@@ -29,7 +29,7 @@ An architecture change (new crate, new boundary, language or format change) addi
 
 A pull request into `main` MUST have these green before merge:
 
-- `CI success` (aggregates formatting, clippy, rustdoc, tests on Linux and macOS, minimum supported Rust version, DCO).
+- `CI success` (aggregates formatting, clippy, rustdoc, tests on Linux, minimum supported Rust version, DCO). The macOS test is not part of it; see decision D-06 in the [risk register](SECURITY_RISK_REGISTER.md).
 - The security jobs (`cargo-audit`, `cargo-deny`) and `Dependency review`.
 - `CodeQL`, once its behavior on fork pull requests is verified.
 

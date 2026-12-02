@@ -30,6 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `NOTICE` with the copyright notice; conduct reporting route in CODE_OF_CONDUCT.md.
 
 ### Changed
+- CI: the macOS test no longer runs on pull requests or in the required `CI success` check; it runs on every push to `main`, weekly and on demand (reason: GitHub-hosted macOS runner capacity, decision D-06). `ci.yml` gained `schedule` and `workflow_dispatch` triggers.
 - Workspace crates are marked `publish = false` (no package publication is authorized). `deny.toml` allows workspace path dependencies without a version requirement (`allow-wildcard-paths`, which cargo-deny applies only to non-publishable crates), and two license allowances that cargo-deny reported as not encountered were removed. Wildcard requirements on registry dependencies stay denied.
 - Aggregation precedence is now FAIL, ERROR, INDETERMINATE, PASS (previously ERROR outranked FAIL). Reports gain `disclosure` and `summary`. Exit codes are unchanged.
 - Reports are redacted by default; `--include-values` discloses source, expected and target values.

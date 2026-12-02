@@ -31,10 +31,10 @@ This is the single authoritative record of every technology decision. Update it 
 
 | Workflow | Trigger | Jobs | Status |
 |---|---|---|---|
-| `ci.yml` | Push and pull request to `main` | fmt, clippy, test (ubuntu, macos), msrv, dco, ci-success | Written; not yet run on GitHub |
-| `security.yml` | Push, PR, weekly schedule | cargo-audit, cargo-deny, dependency-review | Written; not yet run on GitHub |
-| `codeql.yml` | Push, PR, weekly | CodeQL rust | Written; not yet run on GitHub |
-| `release.yml` | Tag `v*` | version-check, test, build (linux, macos), attest, draft-release | Written; not yet run on GitHub |
+| `ci.yml` | Pull request, push to `main`, weekly schedule, manual | fmt, clippy, rustdoc, test (ubuntu), test (macos: push, schedule and manual only), msrv, dco (pull requests), ci-success (does not include macos) | Run on GitHub |
+| `security.yml` | Push, PR, weekly schedule, manual | cargo-audit, cargo-deny, dependency-review (pull requests) | Run on GitHub |
+| `codeql.yml` | Push, PR, weekly | CodeQL rust | Run on GitHub; fork pull request behavior unverified |
+| `release.yml` | Tag `v*` | version-check, test, build (linux, macos), attest, draft-release | Written; never run |
 
 Workflow token permissions and other repository settings: see [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md) and the [CI/CD audit](../security/CI_CD_FORENSIC_AUDIT.md).
 
