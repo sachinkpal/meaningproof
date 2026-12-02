@@ -82,40 +82,6 @@ The current `CODEOWNERS` already lists these paths with a `*` catch-all. The onl
 
 The project's commit format is `<Action> <specific subject>` without a trailing period ([CONTRIBUTING.md](../../CONTRIBUTING.md)). With squash merge the pull request title becomes the commit message, so pull request titles follow the same format. The change category (`feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `security`, `build`, `ci`, `chore`) is recorded as a checkbox in the template and as a label, not as a title prefix. Adopting Conventional Commit prefixes instead is a Class G decision; if chosen, `CONTRIBUTING.md` and the template change together. Documentation-only pull requests (Class A) need only the short form of the template and the required checks.
 
-## Proposed pull request template
+## Pull request template
 
-Proposal for `.github/PULL_REQUEST_TEMPLATE.md` after approval (Class F). It extends the current template with the questions every pull request must answer; sections marked "Class A: skip" can be left out for documentation-only changes.
-
-```markdown
-## Problem and reason
-What problem does this solve, and why is the change necessary? Link the issue.
-
-## Class and category
-Class (A to G, see docs/security/PR_GOVERNANCE_POLICY.md): 
-Category: feat / fix / docs / test / refactor / perf / security / build / ci / chore
-
-## Affected files and components
-
-## Impact declarations (Class A: skip)
-- Protocol or format behavior affected? yes / no
-- Semantic verification affected (outcomes, aggregation, reason or error codes, exit codes, decimal or JSON handling)? yes / no
-- Security impact (inputs, limits, disclosure, workflows, permissions)? none / describe
-- Architecture impact (new crate, boundary, dependency direction)? none / describe
-- New or changed dependency or action? no / yes, with reason, license, advisories
-- Backward compatibility or breaking change? none / describe and add a CHANGELOG entry
-
-## Tests and regression risk (Class A: skip)
-Tests added or changed; where expected results come from (rule or document cited); regression risks.
-
-## Documentation
-Documents updated, or why none is needed.
-
-## Verification performed
-Commands run and results. State what you did not run.
-
-## Declarations
-- [ ] Every commit has `Signed-off-by` (DCO)
-- [ ] No secrets, personal data, customer data or confidential material
-- [ ] No existing test or fixture expectation was weakened or changed without a written justification
-- [ ] I have the right to contribute this under Apache-2.0
-```
+The template is `.github/PULL_REQUEST_TEMPLATE.md` and is the only copy. It asks for: the problem and reason; class and category; affected files and components; declarations on protocol, semantic, security and architecture impact, dependencies and compatibility; tests, regression risk and where expected results come from; documentation; verification performed; and the sign-off, data and licensing declarations. Documentation-only pull requests (Class A) skip the impact and test sections. Changing the template is a Class F change.

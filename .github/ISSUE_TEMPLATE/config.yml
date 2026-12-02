@@ -3,6 +3,3 @@ contact_links:
   - name: Report a security vulnerability
     url: https://github.com/sachinkpal/meaningproof/security/advisories/new
     about: Report privately. Do not open a public issue for security problems.
-  - name: Ask a question or discuss an idea
-    url: https://github.com/sachinkpal/meaningproof/discussions
-    about: Use Discussions for questions, ideas and research conversations (enabled by the maintainer).
