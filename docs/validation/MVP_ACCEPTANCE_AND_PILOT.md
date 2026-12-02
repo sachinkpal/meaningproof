@@ -15,7 +15,7 @@ Wedge: supply-chain product data transformation (founder decision, 2026-12-02). 
 | A7 | Default reports contain no input-derived values for any fixture | `redaction` suite | Passed |
 | A8 | Exit codes map to outcomes; usage and I/O errors are distinct | `meaningproof-cli` tests (5) | Passed |
 | A9 | No unwrap, expect or panic in non-test code; no unsafe; clippy and rustfmt clean | `cargo clippy --all-targets -- -D warnings`, `cargo fmt --check` | Passed |
-| A10 | Declared MSRV builds and passes tests | `cargo +1.88.0 test --locked` | Passed (55 tests) |
+| A10 | Declared MSRV builds and passes tests | `cargo +1.88.0 test --locked` | Passed (55 tests when run on 2026-12-02; the CI job for the minimum supported version runs the current suite) |
 
 Not covered: fuzzing (property tests only), performance, real data, other operating systems, batch execution, record matching, non-JSON input.
 

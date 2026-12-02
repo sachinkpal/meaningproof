@@ -1,31 +1,29 @@
 # Roadmap
 
-Direction: validate the problem and a small verifier before building a protocol ecosystem.
+Direction: show that the problem is real and that a small verifier addresses it, before building a protocol ecosystem. Nothing below is a commitment or a date.
 
-## Done (unreleased)
+## Done
 
-- Initial wedge selected: supply-chain product data (founder decision). Aggregation policy, default redaction and MSRV fixed; SQL and dbt-audit-helper comparison executed on synthetic data.
+- A local, deterministic Rust verifier and CLI for identity, monetary and quantity rules, with exact decimals and explicit PASS, FAIL, INDETERMINATE and ERROR outcomes. See [contract and report format](design/MVP_CONTRACT_AND_REPORT.md).
+- Reports omit input values by default.
+- Synthetic supply-chain and finance examples, and tests that pin behavior, code spellings and report format.
+- A comparison with hand-written SQL and dbt-audit-helper on synthetic data. See [comparison](validation/COMPETITIVE_MATRIX.md).
+- Public repository with a protected `main`, required checks (tests, dependency advisory, license and dependency-review checks) and documented governance. See [pull request governance](security/PR_GOVERNANCE_POLICY.md).
 
-- Rust MVP verifier for identity, monetary and quantity rules; finance examples; tests. See [MVP design](design/MVP_CONTRACT_AND_REPORT.md).
-- Competitive capability matrix (partly executed, partly documentation review). See [validation](validation/COMPETITIVE_MATRIX.md).
+## Now: validate
 
-## Public alpha preparation (local, uncommitted)
+1. Independent review of the rule semantics and of the expected results in the tests. Until then every rule, test and expectation comes from one author.
+2. Public test cases from outside contributors: [testing program](community/TESTING_PROGRAM.md).
+3. Conversations with people who move product data between systems, and one pilot on sanitized real record pairs with a partner's consent. Method and decision criteria: [acceptance and pilot](validation/MVP_ACCEPTANCE_AND_PILOT.md).
 
-Repository governance, security and CI workflows are written but have not run on GitHub. Publication requires explicit owner approval and the GitHub settings in [governance/GITHUB_SETTINGS_CHECKLIST.md](governance/GITHUB_SETTINGS_CHECKLIST.md).
+## Later, only if validation supports it
 
-## Next (validation)
+These are designs or ideas. None is implemented.
 
-1. Interviews with 8 to 10 supply-chain practitioners using the [interview guide](validation/INTERVIEW_GUIDE.md) and [findings template](validation/INTERVIEW_FINDINGS_TEMPLATE.md).
-2. One ERP-to-PIM pilot on sanitized real record pairs with a partner's consent (needs a driver script and a JSON conversion agreed with the partner).
-3. Decide against the [continue, refine, pivot and stop criteria](validation/MVP_ACCEPTANCE_AND_PILOT.md).
-4. Independent review of rule semantics and expected outcomes.
+1. A written specification of the contract and report formats, with JSON Schema and test vectors that do not depend on the Rust code.
+2. A decision on units: an established registry such as UCUM, or factors declared in the contract. Handling of ISO 4217 currency codes.
+3. Fingerprints and a portable proof format, evaluating in-toto and SCITT before defining anything new.
+4. An independent verifier in another language, checked against the shared test vectors.
+5. Optional anchoring of proofs.
 
-## Planned only if validation supports it
-
-4. Decide the unit strategy (established UCUM implementation versus declared factors) and ISO 4217 handling.
-5. Fingerprints and a portable proof format, evaluating in-toto and SCITT before defining anything new.
-6. Published protocol specification, conformance vectors and runner.
-7. Independent TypeScript verifier validated against shared vectors.
-8. Merkle construction and optional anchoring.
-
-No item in the second list is implemented.
+Research, not planned work: [AI semantic verification](research/AI_SEMANTIC_VERIFICATION.md).

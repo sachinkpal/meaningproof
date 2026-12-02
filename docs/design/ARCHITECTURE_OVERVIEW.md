@@ -23,6 +23,7 @@ Dependencies point inward: the core does no I/O, reads no clock and uses no rand
 | `decimal` | Exact decimal literals, minor-unit conversion, rounding policies |
 | `contract` | The only definition of the contract structure and its validation |
 | `evaluate/` | One module per rule kind (`identity`, `monetary`, `quantity`) plus shared `presence` (absent, null, value) semantics |
+| `error` | Stable error codes and the error record for failures that stop verification before any rule runs |
 | `outcome` | PASS, FAIL, INDETERMINATE, ERROR and the aggregation precedence |
 | `report` | Report structure, disclosure (redacted or full), deterministic serialization |
 | `verify` | Orchestration: contract, inputs, rules, report |

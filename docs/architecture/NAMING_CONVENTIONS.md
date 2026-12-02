@@ -63,26 +63,7 @@ Error codes (`ErrorCode`) identify failures that stop verification before any ru
 | `ErrorCode` | `SCREAMING_SNAKE_CASE` JSON, `PascalCase` Rust | Stable; removing or renaming a code is a breaking change |
 | `ReasonCode` | `SCREAMING_SNAKE_CASE` JSON, `PascalCase` Rust | Stable; same policy |
 
-Categorization of current error codes:
-
-| Category | Codes |
-|---|---|
-| Input boundary | `INPUT_TOO_LARGE`, `INVALID_ENCODING`, `INVALID_JSON`, `DUPLICATE_KEY`, `NESTING_TOO_DEEP`, `UNSUPPORTED_NUMBER` |
-| Contract structure | `INVALID_CONTRACT`, `UNSUPPORTED_CONTRACT_VERSION` |
-
-Categorization of current reason codes:
-
-| Category | Codes |
-|---|---|
-| Success | `OK` |
-| Value mismatch | `VALUE_MISMATCH`, `SIGN_CHANGE` |
-| Currency | `CURRENCY_MISMATCH`, `CURRENCY_MISSING` |
-| Unit | `UNIT_MISMATCH` |
-| Presence | `REQUIRED_VALUE_ABSENT`, `TARGET_VALUE_ABSENT`, `TARGET_VALUE_UNEXPECTED`, `NULL_MISMATCH`, `NULL_NOT_ALLOWED` |
-| Value handling | `MALFORMED_VALUE` (unusable value, including more than 28 digits), `NUMERIC_OVERFLOW` (conversion overflows the decimal range) |
-| Engine | `UNSUPPORTED_RULE` |
-
-New codes must be added to this table and to `CHANGELOG.md`. Do not reuse a code for a different meaning.
+The registry of codes (names, outcomes and meanings) is in [MVP_CONTRACT_AND_REPORT.md](../design/MVP_CONTRACT_AND_REPORT.md#reason-codes); this document defines only the naming rule. A new code needs a registry entry there, a changelog entry, and an update to `crates/meaningproof-core/tests/report_format.rs`, which pins the spellings. A code keeps its meaning for ever; do not reuse a code for something else.
 
 ## 5. CLI naming
 

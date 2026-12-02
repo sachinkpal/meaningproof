@@ -6,9 +6,9 @@ Status: Designed. No release, tag or package exists, and the release workflow ha
 
 Only the founder creates tags, approves the `release` environment and publishes a release ([GOVERNANCE.md](../../GOVERNANCE.md)). A tag, release, package publication or visibility change without explicit authorization in the current conversation or issue is not permitted ([docs/GOVERNANCE.md](../GOVERNANCE.md)). Untrusted contributors cannot start the release workflow: it triggers only on a pushed version tag, and pushing a tag requires write access, which external contributors do not have. Today this holds because the founder is the only collaborator; it is not yet backed by a tag ruleset.
 
-## Preconditions (not yet met)
+## Preconditions
 
-An official release MUST NOT be made until all of the following are verified and recorded:
+An official release MUST NOT be made until all of the following are verified and recorded. Status on 2026-12-02: items 1, 2, 4 and 6 are not met; item 3 is met for CI, cargo-audit, cargo-deny and CodeQL on `main` (it must be re-verified on the commit to be tagged); item 5 is met (`crates/meaningproof-core/tests/report_format.rs`).
 
 1. The `release` environment exists with the founder as required reviewer and deployment limited to `v*` tags (audit R-04).
 2. A tag ruleset restricts creation, update and deletion of `v*` tags to the founder (R-05).

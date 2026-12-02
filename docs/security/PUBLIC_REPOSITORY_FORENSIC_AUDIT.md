@@ -2,7 +2,7 @@
 
 **PUBLIC REPOSITORY: SECURITY GAPS FOUND**
 
-Audit date 2026-12-02, repository `sachinkpal/meaningproof` (public since 2026-12-02), audited head `7b6c3be`. This is the entry point to the audit set. Detailed CI/CD findings are in the [CI/CD audit](CI_CD_FORENSIC_AUDIT.md); open findings with priorities are in the [risk register](SECURITY_RISK_REGISTER.md); policies are in the [PR governance policy](PR_GOVERNANCE_POLICY.md), [contribution security standard](CONTRIBUTION_SECURITY_STANDARD.md) and [release security policy](RELEASE_SECURITY_POLICY.md). Settings stay in [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md).
+Audit date 2026-12-02, repository `sachinkpal/meaningproof` (public since 2026-12-02), audited head `7b6c3be`. This is the entry point to the audit set. It is a snapshot taken at the audited head: the current state of each finding is in the remediation log of the [risk register](SECURITY_RISK_REGISTER.md). Detailed CI/CD findings are in the [CI/CD audit](CI_CD_FORENSIC_AUDIT.md); open findings with priorities are in the [risk register](SECURITY_RISK_REGISTER.md); policies are in the [PR governance policy](PR_GOVERNANCE_POLICY.md), [contribution security standard](CONTRIBUTION_SECURITY_STANDARD.md) and [release security policy](RELEASE_SECURITY_POLICY.md). Settings stay in [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md).
 
 Evidence labels: [RAN] command executed in this audit; [API] GitHub API read; [FILE] repository file; [NV] not verified; MANUAL = requires the founder to verify in the GitHub web interface. Recommendations are proposals; nothing was implemented, committed or pushed for this audit.
 
@@ -83,7 +83,7 @@ Details and evidence: [CI/CD audit section 4](CI_CD_FORENSIC_AUDIT.md). Summary 
 
 | Statement | Verdict |
 |---|---|
-| README "CI has not run yet" | Out of date: the CI workflow completed successfully on `7b6c3be` [API]. Not yet corrected; proposed change in plan step S-12 |
+| README "CI has not run yet" | Out of date: the CI workflow completed successfully on `7b6c3be` [API]. Corrected on 2026-12-02 in a later pull request |
 | README status table and limits | Consistent with code [FILE, RAN] |
 | Settings checklist "not verified" for most items | Consistent: verified items are listed with date |
 | Release policy "workflow has not been run" | Correct [API: no tag, no release run] |

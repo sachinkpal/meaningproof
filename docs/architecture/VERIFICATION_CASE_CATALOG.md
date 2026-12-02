@@ -113,7 +113,7 @@ AI cases must not be presented as implemented. The deterministic core cannot eva
 | Case ID | Scenario | Expected result | Test | Status |
 |---|---|---|---|---|
 | FMT-001 | Format identifiers and versions: `meaningproof.semantic-contract` 0.1.0, `meaningproof.verification-report` 0.1.0 | Constants equal the documented values | `report_format.rs::format_identifiers_and_versions_are_pinned` | IMPLEMENTED |
-| FMT-002 | Spelling of every outcome, reason code and error code | Equal to `NAMING_CONVENTIONS.md`; adding a variant without updating the test does not compile | `report_format.rs::outcome_and_code_spellings_are_stable` | IMPLEMENTED |
+| FMT-002 | Spelling of every outcome, reason code and error code | Equal to the registry in `MVP_CONTRACT_AND_REPORT.md`; adding a variant without updating the test does not compile | `report_format.rs::outcome_and_code_spellings_are_stable` | IMPLEMENTED |
 | FMT-003 | Field order of the report and of a result, redacted and full | As listed in `MVP_CONTRACT_AND_REPORT.md`; omitted fields absent in redacted mode | `report_format.rs::field_order_is_fixed_in_both_disclosure_modes` | IMPLEMENTED |
 | FMT-004 | Shape of a PASS, FAIL, INDETERMINATE, rule-level ERROR and input-level ERROR report | Documented fields and codes | `report_format.rs::each_headline_outcome_has_the_documented_shape` | IMPLEMENTED |
 

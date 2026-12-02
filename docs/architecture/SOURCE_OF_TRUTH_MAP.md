@@ -10,7 +10,7 @@ One authoritative document per topic. Link to it; do not duplicate its content. 
 | Technology stack and dependency register | `docs/architecture/TECHNOLOGY_STACK.md` | Anywhere else; always link here |
 | Naming conventions | `docs/architecture/NAMING_CONVENTIONS.md` | CONTRIBUTING (reference only); link here |
 | Architecture decision records | `docs/architecture/decisions/ADR-*.md` | Summarized in ARCHITECTURE_OVERVIEW; never duplicated |
-| Contract and report format specification | `docs/design/MVP_CONTRACT_AND_REPORT.md` | README (summary); link here |
+| Contract and report format specification, including the registry of reason and error codes | `docs/design/MVP_CONTRACT_AND_REPORT.md` | README (summary); naming conventions only define the spelling rule and link here |
 | Use-case taxonomy | `docs/research/USE_CASE_CATALOG.md` | SUPPLY_CHAIN_USE_CASE covers only SC domain in depth |
 | Supply-chain domain detail | `docs/validation/SUPPLY_CHAIN_USE_CASE.md` | Extends USE_CASE_CATALOG for SC domain |
 | Verification case catalogue | `docs/architecture/VERIFICATION_CASE_CATALOG.md` | Tests are the executable versions; this is the human-readable catalogue |

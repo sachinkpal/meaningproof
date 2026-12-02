@@ -2,7 +2,7 @@
 //! outcomes and codes, field order, and the presence semantics of each rule.
 //!
 //! Expected values are written from `docs/design/MVP_CONTRACT_AND_REPORT.md`
-//! and `docs/architecture/NAMING_CONVENTIONS.md`, not copied from tool output.
+//! (formats and the reason and error code registry), not copied from tool output.
 //! Changing any expectation here is a Class D change (see
 //! `docs/security/PR_GOVERNANCE_POLICY.md`) and needs a written justification,
 //! a changelog entry and, for identifiers and versions, a version decision.
@@ -98,8 +98,8 @@ fn serialized<T: serde::Serialize>(value: T) -> String {
 }
 
 // The exhaustive matches above stop compiling when a variant is added, so a
-// new code cannot be introduced without updating this file and the naming
-// conventions document.
+// new code cannot be introduced without updating this file and the code
+// registry in the format document.
 #[test]
 fn outcome_and_code_spellings_are_stable() {
     for o in [

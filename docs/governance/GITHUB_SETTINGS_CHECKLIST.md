@@ -42,7 +42,7 @@ CODEOWNERS (`.github/CODEOWNERS`) requests review automatically; it becomes mand
 - Item 16 (partly): the ruleset allows squash merge only for pull requests into `main`. "Delete head branches after merge" was enabled on 2026-12-02 (read back through the API: `delete_branch_on_merge: true`). The repository-level merge-commit and rebase options are unchanged.
 - Item 19: labels `needs-triage`, `protocol` and `test-case` created on 2026-12-02; every label named in `.github/ISSUE_TEMPLATE/*.yml` now exists (checked through the API).
 - Item 20: the Discussions contact link was removed from `.github/ISSUE_TEMPLATE/config.yml` instead of enabling Discussions (Discussions remain disabled).
-- Items 6, 7, 10, 14, 18, 21, 22: confirmed not configured or not matching the recommendation (no ruleset, no branch protection, 0 tags, 0 environments, allowed actions "all", code scanning default setup not configured, merge commits allowed). See [the audit](../security/CI_CD_FORENSIC_AUDIT.md).
+- Items 6, 7, 10, 14, 18, 21, 22: confirmed not configured or not matching the recommendation (no tag ruleset, 0 tags, 0 environments, allowed actions "all", code scanning default setup not configured, merge commits allowed at repository level). See [the audit](../security/CI_CD_FORENSIC_AUDIT.md).
 
 Not verified: the other items. No workflow run result could be read through the API on 2026-12-02.
 

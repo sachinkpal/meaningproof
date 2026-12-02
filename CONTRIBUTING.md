@@ -1,62 +1,61 @@
 # Contributing
 
-MeaningProof is an experimental public alpha with one maintainer. Contributions are welcome, including criticism of its claims and design. Be aware that the project has no external users yet and that normative behavior is still changing.
+MeaningProof is an experimental public alpha with one maintainer. Contributions are welcome, including criticism of its claims, rules and tests. The project has no known external users, and normative behavior can still change.
 
-Read [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first.
+Please read [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CONDUCT.md) first.
 
-## Ways to take part
+## Ways to help
 
-| Area | Examples | Where it is described |
-|---|---|---|
-| A. Core development | Bug fixes, error handling, performance measurements | Issues labelled `core` |
-| B. Open testing and conformance | Test cases, adversarial inputs, expected-outcome review | [docs/community/TESTING_PROGRAM.md](docs/community/TESTING_PROGRAM.md) |
-| C. Semantic protocol research | Rule semantics, standards analysis, format proposals | Protocol proposals |
-| D. Supply-chain domain research | Real-world product data issues, mappings, unit practice | [docs/validation/SUPPLY_CHAIN_USE_CASE.md](docs/validation/SUPPLY_CHAIN_USE_CASE.md) |
-| E. AI semantic verification research | Research notes and evaluation designs; no implementation yet | [docs/research/AI_SEMANTIC_VERIFICATION.md](docs/research/AI_SEMANTIC_VERIFICATION.md) |
+| Area | Examples |
+|---|---|
+| Core development | Bug fixes, better errors, performance measurements |
+| Testing | Test cases, adversarial inputs, review of expected results ([testing program](docs/community/TESTING_PROGRAM.md)) |
+| Rules and format | Rule semantics, standards analysis, format proposals |
+| Supply-chain research | Real product-data problems, unit practice, mappings ([scope](docs/validation/SUPPLY_CHAIN_USE_CASE.md)) |
+| AI verification research | Notes and evaluation designs only; no AI component exists ([scope](docs/research/AI_SEMANTIC_VERIFICATION.md)) |
 
-Details and boundaries are in [docs/community/COMMUNITY_GUIDE.md](docs/community/COMMUNITY_GUIDE.md).
+More detail: [community guide](docs/community/COMMUNITY_GUIDE.md).
+
+## Before you write code
+
+Search the existing issues. For anything larger than a small fix, open an issue first so the scope can be agreed.
+
+A change to behavior needs an accepted issue or protocol proposal before the pull request. Behavior means outcomes, exit codes, reason or error codes, report fields, the contract format, and rule semantics. Such changes also need tests, updated documentation and a changelog entry.
 
 ## Workflow
 
-1. Search existing issues. Open one (bug, feature, protocol proposal or test case) before substantial work, so scope can be agreed.
-2. Fork the repository and create a branch from `main`.
-3. Make a focused change with tests. Keep documentation accurate: do not describe planned work as implemented.
-4. Run locally: `cargo fmt --all --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked`. The minimum supported Rust version is stated in `Cargo.toml`.
-5. Commit with a sign-off: `git commit -s`. Each commit needs a `Signed-off-by: Name <email>` line.
-6. Open a pull request against `main` and complete the template. Automated checks run; code owners review.
-7. A maintainer merges after required checks pass and the required approval is given. Contributors never merge or release their own changes to protected branches.
+1. Fork the repository and create a branch from `main`, named `<type>/<short-subject>` (for example `fix/duplicate-key-message`). Types: `fix`, `feat`, `docs`, `test`, `ci`, `deps`.
+2. Make one focused change, with tests. Do not describe planned work as implemented.
+3. Run locally:
+   ```sh
+   cargo fmt --all --check
+   cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+   cargo test --locked --workspace --all-features
+   ```
+4. Commit with a sign-off: `git commit -s`.
+5. Open a pull request against `main` and complete the template.
+6. The maintainer reviews. `main` accepts only pull requests that pass the required checks. Contributors never merge or release their own changes.
 
-Do not push to `main` and do not open pull requests from privileged workflows. The `main` branch is intended to accept changes only through pull requests (a repository setting, see the governance document).
+How pull requests are classified and who must approve each class: [pull request governance](docs/security/PR_GOVERNANCE_POLICY.md). What contributors and reviewers must check: [contribution security standard](docs/security/CONTRIBUTION_SECURITY_STANDARD.md).
 
-## Sign-off (Developer Certificate of Origin)
+## Sign-off
 
-By adding `Signed-off-by`, you certify the [Developer Certificate of Origin 1.1](https://developercertificate.org/): you wrote the change or have the right to submit it under the project license. The project does not require a Contributor License Agreement. The sign-off records your statement; it does not verify your identity. Signed commits (GPG or SSH) are welcome but not required.
+Each commit needs a `Signed-off-by: Name <email>` line. It certifies the [Developer Certificate of Origin 1.1](https://developercertificate.org/): you wrote the change or have the right to submit it under the project license. There is no Contributor License Agreement. A sign-off records your statement; it does not verify your identity. Signed commits (GPG or SSH) are welcome and not required.
 
-Contributions are licensed under the Apache License 2.0. Contributors keep their copyright. Use of automated code generation tools is allowed if you review the result, understand it, and can certify the sign-off yourself.
+Contributions are licensed under the Apache License 2.0, and you keep your copyright. Automated code generation tools are allowed if you have reviewed the result, understand it, and can make the sign-off statement yourself.
 
 ## Rules for changes
 
-- No unreviewed changes to normative behavior. Changes to outcomes, exit codes, reason codes, report fields, contract format or rule semantics need an accepted issue or protocol proposal, tests and documentation.
-- No duplicate specifications, schemas, fixtures or competing documents for the same topic. Extend the existing one.
-- Expected test results must come from written rules or independent sources, not from running the tool and copying the output.
-- No real customer data, personal data, secrets or confidential material anywhere in the repository, including tests and examples.
+- Expected results in tests come from the written rules or an independent source, never from running the tool and copying its output. Do not weaken or delete a test to make a change pass.
+- One document per topic. Extend the existing one instead of adding a competing copy.
+- No real customer data, personal data, secrets or confidential material anywhere, including tests and examples.
 - Keep dependencies minimal. A new dependency needs a stated reason, a license and advisory check, and a lockfile update.
-- Be precise about status: Implemented, Experimental, Designed, Planned, Unsupported.
-
-Pull request classes, approvals and security requirements for contributors and reviewers: [docs/security/PR_GOVERNANCE_POLICY.md](docs/security/PR_GOVERNANCE_POLICY.md) and [docs/security/CONTRIBUTION_SECURITY_STANDARD.md](docs/security/CONTRIBUTION_SECURITY_STANDARD.md).
-
-Vulnerabilities go through the private process in [SECURITY.md](SECURITY.md), not through issues.
+- State status precisely: Implemented, Experimental, Designed, Planned, Unsupported.
 
 ## Commit messages
 
-Commit messages use simple, natural, professional English that a global team can read easily.
+Use `<Action> <specific subject>` in plain English, with no trailing period: `Add versioning policy`, `Fix schema validation`. Describe what the commit changes and nothing more. Avoid vague messages such as "Updates" or "Work in progress". Do not mention authoring tools or add automated attribution or co-author lines; the human contributor is the author and is responsible for the commit.
 
-- Use the format `<Action> <specific subject>`, for example `Add versioning policy` or `Fix schema validation`.
-- Describe what actually changed in that commit. Do not overstate its scope.
-- Use a consistent, sentence-style capitalization and no trailing period.
-- Avoid vague messages such as "Updates", "Improvements", "Various changes" or "Work in progress".
-- Avoid promotional wording and unnecessary jargon.
-- Do not mention authoring tools or add automated attribution or co-author lines. Commits are authored by the human contributor who is responsible for them.
+## Security
 
-Good: `Add conformance tests`, `Update compatibility requirements`, `Improve error handling`.
-Not acceptable: `Miscellaneous updates`, `Enhance multiple components with advanced improvements`.
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not through issues or pull requests.

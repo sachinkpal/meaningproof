@@ -163,7 +163,7 @@ Keep the current four workflows and their trigger model. Changes, in order of va
 1. **One aggregate required check.** Require only `CI success` (the existing aggregator) plus `Security` jobs and `CodeQL` once each has a verified green run. Do not use path filters on required checks, because a required check that is skipped blocks the merge.
 2. **Event-aware aggregator.** On `pull_request`, `dco` must be `success`; on `push`, `dco` may be `skipped`. Today `skipped` passes everywhere.
 3. **Trusted DCO script.** Run the base branch's copy of `scripts/check-dco.sh`, not the pull request's copy: check out the base SHA into a separate directory and execute that script against the pull request's range.
-4. **Documentation consistency job** in `ci.yml`: Markdown relative-link check and a check that every `ReasonCode` and `ErrorCode` in the Rust enums appears in `docs/architecture/NAMING_CONVENTIONS.md`. A small script under `scripts/`, reviewed by the owner. No new dependency.
+4. **Documentation consistency job** in `ci.yml`: Markdown relative-link check and a check that every `ReasonCode` and `ErrorCode` in the Rust enums appears in the registry in `docs/design/MVP_CONTRACT_AND_REPORT.md`. A small script under `scripts/`, reviewed by the owner. No new dependency.
 5. **Golden report and format-version test** in `crates/meaningproof-core/tests/` (a test, not application code) that pins `CONTRACT_FORMAT`, `CONTRACT_VERSION`, `REPORT_FORMAT`, `REPORT_VERSION` and the exact JSON of one report per outcome. Expected bytes written from the specification, reviewed by the owner.
 6. **`workflow_dispatch`** on `ci.yml` and `codeql.yml` so runs can be started without a commit.
 7. **Pinned toolchain for release builds** (decision: `rust-toolchain.toml` or an explicit version in `release.yml`), so a release build does not change with the `stable` channel.
@@ -178,7 +178,7 @@ Not recommended: `pull_request_target`, self-hosted runners, secrets in pull req
 | Gate | Threat or purpose | Recommendation | Mandatory? | False-positive risk |
 |---|---|---|---|---|
 | Markdown relative-link check | Broken links in public documents | A small script in `scripts/` run in CI (a one-off Python check found 0 broken links on 2026-12-02) | Yes | Low; relative links only, external URLs excluded |
-| Reason-code and error-code registry check | Documentation diverging from `ReasonCode` and `ErrorCode` | Script comparing enum names to `NAMING_CONVENTIONS.md` (a one-off check passed: 14 reason and 8 error codes) | Yes | Low |
+| Reason-code and error-code registry check | Documentation diverging from `ReasonCode` and `ErrorCode` | Script comparing enum names to the registry in `MVP_CONTRACT_AND_REPORT.md` (a one-off check passed: 14 reason and 8 error codes) | Yes | Low |
 | Regression fixture coverage | An unreferenced or altered fixture | Extend the existing `every_fixture_is_covered_by_a_test` idea to `examples/finance/` and any new example directory | Yes | Low |
 | Example validation | README commands rot | CI step running the README example and asserting exit code 1 | Advisory first | Low |
 | Architecture boundary check | Core depending on the CLI, I/O, network, clock or randomness crates | `cargo tree -p meaningproof-core -e normal` must not list `meaningproof-cli`; `cargo-deny` `[bans] deny` entries for network, async runtime and time crates | Yes for the CLI-to-core direction; the deny list is advisory until reviewed | Low if the list stays short |

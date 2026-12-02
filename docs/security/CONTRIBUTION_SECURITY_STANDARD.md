@@ -1,6 +1,6 @@
 # Contribution security standard
 
-Status: Designed. This standard states what contributors and reviewers must do so that outside contributions cannot weaken verification correctness, repository security or the release process. It complements [CONTRIBUTING.md](../../CONTRIBUTING.md) (workflow, sign-off, commit format) and the [PR governance policy](PR_GOVERNANCE_POLICY.md) (classes and approvals). It is enforced only where the [audit](CI_CD_FORENSIC_AUDIT.md) recommendations have been implemented; today it is enforced by review alone. Normative words follow RFC 2119 and RFC 8174.
+Status: Designed. This standard states what contributors and reviewers must do so that outside contributions cannot weaken verification correctness, repository security or the release process. It complements [CONTRIBUTING.md](../../CONTRIBUTING.md) (workflow, sign-off, commit format) and the [PR governance policy](PR_GOVERNANCE_POLICY.md) (classes and approvals). The repository settings that enforce part of it (required pull requests, required checks, code-owner review) are recorded in [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md); the rest is enforced by review. Normative words follow RFC 2119 and RFC 8174.
 
 ## Contributor requirements
 

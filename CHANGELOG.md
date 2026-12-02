@@ -30,6 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `NOTICE` with the copyright notice; conduct reporting route in CODE_OF_CONDUCT.md.
 
 ### Changed
+- Documentation: rewrote the README, CONTRIBUTING and the roadmap in plainer language; the reason and error code registry moved into the contract and report format document, and the naming conventions link to it; corrected stale statements about CI, rulesets and test counts; added the `error` module to the architecture overview.
 - CI: the macOS test no longer runs on pull requests or in the required `CI success` check; it runs on every push to `main`, weekly and on demand (reason: GitHub-hosted macOS runner capacity, decision D-06). `ci.yml` gained `schedule` and `workflow_dispatch` triggers.
 - Workspace crates are marked `publish = false` (no package publication is authorized). `deny.toml` allows workspace path dependencies without a version requirement (`allow-wildcard-paths`, which cargo-deny applies only to non-publishable crates), and two license allowances that cargo-deny reported as not encountered were removed. Wildcard requirements on registry dependencies stay denied.
 - Aggregation precedence is now FAIL, ERROR, INDETERMINATE, PASS (previously ERROR outranked FAIL). Reports gain `disclosure` and `summary`. Exit codes are unchanged.
