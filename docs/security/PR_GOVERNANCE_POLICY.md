@@ -1,6 +1,6 @@
 # Pull request governance policy
 
-Status: Designed. This policy describes the target process. It is not enforced until the repository settings in [the GitHub settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md) are applied and verified; as of 2026-12-02 `main` has no ruleset (see the [audit](CI_CD_FORENSIC_AUDIT.md)). Normative words (MUST, MUST NOT, SHOULD, MAY) are used as in RFC 2119 and RFC 8174. Contribution workflow and commit format stay in [CONTRIBUTING.md](../../CONTRIBUTING.md); decision rights stay in [GOVERNANCE.md](../../GOVERNANCE.md). This document adds the review and approval rules and does not repeat them.
+Status: Designed. This policy describes the target process. It is enforced only to the extent that the repository settings in [the GitHub settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md) are applied and verified; the checklist records which are in force (see also the [audit](CI_CD_FORENSIC_AUDIT.md)). Normative words (MUST, MUST NOT, SHOULD, MAY) are used as in RFC 2119 and RFC 8174. Contribution workflow and commit format stay in [CONTRIBUTING.md](../../CONTRIBUTING.md); decision rights stay in [GOVERNANCE.md](../../GOVERNANCE.md). This document adds the review and approval rules and does not repeat them.
 
 ## Principles
 

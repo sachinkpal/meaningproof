@@ -17,7 +17,7 @@ Exploitability today is stated separately because only one collaborator (the fou
 
 | ID | Pri | Finding | Evidence | Risk if left unresolved | Plan |
 |---|---|---|---|---|---|
-| R-01 | P0 | `main` has no branch protection and no ruleset; direct push, force push and deletion are not restricted by configuration | [API] `protected: false`, rulesets `[]` | Owner mistake or account compromise can rewrite or delete history and release source without review. No outsider can exploit it today. | S-02 |
+| R-01 | P0 | `main` had no branch protection and no ruleset. Remediated 2026-12-02, see the remediation log; required status checks are still missing (R-02) | [API] `protected: false`, rulesets `[]` at audit time | Owner mistake or account compromise can rewrite or delete history and release source without review. No outsider can exploit it today. | S-02 |
 | R-02 | P1 | No required status checks; only the CI workflow has a verified green run (7b6c3be, third attempt). Security and CodeQL results were not readable at the end of the audit | [API] | Required check names cannot be fixed safely until Security and CodeQL runs are confirmed | S-01, S-02 |
 | R-03 | P1 | A pull request runs the workflow files, `deny.toml` and `scripts/check-dco.sh` from its own merge commit and can weaken its own checks | [FILE] | A passing check proves little for a pull request that edits the checks; relies on code-owner review that is not yet enforced | S-02, S-05 |
 | R-07 | P1 | `cargo-audit`, `cargo-deny` and `actionlint` have never run to a verified result; locally not installed | [RAN] | Known-vulnerable or disallowed dependencies, or a workflow error, could go unnoticed | S-01 |
@@ -58,3 +58,9 @@ Exploitability today is stated separately because only one collaborator (the fou
 | D-03 | Public operational content | Keep `MVP_ACCEPTANCE_AND_PILOT.md` and the roadmap validation list public, or move founder-operational parts to a private location and keep a technical roadmap |
 | D-04 | CodeQL mode | Advanced workflow (current file) or GitHub default setup, not both |
 | D-05 | Toolchain pinning for releases | `rust-toolchain.toml` or explicit version in `release.yml` |
+
+## Remediation log
+
+| Date | Finding | Action | Verification |
+|---|---|---|---|
+| 2026-12-02 | R-01 | Ruleset `main-protection` created on the default branch: blocks deletion and non-fast-forward updates; pull request required with 1 approval, code-owner review, stale-approval dismissal, resolved conversations, squash merge; admin role bypass in pull-request-only mode. Approved by the founder in the same conversation as the audit | Ruleset readback; `GET /rules/branches/main` lists the three rules; a direct push to `main` was rejected by GitHub. Required status checks are not included (R-02) |
