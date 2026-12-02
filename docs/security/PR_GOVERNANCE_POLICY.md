@@ -48,7 +48,7 @@ The rules map to checklist items and are not enforced until those items are veri
 | Workflows from fork pull requests need approval for all external contributors (done 2026-12-02) | 9 |
 | Squash merge preferred; head branches deleted after merge | 16 |
 
-Because GitHub does not let an author approve their own pull request, the founder's own pull requests use the bypass path (item 5) and SHOULD still wait for all required checks.
+Because GitHub does not let an author approve their own pull request, the founder's own pull requests use the bypass path (item 5), which covers the review requirement only; the required status checks have no bypass (ruleset `main-checks`) and must pass.
 
 ## Branch and commit conventions
 
