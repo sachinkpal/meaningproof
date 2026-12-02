@@ -27,6 +27,8 @@ confidence-threshold = 0.9
 multiple-versions = "warn"
 wildcards = "deny"
 # Workspace members depend on each other by path without a version requirement.
+# cargo-deny applies this only to crates marked `publish = false`, which the
+# workspace sets because no package publication is authorized.
 allow-wildcard-paths = true
 
 [sources]
