@@ -44,7 +44,7 @@ Run the tests: `cargo test --locked`.
 
 A PASS means every rule in the contract held for this one source and target pair. It does not mean the data is true, that the contract is complete or correct, or that the data conforms to any industry standard. A hash, signature or blockchain anchor would not change that. Unsupported checks return INDETERMINATE, never PASS.
 
-Current limits include: one record pair per run, JSON input only, contract-declared conversion factors with no unit registry, 28 significant decimal digits, and testing on synthetic data and Linux and macOS only once CI has run (CI has not run yet; development so far was on macOS).
+Current limits include: one record pair per run, JSON input only, contract-declared conversion factors with no unit registry, 28 significant decimal digits, and testing on synthetic data only. The GitHub Actions workflow runs the tests on Linux and macOS and with the declared minimum Rust version; Windows is not tested.
 
 ## Where to read more
 

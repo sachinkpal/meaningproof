@@ -23,7 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `docs/architecture/`: technology stack register, naming conventions, architecture diagrams, verification case catalogue, source-of-truth map and decision records ADR-0001 to ADR-0005 (newly adopted records of existing behavior, not historical decisions).
 - `docs/research/USE_CASE_CATALOG.md`.
 - `docs/security/`: public repository audit, CI/CD audit (workflow findings, recommended CI design, implementation plan), security risk register, pull request governance policy (approval matrix, proposed template), contribution security standard and release security policy. These are audit findings and proposals; no workflow or setting was changed.
-- Ruleset `main-protection` on the default branch (pull request required, no deletion or force push); see the settings checklist and the risk register remediation log.
+- Ruleset `main-protection` on the default branch (pull request required, four required status checks, no deletion or force push); see the settings checklist and the risk register remediation log.
 - Repository made public on 2026-12-02 (see docs/GOVERNANCE.md); no release or tag exists.
 - `NOTICE` with the copyright notice; conduct reporting route in CODE_OF_CONDUCT.md.
 
