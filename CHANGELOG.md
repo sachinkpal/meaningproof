@@ -28,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `NOTICE` with the copyright notice; conduct reporting route in CODE_OF_CONDUCT.md.
 
 ### Changed
+- `deny.toml`: workspace path dependencies are allowed without a version requirement (`allow-wildcard-paths`), and two license allowances that cargo-deny reported as not encountered were removed. Policy checks for wildcards from registry sources stay denied.
 - Aggregation precedence is now FAIL, ERROR, INDETERMINATE, PASS (previously ERROR outranked FAIL). Reports gain `disclosure` and `summary`. Exit codes are unchanged.
 - Reports are redacted by default; `--include-values` discloses source, expected and target values.
 - Minimum supported Rust version is 1.88 (previously declared 1.80, which does not build).
