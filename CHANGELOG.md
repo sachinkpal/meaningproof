@@ -20,6 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - Rewritten README with explicit status tiers and limitations.
 
 ### Added (architecture and documentation audit)
+- `crates/meaningproof-core/tests/report_format.rs`: tests that pin format identifiers and versions, code spellings, report field order, headline outcome shapes, identity presence semantics and quantity sign change. No behavior change.
 - `docs/architecture/`: technology stack register, naming conventions, architecture diagrams, verification case catalogue, source-of-truth map and decision records ADR-0001 to ADR-0005 (newly adopted records of existing behavior, not historical decisions).
 - `docs/research/USE_CASE_CATALOG.md`.
 - `docs/security/`: public repository audit, CI/CD audit (workflow findings, recommended CI design, implementation plan), security risk register, pull request governance policy (approval matrix, proposed template), contribution security standard and release security policy. These are audit findings and proposals; no workflow or setting was changed.

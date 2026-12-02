@@ -121,4 +121,4 @@ The deterministic verification core cannot evaluate AI-generated content without
 | PLANNED | 0 |
 | OUT_OF_SCOPE | 9 |
 
-The IMPLEMENTED count is derived from code and test evidence in the Rust workspace, verified by `cargo test --locked` on 2026-12-02 (56 tests passed). Counts were tallied from the tables above (43 use cases). A use case marked IMPLEMENTED has a fixture or test; whether each has an independent review is a separate question (none has). It does not include capabilities claimed only in documentation.
+The IMPLEMENTED count is derived from code and test evidence in the Rust workspace, verified by `cargo test --locked` on 2026-12-02 (62 tests passed). Counts were tallied from the tables above (43 use cases). A use case marked IMPLEMENTED has a fixture or test; whether each has an independent review is a separate question (none has). It does not include capabilities claimed only in documentation.
