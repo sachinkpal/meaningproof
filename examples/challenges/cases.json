@@ -1,0 +1,1353 @@
+{
+  "manifest_format": "meaningproof.challenge-cases",
+  "manifest_version": "0.1.0",
+  "status": "Experimental. These are public challenge cases, not conformance vectors. `reference_result` is what the MeaningProof 0.1.0 reference implementation reports today; `expectation_basis` is the author's reading of the written rules. Neither has been independently reviewed. Disagree with either through the issue forms.",
+  "paths_relative_to": "examples/",
+  "comparison": "Compare `outcome`, the per-rule `rule_id`, `outcome` and `code`, and for input errors `error.code` and `error.input`. Do not compare messages, values or report bytes.",
+  "independent_review": "none",
+  "cases": [
+    {
+      "id": "CH-001",
+      "theme": "quantity-conversion",
+      "title": "Control: a correct kilogram-to-gram conversion",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/pass.json"
+      },
+      "question": "Does a correctly converted record pass? (2.5 kg is 2500 g; 2.75 kg is 2750 g; 120 mm is 12 cm.)",
+      "expectation_basis": "The contract declares factors 1000 and 0.1. Each target value equals the source value times its factor.",
+      "reference_result": {
+        "outcome": "PASS",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "A pass shows only that the declared rules held. It does not show that either record is true."
+    },
+    {
+      "id": "CH-002",
+      "theme": "quantity-conversion",
+      "title": "Net weight copied without conversion (2.5 kg became 2.5 g)",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-net-weight-unconverted.json"
+      },
+      "question": "Is a weight of 2.5 g a faithful transformation of 2.5 kg?",
+      "expectation_basis": "The contract factor is 1000, so the target must be 2500 g. A schema accepts both values.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "The factor comes from the contract; the tool does not know that kilograms and grams are related."
+    },
+    {
+      "id": "CH-003",
+      "theme": "quantity-conversion",
+      "title": "Net weight drifts by 0.01 g",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-net-weight-drift.json"
+      },
+      "question": "Is 2499.99 g equal to 2.5 kg?",
+      "expectation_basis": "Equality is exact under the declared factor; no tolerance exists.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "The tool has no tolerance option. Whether a tolerance is ever acceptable is a design question."
+    },
+    {
+      "id": "CH-004",
+      "theme": "quantity-conversion",
+      "title": "Unconverted width (120 mm written as 120 cm)",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-width-unconverted.json"
+      },
+      "question": "Does 120 cm preserve a width of 120 mm?",
+      "expectation_basis": "The factor is 0.1, so 120 mm must be 12 cm.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Same as above."
+    },
+    {
+      "id": "CH-005",
+      "theme": "unit-label-and-scale",
+      "title": "Unit label wrong while the value is converted",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-net-weight-unit-label.json"
+      },
+      "question": "The value is 2500 but the unit label says kg. Is the meaning preserved?",
+      "expectation_basis": "The contract expects the unit label `g` in the target; the label is checked as text.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "FAIL",
+            "code": "UNIT_MISMATCH"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Labels are compared as text. The tool does not interpret units."
+    },
+    {
+      "id": "CH-006",
+      "theme": "unit-label-and-scale",
+      "title": "Gross weight 1000 times too large",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-gross-weight-1000x.json"
+      },
+      "question": "Is 2750000 g a faithful transformation of 2.75 kg?",
+      "expectation_basis": "Factor 1000 gives 2750 g.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Only the declared factor is applied."
+    },
+    {
+      "id": "CH-007",
+      "theme": "unit-label-and-scale",
+      "title": "Case quantity changed from 12 to 6",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-pack-size-wrong.json"
+      },
+      "question": "Does a case quantity of 6 preserve 12?",
+      "expectation_basis": "The identity rule requires the same integer.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "An identity rule treats the number as an identifier-like value; it does not know it is a count."
+    },
+    {
+      "id": "CH-008",
+      "theme": "identifier-preservation",
+      "title": "GTIN loses its leading zero (text became a number)",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-gtin-leading-zero-lost.json"
+      },
+      "question": "Is the number 9506000134352 the same identifier as the text \"09506000134352\"?",
+      "expectation_basis": "Identity is exact and type-preserving: a string never equals an integer.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "The tool checks preservation only. It does not validate GTIN structure or check digits and makes no GS1 claim."
+    },
+    {
+      "id": "CH-009",
+      "theme": "identifier-preservation",
+      "title": "GTIN digits transposed",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-gtin-digits-transposed.json"
+      },
+      "question": "Are two adjacent digits swapped in an otherwise identical identifier?",
+      "expectation_basis": "Identity is exact.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "No check-digit validation is performed."
+    },
+    {
+      "id": "CH-010",
+      "theme": "identifier-preservation",
+      "title": "Identifier case changed",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-sku-case-changed.json"
+      },
+      "question": "Is `acme-1001` the same identifier as `ACME-1001`?",
+      "expectation_basis": "Identity is byte-exact; no case folding.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Whether case-insensitive identity is ever right depends on the domain; the contract cannot express it today."
+    },
+    {
+      "id": "CH-011",
+      "theme": "identifier-preservation",
+      "title": "Look-alike hyphen (U+2011) in an identifier",
+      "files": {
+        "contract": "challenges/c002-lookalike-hyphen/contract.json",
+        "source": "challenges/c002-lookalike-hyphen/source.json",
+        "target": "challenges/c002-lookalike-hyphen/target.json"
+      },
+      "question": "The target hyphen looks identical but is a different character. Is the identity preserved?",
+      "expectation_basis": "Identity is byte-exact with no Unicode normalization (challenge C-002).",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          }
+        ]
+      },
+      "limitation": "Normalization is deliberately not performed; whether it should be is an open question (D-15 and the standards register)."
+    },
+    {
+      "id": "CH-012",
+      "theme": "financial-scaling",
+      "title": "Control: cents converted correctly to a decimal amount",
+      "files": {
+        "contract": "finance/contract.json",
+        "source": "finance/source.json",
+        "target": "finance/targets/pass.json"
+      },
+      "question": "Does 1250 cents equal 12.50 in the same currency?",
+      "expectation_basis": "The contract declares minor units with exponent 2.",
+      "reference_result": {
+        "outcome": "PASS",
+        "rules": [
+          {
+            "rule_id": "transaction-id",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "payment-amount",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Exponent and currency come from the contract; ISO 4217 is not consulted."
+    },
+    {
+      "id": "CH-013",
+      "theme": "financial-scaling",
+      "title": "Amount scaled by 100 (12.50 became 1250.00)",
+      "files": {
+        "contract": "finance/contract.json",
+        "source": "finance/source.json",
+        "target": "finance/targets/fail-scaling.json"
+      },
+      "question": "Is 1250.00 USD a faithful transformation of 1250 cents?",
+      "expectation_basis": "1250 cents is 12.50; the target is 100 times larger (challenge C-006).",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "transaction-id",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "payment-amount",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          }
+        ]
+      },
+      "limitation": "A schema or a format check accepts both amounts."
+    },
+    {
+      "id": "CH-014",
+      "theme": "financial-scaling",
+      "title": "Currency changed (USD became EUR)",
+      "files": {
+        "contract": "finance/contract.json",
+        "source": "finance/source.json",
+        "target": "finance/targets/fail-currency.json"
+      },
+      "question": "Is the amount preserved when the currency differs?",
+      "expectation_basis": "The currency must be identical; there is no conversion.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "transaction-id",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "payment-amount",
+            "outcome": "FAIL",
+            "code": "CURRENCY_MISMATCH"
+          }
+        ]
+      },
+      "limitation": "Currency conversion is not supported and is reserved as an unsupported rule."
+    },
+    {
+      "id": "CH-015",
+      "theme": "financial-scaling",
+      "title": "Sign reversed",
+      "files": {
+        "contract": "finance/contract.json",
+        "source": "finance/source.json",
+        "target": "finance/targets/fail-sign.json"
+      },
+      "question": "Is -12.50 the same amount as 12.50?",
+      "expectation_basis": "The target equals the expected value with its sign reversed.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "transaction-id",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "payment-amount",
+            "outcome": "FAIL",
+            "code": "SIGN_CHANGE"
+          }
+        ]
+      },
+      "limitation": "None beyond the above."
+    },
+    {
+      "id": "CH-016",
+      "theme": "decimal-precision-rounding",
+      "title": "Rounding policy half-even on an exact tie",
+      "files": {
+        "contract": "challenges/c001-rounding-policy/contract-half-even.json",
+        "source": "challenges/c001-rounding-policy/source.json",
+        "target": "challenges/c001-rounding-policy/target.json"
+      },
+      "question": "12.25 mm times 0.1 is exactly 1.225 cm. With ties to even and two decimals, is 1.23 correct?",
+      "expectation_basis": "Half-even gives 1.22, so 1.23 differs (challenge C-001).",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "width",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          }
+        ]
+      },
+      "limitation": "Both rounding policies are legitimate; the contract states which one the two systems agreed on."
+    },
+    {
+      "id": "CH-017",
+      "theme": "decimal-precision-rounding",
+      "title": "The same tie with half-up (ties away from zero)",
+      "files": {
+        "contract": "challenges/c001-rounding-policy/contract-half-up.json",
+        "source": "challenges/c001-rounding-policy/source.json",
+        "target": "challenges/c001-rounding-policy/target.json"
+      },
+      "question": "With ties away from zero, is 1.23 correct?",
+      "expectation_basis": "Half-up gives 1.23, so it passes. The name half_up is ambiguous for negative numbers (open decision D-18).",
+      "reference_result": {
+        "outcome": "PASS",
+        "rules": [
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "The target is never rounded; only the expected value is."
+    },
+    {
+      "id": "CH-018",
+      "theme": "decimal-precision-rounding",
+      "title": "Amount off by one cent",
+      "files": {
+        "contract": "finance/contract.json",
+        "source": "finance/source.json",
+        "target": "finance/targets/fail-rounding.json"
+      },
+      "question": "Is 12.51 a faithful rendering of 12.50?",
+      "expectation_basis": "No rounding policy is declared, so equality is exact.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "transaction-id",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "payment-amount",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          }
+        ]
+      },
+      "limitation": "There is no tolerance."
+    },
+    {
+      "id": "CH-019",
+      "theme": "decimal-precision-rounding",
+      "title": "Trailing zero omitted (12.5 for 12.50)",
+      "files": {
+        "contract": "finance/contract.json",
+        "source": "finance/source.json",
+        "target": "finance/targets/pass-trailing-zero-omitted.json"
+      },
+      "question": "Do 12.5 and 12.50 denote the same amount?",
+      "expectation_basis": "Decimals are compared by value, not as text.",
+      "reference_result": {
+        "outcome": "PASS",
+        "rules": [
+          {
+            "rule_id": "transaction-id",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "payment-amount",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Equality is numeric; formatting is ignored."
+    },
+    {
+      "id": "CH-020",
+      "theme": "decimal-precision-rounding",
+      "title": "Equivalent formatting (2750.00, 12.0, 2500.0)",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/pass-equivalent-formatting.json"
+      },
+      "question": "Do equal values written with extra trailing zeros pass?",
+      "expectation_basis": "Values are equal numerically.",
+      "reference_result": {
+        "outcome": "PASS",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Same as above."
+    },
+    {
+      "id": "CH-021",
+      "theme": "missing-or-altered-constraints",
+      "title": "Required weight missing in the target",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-missing-net-weight.json"
+      },
+      "question": "The target has no net weight. Is the record faithful?",
+      "expectation_basis": "A required value present in the source and absent in the target fails.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "FAIL",
+            "code": "TARGET_VALUE_ABSENT"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Absent and null are different states."
+    },
+    {
+      "id": "CH-022",
+      "theme": "missing-or-altered-constraints",
+      "title": "Weight present but null",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-null-gross-weight.json"
+      },
+      "question": "The target gross weight is null. Is it the same as 2750 g?",
+      "expectation_basis": "A null in one document and a value in the other fails.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "FAIL",
+            "code": "NULL_MISMATCH"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "None beyond the above."
+    },
+    {
+      "id": "CH-023",
+      "theme": "missing-or-altered-constraints",
+      "title": "Classification code changed",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-category-changed.json"
+      },
+      "question": "Does 10000452 preserve the category 10000451?",
+      "expectation_basis": "Identity is exact.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          }
+        ]
+      },
+      "limitation": "The tool does not check the code against any classification list."
+    },
+    {
+      "id": "CH-024",
+      "theme": "missing-or-altered-constraints",
+      "title": "Case quantity changed from number to text",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-pack-size-as-string.json"
+      },
+      "question": "Is the text \"12\" the same value as the number 12?",
+      "expectation_basis": "Identity is type-preserving.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Whether a type change is a semantic change depends on the receiving system."
+    },
+    {
+      "id": "CH-025",
+      "theme": "missing-or-altered-constraints",
+      "title": "Currency missing in the target",
+      "files": {
+        "contract": "finance/contract.json",
+        "source": "finance/source.json",
+        "target": "finance/targets/fail-missing-currency.json"
+      },
+      "question": "An amount without a currency: is the meaning preserved?",
+      "expectation_basis": "A missing currency fails.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "transaction-id",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "payment-amount",
+            "outcome": "FAIL",
+            "code": "CURRENCY_MISSING"
+          }
+        ]
+      },
+      "limitation": "None beyond the above."
+    },
+    {
+      "id": "CH-026",
+      "theme": "missing-or-altered-constraints",
+      "title": "Two defects at once (identifier and weight)",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-multiple-defects.json"
+      },
+      "question": "When two rules fail, are both reported?",
+      "expectation_basis": "Every violated rule is reported and the headline is FAIL.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "FAIL",
+            "code": "VALUE_MISMATCH"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "Rule results are independent."
+    },
+    {
+      "id": "CH-027",
+      "theme": "unsupported-or-ambiguous",
+      "title": "A relationship rule the tool cannot evaluate, consistent data",
+      "files": {
+        "contract": "challenges/c003-unsupported-relationship/contract.json",
+        "source": "challenges/c003-unsupported-relationship/source.json",
+        "target": "challenges/c003-unsupported-relationship/target-consistent.json"
+      },
+      "question": "Net weight is below gross weight, but the contract asks for that relationship. What should a verifier say?",
+      "expectation_basis": "Relationship rules are reserved and not implemented, so the answer is INDETERMINATE and never PASS (challenge C-003).",
+      "reference_result": {
+        "outcome": "INDETERMINATE",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-not-above-gross",
+            "outcome": "INDETERMINATE",
+            "code": "UNSUPPORTED_RULE"
+          }
+        ]
+      },
+      "limitation": "INDETERMINATE means \"not verified\". A consumer must not treat it as success."
+    },
+    {
+      "id": "CH-028",
+      "theme": "unsupported-or-ambiguous",
+      "title": "The same relationship rule with a real defect (net above gross)",
+      "files": {
+        "contract": "challenges/c003-unsupported-relationship/contract.json",
+        "source": "challenges/c003-unsupported-relationship/source.json",
+        "target": "challenges/c003-unsupported-relationship/target-net-above-gross.json"
+      },
+      "question": "Net weight is above gross weight, a defect the tool cannot detect. What does it say?",
+      "expectation_basis": "The same: INDETERMINATE. The defect is not detected in this version.",
+      "reference_result": {
+        "outcome": "INDETERMINATE",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-not-above-gross",
+            "outcome": "INDETERMINATE",
+            "code": "UNSUPPORTED_RULE"
+          }
+        ]
+      },
+      "limitation": "This is a known blind spot, stated, not hidden."
+    },
+    {
+      "id": "CH-029",
+      "theme": "unsupported-or-ambiguous",
+      "title": "A contract with a rule kind that is reserved",
+      "files": {
+        "contract": "supply-chain/contract-unsupported.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/pass.json"
+      },
+      "question": "The data would pass every implemented rule. Does one unsupported rule keep the headline from PASS?",
+      "expectation_basis": "Yes: the headline is INDETERMINATE.",
+      "reference_result": {
+        "outcome": "INDETERMINATE",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "case-contains-units-consistently",
+            "outcome": "INDETERMINATE",
+            "code": "UNSUPPORTED_RULE"
+          }
+        ]
+      },
+      "limitation": "Reserved kinds are never PASS."
+    },
+    {
+      "id": "CH-030",
+      "theme": "malformed-input",
+      "title": "Decimal written with a comma",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/error-weight-decimal-comma.json"
+      },
+      "question": "Is \"2,500\" a usable decimal?",
+      "expectation_basis": "No: decimals use a point and no separators; the rule result is ERROR, not FAIL.",
+      "reference_result": {
+        "outcome": "ERROR",
+        "rules": [
+          {
+            "rule_id": "sku-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "gtin-preserved",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "net-weight",
+            "outcome": "ERROR",
+            "code": "MALFORMED_VALUE"
+          },
+          {
+            "rule_id": "gross-weight",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "width",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "units-per-case",
+            "outcome": "PASS",
+            "code": "OK"
+          },
+          {
+            "rule_id": "category-code",
+            "outcome": "PASS",
+            "code": "OK"
+          }
+        ]
+      },
+      "limitation": "The tool does not guess locale conventions."
+    },
+    {
+      "id": "CH-031",
+      "theme": "malformed-input",
+      "title": "A JSON number with a fraction",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/error-weight-json-float.json"
+      },
+      "question": "Is a binary floating-point number acceptable where an exact decimal is needed?",
+      "expectation_basis": "No: JSON numbers must be integers; decimals are written as strings. The input is rejected.",
+      "reference_result": {
+        "outcome": "ERROR",
+        "error": {
+          "code": "UNSUPPORTED_NUMBER",
+          "input": "target"
+        },
+        "rules": []
+      },
+      "limitation": "This is a deliberate strictness; other validators accept floats."
+    },
+    {
+      "id": "CH-032",
+      "theme": "malformed-input",
+      "title": "Duplicate key in a document",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/error-duplicate-key.json"
+      },
+      "question": "A JSON object with two `case_quantity` members: which value is meant?",
+      "expectation_basis": "The input is rejected; the tool keeps neither.",
+      "reference_result": {
+        "outcome": "ERROR",
+        "error": {
+          "code": "DUPLICATE_KEY",
+          "input": "target"
+        },
+        "rules": []
+      },
+      "limitation": "Many parsers keep the last silently."
+    },
+    {
+      "id": "CH-033",
+      "theme": "malformed-input",
+      "title": "Truncated JSON",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/error-truncated.json"
+      },
+      "question": "Is a cut-off document usable?",
+      "expectation_basis": "No: the input is rejected.",
+      "reference_result": {
+        "outcome": "ERROR",
+        "error": {
+          "code": "INVALID_JSON",
+          "input": "target"
+        },
+        "rules": []
+      },
+      "limitation": "None."
+    }
+  ]
+}

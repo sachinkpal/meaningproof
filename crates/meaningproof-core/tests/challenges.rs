@@ -5,6 +5,10 @@
 //! - C-001: `0.1 * 12.25 = 1.225`; half-even rounds to `1.22`, half-up to `1.23`.
 //! - C-002: identity is byte-exact, and U+2011 is not U+002D.
 //! - C-003: a reserved rule kind is INDETERMINATE and never PASS, whatever the data says.
+//!
+//! The last tests keep `examples/challenges/cases.json`, the public list of challenge
+//! cases, in step with the reference implementation. The file is experimental and
+//! not a conformance suite: its expectations are the author's and unreviewed.
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 mod common;
 use common::example;
@@ -91,6 +95,9 @@ fn every_challenge_file_is_covered_by_a_test() {
     let mut found = BTreeSet::new();
     for dir in fs::read_dir(&root).unwrap() {
         let dir = dir.unwrap();
+        if !dir.path().is_dir() {
+            continue; // `cases.json`, the machine-readable case list
+        }
         for file in fs::read_dir(dir.path()).unwrap() {
             let file = file.unwrap();
             found.insert(format!(
@@ -105,4 +112,96 @@ fn every_challenge_file_is_covered_by_a_test() {
         found, covered,
         "a challenge file is not referenced by a test"
     );
+}
+
+// ---- the public case list ----
+
+fn manifest() -> serde_json::Value {
+    let path = format!(
+        "{}/../../examples/challenges/cases.json",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    serde_json::from_slice(&fs::read(path).unwrap()).unwrap()
+}
+
+#[test]
+fn the_case_list_matches_what_the_reference_reports() {
+    let manifest = manifest();
+    assert_eq!(manifest["independent_review"], "none");
+    let mut ids = BTreeSet::new();
+    for case in manifest["cases"].as_array().unwrap() {
+        let id = case["id"].as_str().unwrap();
+        assert!(ids.insert(id.to_owned()), "duplicate case id {id}");
+        let file = |role: &str| example(case["files"][role].as_str().unwrap());
+        let report = verify(
+            &file("contract"),
+            &file("source"),
+            &file("target"),
+            Limits::default(),
+        );
+        let expected = &case["reference_result"];
+        assert_eq!(
+            format!("{:?}", report.outcome).to_uppercase(),
+            expected["outcome"].as_str().unwrap(),
+            "{id}: headline outcome"
+        );
+        match (&report.error, expected.get("error")) {
+            (Some(actual), Some(error)) => {
+                assert_eq!(
+                    error["code"],
+                    serde_json::to_value(actual.code).unwrap(),
+                    "{id}"
+                );
+                assert_eq!(
+                    error["input"].as_str().unwrap().to_lowercase(),
+                    format!("{:?}", actual.input).to_lowercase(),
+                    "{id}"
+                );
+            }
+            (None, None) => {}
+            _ => panic!("{id}: error presence differs"),
+        }
+        let rules = expected["rules"].as_array().unwrap();
+        assert_eq!(rules.len(), report.results.len(), "{id}: rule count");
+        for (listed, actual) in rules.iter().zip(&report.results) {
+            assert_eq!(listed["rule_id"], actual.rule_id.as_str(), "{id}");
+            assert_eq!(
+                listed["outcome"],
+                serde_json::to_value(actual.outcome).unwrap(),
+                "{id}"
+            );
+            assert_eq!(
+                listed["code"],
+                serde_json::to_value(actual.code).unwrap(),
+                "{id}"
+            );
+        }
+    }
+    assert!(
+        ids.len() >= 30,
+        "the list is expected to hold the public cases"
+    );
+}
+
+#[test]
+fn the_case_list_covers_every_challenge_theme() {
+    let manifest = manifest();
+    let themes: BTreeSet<&str> = manifest["cases"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["theme"].as_str().unwrap())
+        .collect();
+    for theme in [
+        "quantity-conversion",
+        "unit-label-and-scale",
+        "identifier-preservation",
+        "financial-scaling",
+        "decimal-precision-rounding",
+        "missing-or-altered-constraints",
+        "unsupported-or-ambiguous",
+        "malformed-input",
+    ] {
+        assert!(themes.contains(theme), "no case for the theme {theme}");
+    }
 }
