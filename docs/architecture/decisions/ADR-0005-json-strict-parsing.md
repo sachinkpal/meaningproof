@@ -15,7 +15,7 @@ The `json.rs` module implements a custom `serde` visitor (`StrictVisitor`) that:
 1. Rejects duplicate object keys: if a key is already present in the object being built, parsing returns an error with code `DUPLICATE_KEY`.
 2. Rejects floating-point numbers: `visit_f64` always returns a custom error with code `UNSUPPORTED_NUMBER`. JSON integers within `i64`/`u64` range are accepted.
 3. Enforces a byte-size limit (`max_input_bytes`, default 8 MiB) before parsing.
-4. Relies on `serde_json`'s built-in nesting depth limit (128 levels) for the depth check.
+4. Relies on `serde_json`'s built-in recursion limit for the depth check. The accepted depth is 127: an input of depth 128 or more is rejected (depth is defined in the contract and report format document).
 
 All three inputs (contract, source, target) go through `parse_strict`. Errors produce `ErrorCode` values with stable machine-readable codes.
 
@@ -33,7 +33,7 @@ All three inputs (contract, source, target) go through `parse_strict`. Errors pr
 - Source and target documents with floating-point numbers are rejected with ERROR. This is intentional; the error tells the caller to represent the value as a string.
 - Documents with duplicate keys are rejected with ERROR. `DuckDB`, which silently keeps the first key, would not detect this; MeaningProof does.
 - The contract is also parsed strictly; a contract with a float value or a duplicate key is rejected.
-- The nesting depth limit of 128 is `serde_json`'s internal constant. It is not configurable in the current version.
+- The maximum accepted depth of 127 follows `serde_json`'s internal recursion limit. It is not configurable in the current version. It is now stated as a protocol limit (specification requirement MPR-JSN-010) and is tested at the boundary (`tests/nesting.rs`).
 
 ## Security implications
 

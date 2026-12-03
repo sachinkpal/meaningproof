@@ -2,7 +2,7 @@
 
 This document catalogues every implemented and research-only verification case. Status labels match the use-case catalogue. All implemented cases have a supporting fixture file and test.
 
-Evidence basis: `cargo test --locked` on 2026-12-02, 66 tests passed (0 failed). Test names below were checked against the test sources on the same day. Expected outcomes for the supply-chain and finance fixtures were written from the contract rules before the tests ran; the author of the rules, code and expectations is the same person and no independent review has occurred.
+Evidence basis: `cargo test --locked` on 2026-12-02, 66 tests passed (0 failed). That count is historical; the local run of 2026-12-03 after the decimal, strictness, stage and nesting work passed 123 tests (not a CI result), and the catalogue has not been extended with the newer tests. Test names below were checked against the test sources on the same day. Expected outcomes for the supply-chain and finance fixtures were written from the contract rules before the tests ran; the author of the rules, code and expectations is the same person and no independent review has occurred.
 
 Case IDs use their own prefixes (ID, QTY, MON, STR, SEM, AIR) and do not overlap the use-case IDs in `docs/research/USE_CASE_CATALOG.md`. Mapping of a case to an exact fixture row in table-driven tests (for example `supply_chain.rs`) is by fixture file name.
 
@@ -91,7 +91,7 @@ Case IDs use their own prefixes (ID, QTY, MON, STR, SEM, AIR) and do not overlap
 | SEM-001 | Reserved rule kind (relationship) with otherwise passing rules | INDETERMINATE | `relationship` | `contract-unsupported.json` with `pass.json` | `supply_chain.rs` | IMPLEMENTED |
 | SEM-002 | Reserved rule kind (currency_conversion) | INDETERMINATE | `currency_conversion` | finance `contract-unsupported.json` | `finance_examples.rs::unsupported_semantics_are_indeterminate_never_pass` | IMPLEMENTED |
 | SEM-003 | Reserved rule does not mask a FAIL | FAIL | `currency_conversion` | finance `contract-unsupported.json` with `fail-identity.json` | `finance_examples.rs::indeterminate_does_not_mask_a_failure` | IMPLEMENTED |
-| SEM-004 | Decimal value above 28 significant digits | ERROR / MALFORMED_VALUE | `monetary` | inline input | `semantics.rs::more_than_28_digits_is_an_error_not_a_rounded_pass` (asserts ERROR; the reason code comes from `decimal.rs`, not asserted) | IMPLEMENTED |
+| SEM-004 | Decimal value beyond the limits (scale above 28 or coefficient above 2^96 - 1) | ERROR / MALFORMED_VALUE | `monetary` | inline input | `semantics.rs::more_than_28_digits_is_an_error_not_a_rounded_pass` (asserts ERROR; the reason code comes from `decimal.rs`, not asserted) | IMPLEMENTED |
 
 ---
 

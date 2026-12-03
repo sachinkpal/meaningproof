@@ -127,7 +127,7 @@ graph TD
         L1["Size check (≤ max_input_bytes)"]
         L2["UTF-8 check"]
         L3["JSON parse: reject floats, duplicate keys"]
-        L4["Depth limit (128 levels, serde_json)"]
+        L4["Depth limit (127 accepted, serde_json)"]
     end
 
     subgraph "Trusted internal values"

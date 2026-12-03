@@ -1,6 +1,6 @@
 # ADR-0002: Exact decimal arithmetic; no floating-point protocol values
 
-Status: Adopted (2026-12-02)
+Status: Adopted (2026-12-02). Updated 2026-12-03: the digit limit in items 2 and 3 and the text on exact multiplication are superseded by [ADR-0006](ADR-0006-decimal-semantics.md); see the note at the end.
 
 ## Context
 
@@ -42,3 +42,7 @@ An independent verifier in another language must implement the same decimal stri
 ## Revisit conditions
 
 If a practitioner use case requires values beyond 28 significant digits, evaluate `bigdecimal` and record the trade-off.
+
+## Update, 2026-12-03
+
+The statements "at most 28 significant digits" (items 2 and 3, the consequences and the revisit condition) were an approximation. The limit is a scale of at most 28 and a coefficient of at most 2^96 - 1; a value with 29 digits is accepted when it does not exceed 79228162514264337593543950335. Item 5 is refined: a product is refused only if the exact product is not representable under that limit, and the multiplication is done in 256-bit integer arithmetic so that no intermediate value decides the outcome. Both changes are recorded in ADR-0006; the earlier text is kept as written.

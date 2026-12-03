@@ -34,11 +34,11 @@ Rationale: the headline answers "is a violation proven?" first, then "can a pass
 
 ## Input handling (trust boundary)
 
-- Each input is limited in size (default 8 MiB, `--max-input-bytes`). Nesting depth is limited by the parser (128).
+- Each input is limited in size (default 8 MiB, `--max-input-bytes`). Nesting depth: a string, number, boolean or `null` has depth 0; an array or object has depth 1 plus the deepest value inside it, and 1 if it is empty. An input of depth 128 or more is rejected (`NESTING_TOO_DEEP`); the deepest accepted input has depth 127. The limit applies to the contract too (its root object, `rules` array and a rule object are depth 1, 2 and 3).
 - Input must be valid UTF-8 JSON. Duplicate object keys, including keys equal after escape decoding, are rejected.
 - JSON numbers must be integers within the 64-bit range. Fractions, exponents, `-0` and larger integers are rejected. Decimal quantities are written as JSON strings.
-- Decimal strings follow `-?(0|[1-9][0-9]*)(\.[0-9]+)?` and have at most 28 significant digits. Longer values are rejected, never rounded. Negative zero equals zero.
-- Contracts reject unknown members, unknown rule kinds, duplicate rule ids, invalid JSON Pointers (RFC 6901), more than 1000 rules, minor-unit exponents above 18 and rounding scales above 28.
+- Decimal strings follow `-?(0|[1-9][0-9]*)(\.[0-9]+)?`. A decimal is accepted if its scale (digits after the point) is at most 28 and its coefficient (all digits as one integer, leading zeros ignored) is at most 2^96 - 1 = 79228162514264337593543950335. A value of up to 28 digits always fits; with 29 digits it fits only up to that number; with 30 or more it never does. Trailing zeros of a fraction count toward both limits and do not change the value. Larger values are rejected, never rounded. No exponent notation. Negative zero equals zero. The decision is [ADR-0006](../architecture/decisions/ADR-0006-decimal-semantics.md).
+- Contracts are checked in stages: the JSON parse, then the envelope (`format`, then `version`, read before anything else), then the structure of the supported version. An unsupported `version` is reported as `UNSUPPORTED_CONTRACT_VERSION` even if the contract also has unknown members, because those are defined relative to a version. Every object of a 0.1.0 contract rejects members it does not define, including reserved rules (only `kind` and `id`), `rounding` of mode `none` and `representation` of type `decimal`. Contracts also reject unknown rule kinds, duplicate rule ids, invalid JSON Pointers (RFC 6901), more than 1000 rules, minor-unit exponents above 18 and rounding scales above 28.
 
 ## Contract
 
@@ -92,8 +92,8 @@ Every rule result carries one reason code. This table is the registry; the spell
 | `TARGET_VALUE_UNEXPECTED` | FAIL | The value is absent in the source and present in the target. |
 | `NULL_MISMATCH` | FAIL | The value is null in one document and a value in the other. |
 | `NULL_NOT_ALLOWED` | FAIL | The value is null in both documents and the rule is not nullable. |
-| `MALFORMED_VALUE` | ERROR | A value cannot be used: wrong type, invalid decimal literal, more than 28 significant digits, or a currency that is not three uppercase ASCII letters. |
-| `NUMERIC_OVERFLOW` | ERROR | The exact product `source * factor` is outside the supported range or needs more than 28 decimal places once trailing zeros are dropped. The engine never rounds a product silently. |
+| `MALFORMED_VALUE` | ERROR | A value cannot be used: wrong type, invalid decimal literal, a decimal outside the limits above, or a currency that is not three uppercase ASCII letters. |
+| `NUMERIC_OVERFLOW` | ERROR | The exact product `source * factor` is not representable: after the trailing zeros of its fraction are removed it still needs more than 28 decimal places or a coefficient above 2^96 - 1. The engine never rounds a product silently, and a product that is representable is never refused because of the size of an intermediate value. |
 | `UNSUPPORTED_RULE` | INDETERMINATE | The rule kind is reserved and not implemented. Never PASS. |
 
 ### Error codes
@@ -139,7 +139,7 @@ Limitations: reason codes and rule ids still disclose which attribute failed and
 - Quantity conversion factors are supplied by the contract author. The verifier does not check dimensional correctness or consult a unit registry. An established units implementation (UCUM) has not been integrated; this is an open decision, not a claim of unit-safety.
 - Currency codes are format-checked, not looked up in ISO 4217. Minor-unit exponents are declared in the contract, not derived from the currency.
 - Equal strings are compared byte-for-byte; visually identical Unicode strings with different code points do not match.
-- Only the first 28 significant digits are supported (library limit).
+- Decimals are limited to a scale of 28 and a coefficient of 2^96 - 1 (the storage format of the decimal library). This is not "28 significant digits": see ADR-0006.
 - Correctness of the output depends on correctness of the contract. A report states what was checked, not that either document is true.
 
 ## Proof boundary (designed, not implemented)

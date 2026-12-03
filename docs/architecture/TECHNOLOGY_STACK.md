@@ -66,7 +66,7 @@ Workflow token permissions and other repository settings: see [the settings chec
 
 | Format | Standard | Use | Rationale | Limitations |
 |---|---|---|---|---|
-| JSON | ECMA-404, RFC 8259 | Contract, source, target, report | Universal; human-readable; sufficient for the current scope | No schema file yet; nesting depth capped at 128 by `serde_json` default |
+| JSON | ECMA-404, RFC 8259 | Contract, source, target, report | Universal; human-readable; sufficient for the current scope | No schema file yet; maximum accepted nesting depth 127 (`serde_json` recursion limit) |
 | JSON Pointer | RFC 6901 | Field locations in contracts | Standard; unambiguous path syntax | No query language; locates one value at a time |
 | Decimal string | `-?(0|[1-9][0-9]*)(\.[0-9]+)?` | Quantities in data | Exact representation; no float ambiguity | Custom format; not a named standard |
 | Semantic contract | `meaningproof.semantic-contract` v0.1.0 | Rule declarations | Defined in `docs/design/MVP_CONTRACT_AND_REPORT.md` | No JSON Schema file; Rust types are the only machine-readable definition |
@@ -74,7 +74,7 @@ Workflow token permissions and other repository settings: see [the settings chec
 
 **Canonicalization note.** The report is serialized with `serde_json::to_string_pretty` with field order determined by struct definition order. This is deterministic within a single build but is not a named canonicalization standard. RFC 8785 (JCS) is a candidate for a future proof layer but has not been adopted. CBOR (RFC 8949) is not used.
 
-**Numeric precision.** Decimal quantities use `rust_decimal`'s 96-bit fixed-point representation, giving at most 28 significant digits. Values outside this range are rejected. This is not a claim of UCUM compliance.
+**Numeric precision.** Decimal quantities use `rust_decimal`'s 96-bit fixed-point representation: a scale of at most 28 and a coefficient of at most 2^96 - 1. Values outside this range are rejected, never rounded; products are computed exactly in 256-bit integer arithmetic (ADR-0006). This is not a claim of UCUM compliance.
 
 **Currency codes.** Currency fields must be three uppercase ASCII letters. ISO 4217 membership is not checked. Minor-unit exponents are declared in the contract, not derived from a registry.
 

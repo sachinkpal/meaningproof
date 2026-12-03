@@ -50,6 +50,16 @@ Run the tests with `cargo test --locked`.
 
 A PASS does not mean the data is true, that the contract is complete, or that the data conforms to an industry standard. A hash, a signature or a blockchain anchor would not change that.
 
+## Challenge it
+
+The aim is independent scrutiny, not adoption. You can reproduce a result, dispute it, or write your own implementation, without asking anyone.
+
+- **Reproduce and question results.** [`examples/challenges/cases.json`](examples/challenges/cases.json) lists 33 cases (quantity, unit and scale, identifiers, amounts, rounding, missing values, unsupported rules, malformed input), each with the files, the question and what the tool reports today. Those results are the author's and have not been independently reviewed. See the [verification challenges](docs/community/VERIFICATION_CHALLENGES.md).
+- **Implement it yourself, in any language.** [Independent implementations](docs/community/INDEPENDENT_IMPLEMENTATIONS.md) explains how and how to compare. There is no conformance suite yet, so no implementation can be called conformant.
+- **Questions and honest limits.** [FAQ](docs/community/FAQ.md).
+
+What this project does **not** claim: that data is true, that it beats SQL or schema validation (on 22 cases, hand-written SQL gave the same results), that anyone needs it, that it is secure beyond what its [review](docs/security/PHASE_5_SECURITY_REVIEW.md) found, or that it is a standard.
+
 ## Status
 
 | Area | Status |
@@ -57,16 +67,16 @@ A PASS does not mean the data is true, that the contract is complete, or that th
 | Rust verifier and CLI: identity, monetary and quantity rules, exact decimals, deterministic reports | Implemented, experimental |
 | Reports without input values by default | Implemented, experimental |
 | Synthetic supply-chain and finance examples | Implemented |
-| Public testing program | Designed; no submissions yet |
+| Public challenge list (33 cases) and testing program | Prepared; no submissions yet |
 | Written protocol specification, schemas, conformance suite | Planned |
 | Fingerprints, signatures, portable proofs | Planned |
 | GTIN or GS1 validation, UCUM unit registry, ISO 4217 registry | Not supported |
 | Currency conversion, relationship rules | Reserved; always INDETERMINATE |
 | Batch runs, record matching, input other than JSON | Not supported |
 | AI semantic verification | Research only: [notes](docs/research/AI_SEMANTIC_VERIFICATION.md) |
-| Independent implementation | Not started |
+| Independent implementation | Invited, experimental; none exists; no conformance suite |
 
-Current limits: one record pair per run, JSON only, conversion factors come from the contract and are not checked against a unit registry, 28 significant decimal digits, tested on synthetic data only. CI runs the tests on Linux and with the minimum Rust version for every pull request, and on macOS for every push to `main` and weekly. Windows is not tested.
+Current limits: one record pair per run, JSON only, conversion factors come from the contract and are not checked against a unit registry, decimals with a scale of at most 28 and a coefficient of at most 2^96 - 1, tested on synthetic data only. CI runs the tests on Linux and with the minimum Rust version for every pull request, and on macOS for every push to `main` and weekly. Windows is not tested.
 
 ## Contribute
 
@@ -81,7 +91,7 @@ Contributions, bug reports, test cases and challenges to the rules are welcome. 
 | What is covered | [Use cases](docs/research/USE_CASE_CATALOG.md), [verification cases](docs/architecture/VERIFICATION_CASE_CATALOG.md), [supply-chain scope](docs/validation/SUPPLY_CHAIN_USE_CASE.md) |
 | Evidence and comparisons | [Against hand-written SQL and dbt-audit-helper](docs/validation/COMPETITIVE_MATRIX.md), [acceptance and test integrity](docs/validation/MVP_ACCEPTANCE_AND_PILOT.md) |
 | Direction | [Roadmap](docs/ROADMAP.md), [changelog](CHANGELOG.md) |
-| Taking part | [Contributing](CONTRIBUTING.md), [contributor journey](docs/community/CONTRIBUTOR_JOURNEY.md), [good first issues](docs/community/GOOD_FIRST_ISSUES.md), [verification challenges](docs/community/VERIFICATION_CHALLENGES.md), [testing program](docs/community/TESTING_PROGRAM.md), [RFC process](docs/community/RFC_PROCESS.md), [community guide](docs/community/COMMUNITY_GUIDE.md), [code of conduct](CODE_OF_CONDUCT.md) |
+| Taking part | [MeaningProof in 60 seconds](docs/community/MEANINGPROOF_IN_60_SECONDS.md), [why and when not](docs/community/WHY_MEANINGPROOF.md), [Contributing](CONTRIBUTING.md), [contributor journey](docs/community/CONTRIBUTOR_JOURNEY.md), [good first issues](docs/community/GOOD_FIRST_ISSUES.md), [FAQ](docs/community/FAQ.md), [independent implementations](docs/community/INDEPENDENT_IMPLEMENTATIONS.md), [verification challenges](docs/community/VERIFICATION_CHALLENGES.md), [testing program](docs/community/TESTING_PROGRAM.md), [RFC process](docs/community/RFC_PROCESS.md), [community guide](docs/community/COMMUNITY_GUIDE.md), [code of conduct](CODE_OF_CONDUCT.md) |
 | Governance and security | [Governance](GOVERNANCE.md), [security policy](SECURITY.md), [pull request governance](docs/security/PR_GOVERNANCE_POLICY.md), [risk register](docs/security/SECURITY_RISK_REGISTER.md), [audits](docs/security/PUBLIC_REPOSITORY_FORENSIC_AUDIT.md) |
 | Releases | [Versioning](VERSIONING.md), [release policy](docs/RELEASE_POLICY.md) |
 
