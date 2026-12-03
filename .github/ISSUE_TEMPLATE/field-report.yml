@@ -1,0 +1,57 @@
+name: Field report
+description: You tried MeaningProof on your own data and want to say what happened
+labels: ["type:research", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying it. A short honest report is more useful than a polished one, and "it found nothing" or "I could not make it run" are valid answers.
+
+        Do not paste real customer data, personal data or secrets. Describe the data in words, or use synthetic or sanitized values.
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happened
+      options:
+        - It found a real problem I did not know about
+        - It found only problems my existing checks already catch
+        - It found nothing
+        - I could not get it to run
+        - It gave a result I think is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: What you checked
+      description: The kind of data (for example a product export or a payment feed), which systems it moved between, and which rules you wrote.
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: What you use today, and whether it would have caught the same thing
+      description: For example a schema check, SQL assertions, dbt tests, Great Expectations, manual review, or nothing.
+    validations:
+      required: true
+  - type: textarea
+    id: missing
+    attributes:
+      label: What was missing or hard
+      description: Anything you needed and could not do, such as batch input, CSV, or writing the contract.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Commit hash and platform
+      description: The commit you built, your operating system and `rustc --version`.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This report contains no real customer data, personal data or secrets.
+          required: true
