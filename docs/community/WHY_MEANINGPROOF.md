@@ -33,7 +33,7 @@ What that means:
 3. **Portability.** The contract does not depend on a database. It can in principle be applied between systems that share no engine. Only one implementation exists, so portability across implementations is untested.
 4. **Same input, same report.** Determinism and the reason-code registry are tested; they are also achievable in SQL.
 
-None of these has been validated with practitioners. The [interview guide](../validation/INTERVIEW_GUIDE.md) and the [acceptance criteria](../validation/MVP_ACCEPTANCE_AND_PILOT.md) define how to test them and what result would show the idea is not worth continuing.
+None of these has been validated with practitioners. The [interview guide](../archive/INTERVIEW_GUIDE.md) and the [acceptance criteria](../validation/MVP_ACCEPTANCE_AND_PILOT.md) define how to test them and what result would show the idea is not worth continuing.
 
 ## When not to use it
 

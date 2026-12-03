@@ -1,10 +1,10 @@
 # Public repository forensic audit
 
-> **Historical finding.** This document is a snapshot taken on 2026-12-02 at the audited head. Present-tense statements about settings, workflows and tests describe that moment and are not edited. The current state of each control is in [Current control verification](SECURITY_RISK_REGISTER.md#current-control-verification) in the risk register.
+> **Historical finding.** This document is a snapshot taken on 2026-12-02 at the audited head. Present-tense statements about settings, workflows and tests describe that moment and are not edited. The current state of each control is in [Current control verification](../security/SECURITY_RISK_REGISTER.md#current-control-verification) in the risk register.
 
 **PUBLIC REPOSITORY: SECURITY GAPS FOUND**
 
-Audit date 2026-12-02, repository `sachinkpal/meaningproof` (public since 2026-12-02), audited head `7b6c3be`. This is the entry point to the audit set. It is a snapshot taken at the audited head: the current state of each finding is in the remediation log of the [risk register](SECURITY_RISK_REGISTER.md). Detailed CI/CD findings are in the [CI/CD audit](CI_CD_FORENSIC_AUDIT.md); open findings with priorities are in the [risk register](SECURITY_RISK_REGISTER.md); policies are in the [PR governance policy](PR_GOVERNANCE_POLICY.md), [contribution security standard](CONTRIBUTION_SECURITY_STANDARD.md) and [release security policy](RELEASE_SECURITY_POLICY.md). Settings stay in [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md).
+Audit date 2026-12-02, repository `sachinkpal/meaningproof` (public since 2026-12-02), audited head `7b6c3be`. This is the entry point to the audit set. It is a snapshot taken at the audited head: the current state of each finding is in the remediation log of the [risk register](../security/SECURITY_RISK_REGISTER.md). Detailed CI/CD findings are in the [CI/CD audit](CI_CD_FORENSIC_AUDIT.md); open findings with priorities are in the [risk register](../security/SECURITY_RISK_REGISTER.md); policies are in the [PR governance policy](../security/PR_GOVERNANCE_POLICY.md), [contribution security standard](../security/CONTRIBUTION_SECURITY_STANDARD.md) and [release security policy](../security/RELEASE_SECURITY_POLICY.md). Settings stay in [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md).
 
 Evidence labels: [RAN] command executed in this audit; [API] GitHub API read; [FILE] repository file; [NV] not verified; MANUAL = requires the founder to verify in the GitHub web interface. Recommendations are proposals; nothing was implemented, committed or pushed for this audit.
 
@@ -105,7 +105,7 @@ Apply and then verify in the web interface, recording date and result in the set
 3. **P2:** S-03, S-06 to S-09, S-12; release controls before any tag.
 4. **P3:** S-13, fuzzing and independent review.
 
-Exact files, acceptance criteria and risks of leaving each item open are in the [CI/CD audit plan](CI_CD_FORENSIC_AUDIT.md#10-implementation-plan-requires-founder-approval-nothing-below-is-done) and the [risk register](SECURITY_RISK_REGISTER.md).
+Exact files, acceptance criteria and risks of leaving each item open are in the [CI/CD audit plan](CI_CD_FORENSIC_AUDIT.md#10-implementation-plan-requires-founder-approval-nothing-below-is-done) and the [risk register](../security/SECURITY_RISK_REGISTER.md).
 
 ## 8. Prohibited without founder approval
 

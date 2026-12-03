@@ -27,7 +27,7 @@ The core never depends on the CLI. Where things live:
 | Report fields and redaction | `crates/meaningproof-core/src/report.rs` |
 | Command-line flags and exit codes | `crates/meaningproof-cli/src/main.rs` |
 
-More: [architecture overview](../design/ARCHITECTURE_OVERVIEW.md), [diagrams](../architecture/ARCHITECTURE_DIAGRAMS.md), [decision records](../architecture/decisions/), and the [contract and report format](../design/MVP_CONTRACT_AND_REPORT.md), which is also the registry of reason and error codes.
+More: [architecture overview](../design/ARCHITECTURE_OVERVIEW.md), [diagrams](../architecture/ARCHITECTURE_DIAGRAMS.md), [decision records](../architecture/decisions), and the [contract and report format](../design/MVP_CONTRACT_AND_REPORT.md), which is also the registry of reason and error codes.
 
 ## 3. Set up
 

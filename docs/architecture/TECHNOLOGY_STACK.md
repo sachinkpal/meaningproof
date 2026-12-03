@@ -60,7 +60,7 @@ Facts read from `Cargo.lock`, `cargo metadata` and `cargo tree` on this checkout
 | `codeql.yml` | Push, PR, weekly | CodeQL rust | Run on GitHub; fork pull request behavior unverified |
 | `release.yml` | Tag `v*` (coarse glob) | tag validation (`scripts/check-release-tag.sh`), test, build (linux, macos), attest, draft-release | Written; never run |
 
-Workflow token permissions and other repository settings: see [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md) and the [CI/CD audit](../security/CI_CD_FORENSIC_AUDIT.md).
+Workflow token permissions and other repository settings: see [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md) and the [CI/CD audit](../archive/CI_CD_FORENSIC_AUDIT.md).
 
 ## Data and wire formats
 

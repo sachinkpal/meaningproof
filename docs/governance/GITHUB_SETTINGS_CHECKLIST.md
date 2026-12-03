@@ -44,7 +44,7 @@ CODEOWNERS (`.github/CODEOWNERS`) requests review automatically; it becomes mand
 - Item 16 (partly): the ruleset allows squash merge only for pull requests into `main`. "Delete head branches after merge" was enabled on 2026-12-02 (read back through the API: `delete_branch_on_merge: true`). The repository-level merge-commit and rebase options are unchanged.
 - Item 19: label taxonomy applied on 2026-12-02: six existing labels renamed (`bug` to `type:bug`, `enhancement` to `type:feature`, `documentation` to `type:documentation`, `test-case` to `type:testing`, `protocol` to `area:protocol`, `needs-triage` to `status:triage`) and 18 created; 31 labels read back through the API. Until the pull request carrying the updated issue forms is merged, the forms on `main` name the old label names and would create issues without labels.
 - Item 20: the Discussions contact link was removed from `.github/ISSUE_TEMPLATE/config.yml` instead of enabling Discussions (Discussions remain disabled).
-- Items 6, 7, 10, 14, 18, 21, 22: confirmed not configured or not matching the recommendation (no tag ruleset, 0 tags, 0 environments, allowed actions "all", code scanning default setup not configured, merge commits allowed at repository level). See [the audit](../security/CI_CD_FORENSIC_AUDIT.md).
+- Items 6, 7, 10, 14, 18, 21, 22: confirmed not configured or not matching the recommendation (no tag ruleset, 0 tags, 0 environments, allowed actions "all", code scanning default setup not configured, merge commits allowed at repository level). See [the audit](../archive/CI_CD_FORENSIC_AUDIT.md).
 
 Not verified: the other items. No workflow run result could be read through the API on 2026-12-02.
 

@@ -1,6 +1,6 @@
 # Release security policy
 
-Status: Designed. No release, tag or package exists, and the release workflow has never run. This policy adds security controls to the release process in [docs/RELEASE_POLICY.md](../RELEASE_POLICY.md), which remains the source for the checklist, authorization and consumer verification commands. Findings behind it are in the [audit](CI_CD_FORENSIC_AUDIT.md). Normative words follow RFC 2119 and RFC 8174.
+Status: Designed. No release, tag or package exists, and the release workflow has never run. This policy adds security controls to the release process in [docs/RELEASE_POLICY.md](../RELEASE_POLICY.md), which remains the source for the checklist, authorization and consumer verification commands. Findings behind it are in the [audit](../archive/CI_CD_FORENSIC_AUDIT.md). Normative words follow RFC 2119 and RFC 8174.
 
 ## Authority
 

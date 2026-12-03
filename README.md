@@ -60,7 +60,7 @@ The aim is independent scrutiny, not adoption. You can reproduce a result, dispu
 - **Implement it yourself, in any language.** [Independent implementations](docs/community/INDEPENDENT_IMPLEMENTATIONS.md) explains how and how to compare. There is no conformance suite yet, so no implementation can be called conformant.
 - **Questions and honest limits.** [FAQ](docs/community/FAQ.md).
 
-What this project does **not** claim: that data is true, that it beats SQL or schema validation (on 22 cases, hand-written SQL gave the same results), that anyone needs it, that it is secure beyond what its [review](docs/security/PHASE_5_SECURITY_REVIEW.md) found, or that it is a standard.
+What this project does **not** claim: that data is true, that it beats SQL or schema validation (on 22 cases, hand-written SQL gave the same results), that anyone needs it, that it is secure beyond what its [review](docs/archive/PHASE_5_SECURITY_REVIEW.md) found, or that it is a standard.
 
 ## Status
 
@@ -88,13 +88,13 @@ Contributions, bug reports, test cases and challenges to the rules are welcome. 
 
 | Topic | Where |
 |---|---|
-| How it is built | [Architecture overview](docs/design/ARCHITECTURE_OVERVIEW.md), [diagrams](docs/architecture/ARCHITECTURE_DIAGRAMS.md), [decision records](docs/architecture/decisions/), [technology stack](docs/architecture/TECHNOLOGY_STACK.md), [naming conventions](docs/architecture/NAMING_CONVENTIONS.md) |
+| How it is built | [Architecture overview](docs/design/ARCHITECTURE_OVERVIEW.md), [diagrams](docs/architecture/ARCHITECTURE_DIAGRAMS.md), [decision records](docs/architecture/decisions), [technology stack](docs/architecture/TECHNOLOGY_STACK.md), [naming conventions](docs/architecture/NAMING_CONVENTIONS.md) |
 | Contract and report format | [MVP_CONTRACT_AND_REPORT.md](docs/design/MVP_CONTRACT_AND_REPORT.md) |
 | What is covered | [Use cases](docs/research/USE_CASE_CATALOG.md), [verification cases](docs/architecture/VERIFICATION_CASE_CATALOG.md), [supply-chain scope](docs/validation/SUPPLY_CHAIN_USE_CASE.md) |
 | Evidence and comparisons | [Against hand-written SQL and dbt-audit-helper](docs/validation/COMPETITIVE_MATRIX.md), [acceptance and test integrity](docs/validation/MVP_ACCEPTANCE_AND_PILOT.md) |
 | Direction | [Roadmap](docs/ROADMAP.md), [changelog](CHANGELOG.md) |
 | Taking part | [MeaningProof in 60 seconds](docs/community/MEANINGPROOF_IN_60_SECONDS.md), [why and when not](docs/community/WHY_MEANINGPROOF.md), [Contributing](CONTRIBUTING.md), [contributor journey](docs/community/CONTRIBUTOR_JOURNEY.md), [good first issues](docs/community/GOOD_FIRST_ISSUES.md), [FAQ](docs/community/FAQ.md), [independent implementations](docs/community/INDEPENDENT_IMPLEMENTATIONS.md), [verification challenges](docs/community/VERIFICATION_CHALLENGES.md), [community discovery plan](docs/community/COMMUNITY_DISCOVERY.md), [practitioner evidence](docs/community/PRACTITIONER_EVIDENCE.md), [project research](docs/community/PROJECT_RESEARCH.md), [testing program](docs/community/TESTING_PROGRAM.md), [RFC process](docs/community/RFC_PROCESS.md), [community guide](docs/community/COMMUNITY_GUIDE.md), [code of conduct](CODE_OF_CONDUCT.md) |
-| Governance and security | [Governance](GOVERNANCE.md), [security policy](SECURITY.md), [pull request governance](docs/security/PR_GOVERNANCE_POLICY.md), [risk register](docs/security/SECURITY_RISK_REGISTER.md), [audits](docs/security/PUBLIC_REPOSITORY_FORENSIC_AUDIT.md) |
+| Governance and security | [Governance](GOVERNANCE.md), [security policy](SECURITY.md), [pull request governance](docs/security/PR_GOVERNANCE_POLICY.md), [risk register](docs/security/SECURITY_RISK_REGISTER.md), [audits](docs/archive/PUBLIC_REPOSITORY_FORENSIC_AUDIT.md) |
 | Releases | [Versioning](VERSIONING.md), [release policy](docs/RELEASE_POLICY.md) |
 
 ## Principles

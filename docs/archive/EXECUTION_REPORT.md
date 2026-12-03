@@ -48,11 +48,11 @@ No external user, reviewer or second implementation exists. The comparison is no
 |---|---|---|
 | Review and merge these documents through a pull request | GitHub | Yes |
 | Decide whether to enable Discussions | Settings, General | Yes |
-| Publish the six good first issues from [GOOD_FIRST_ISSUES.md](GOOD_FIRST_ISSUES.md) | Issues | Issues can be closed; closing is visible |
+| Publish the six good first issues from [GOOD_FIRST_ISSUES.md](../community/GOOD_FIRST_ISSUES.md) | Issues | Issues can be closed; closing is visible |
 | Approve or reject any public post | Not applicable | No: public posts persist |
 | Add topics to the repository | Settings, General | Yes |
 | Create the `release` environment and tag ruleset before any tag | Settings | Yes |
 
 ## Recommended next step
 
-Merge the documents, then spend the next two weeks on practitioner conversations using [INTERVIEW_GUIDE.md](../validation/INTERVIEW_GUIDE.md). A post is more useful after at least one reader has tried the challenges.
+Merge the documents, then spend the next two weeks on practitioner conversations using [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md). A post is more useful after at least one reader has tried the challenges.

@@ -37,8 +37,8 @@ One authoritative document per topic. Link to it; do not duplicate its content. 
 | Community metrics and baseline | `docs/community/COMMUNITY_METRICS.md` | |
 | Public testing program | `docs/community/TESTING_PROGRAM.md` | CONTRIBUTING (reference) |
 | Security policy (vulnerability reporting) | `SECURITY.md` | Linked from README, CONTRIBUTING |
-| Public repository audit: exposure, public surface, overall status | `docs/security/PUBLIC_REPOSITORY_FORENSIC_AUDIT.md` | Other documents link to it; none restate findings |
-| CI/CD audit, workflow findings, recommended CI design, implementation plan | `docs/security/CI_CD_FORENSIC_AUDIT.md` | Other documents link to it; none restate findings |
+| Public repository audit: exposure, public surface, overall status | `docs/archive/PUBLIC_REPOSITORY_FORENSIC_AUDIT.md` | Other documents link to it; none restate findings |
+| CI/CD audit, workflow findings, recommended CI design, implementation plan | `docs/archive/CI_CD_FORENSIC_AUDIT.md` | Other documents link to it; none restate findings |
 | Open security and governance risks with priorities and founder decisions | `docs/security/SECURITY_RISK_REGISTER.md` | The audits link to it and do not repeat the list |
 | Pull request classes, approval matrix, required checks | `docs/security/PR_GOVERNANCE_POLICY.md` | CONTRIBUTING covers workflow and sign-off only |
 | Contributor and reviewer security requirements | `docs/security/CONTRIBUTION_SECURITY_STANDARD.md` | CONTRIBUTING links to it |
@@ -91,7 +91,7 @@ One authoritative document per topic. Link to it; do not duplicate its content. 
 | File | Notes |
 |---|---|
 | `docs/validation/MVP_ACCEPTANCE_AND_PILOT.md` | Test integrity, pilot design, decision thresholds; linked from README |
-| `docs/validation/INTERVIEW_GUIDE.md`, `docs/validation/INTERVIEW_FINDINGS_TEMPLATE.md` | Templates only; no interviews exist. Completed findings must never be committed |
+| `docs/archive/INTERVIEW_GUIDE.md`, `docs/archive/INTERVIEW_FINDINGS_TEMPLATE.md` | Templates only; no interviews exist. Completed findings must never be committed |
 | `docs/governance/GITHUB_SETTINGS_CHECKLIST.md` | Settings checklist; no secrets |
 
 ### INTERNAL (operational / founder-private; must not be published)

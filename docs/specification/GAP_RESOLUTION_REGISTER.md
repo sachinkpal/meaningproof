@@ -1,6 +1,6 @@
 # Gap resolution register
 
-Status: draft, 2026-12-03, hardened after the founder's decisions of that date; the entries G-02, G-03, G-05, G-06, G-11 and G-25 carry the outcome of their implementation. Resolves, in proposal form, the 21 gaps recorded in [CONFORMANCE_READINESS.md](../design/CONFORMANCE_READINESS.md) and one more found while resolving them (G-25). Every proposal points to a requirement in the [specification draft](PROTOCOL_SPECIFICATION.md). **No proposal is adopted until the founder decides it.** No Rust code was changed. Nothing here edits the MVP format document to match the code; where code and document differ, the difference is recorded and the choice is left to a decision.
+Status: draft, 2026-12-03, hardened after the founder's decisions of that date; the entries G-02, G-03, G-05, G-06, G-11 and G-25 carry the outcome of their implementation. Resolves, in proposal form, the 21 gaps recorded in [CONFORMANCE_READINESS.md](../archive/CONFORMANCE_READINESS.md) and one more found while resolving them (G-25). Every proposal points to a requirement in the [specification draft](PROTOCOL_SPECIFICATION.md). **No proposal is adopted until the founder decides it.** No Rust code was changed. Nothing here edits the MVP format document to match the code; where code and document differ, the difference is recorded and the choice is left to a decision.
 
 ## How to read an entry
 

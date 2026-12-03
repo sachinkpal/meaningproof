@@ -24,21 +24,21 @@ Date: 2026-12-03. Scope: whether a stranger can find, understand, test, challeng
 | Need | Existing document or artifact |
 |---|---|
 | Problem statement and first demonstration (2.5 kg became 2.5 g) | [README](../../README.md) |
-| Contributor path from clone to pull request | [CONTRIBUTOR_JOURNEY.md](CONTRIBUTOR_JOURNEY.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) |
-| Six verified good first issues | [GOOD_FIRST_ISSUES.md](GOOD_FIRST_ISSUES.md); not yet published as issues |
-| Three public challenges with fixtures and tests | [VERIFICATION_CHALLENGES.md](VERIFICATION_CHALLENGES.md), `examples/challenges/`, `crates/meaningproof-core/tests/challenges.rs` |
+| Contributor path from clone to pull request | [CONTRIBUTOR_JOURNEY.md](../community/CONTRIBUTOR_JOURNEY.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) |
+| Six verified good first issues | [GOOD_FIRST_ISSUES.md](../community/GOOD_FIRST_ISSUES.md); not yet published as issues |
+| Three public challenges with fixtures and tests | [VERIFICATION_CHALLENGES.md](../community/VERIFICATION_CHALLENGES.md), `examples/challenges/`, `crates/meaningproof-core/tests/challenges.rs` |
 | Comparison with hand-written SQL and dbt-audit-helper on 22 cases | [COMPETITIVE_MATRIX.md](../validation/COMPETITIVE_MATRIX.md), `docs/validation/comparison/` |
-| Practitioner interview guide and kill criteria | [INTERVIEW_GUIDE.md](../validation/INTERVIEW_GUIDE.md), [MVP_ACCEPTANCE_AND_PILOT.md](../validation/MVP_ACCEPTANCE_AND_PILOT.md) |
-| RFC process, recognition policy, community roadmap and metrics | [RFC_PROCESS.md](RFC_PROCESS.md), [CONTRIBUTOR_RECOGNITION.md](CONTRIBUTOR_RECOGNITION.md), [COMMUNITY_ROADMAP.md](COMMUNITY_ROADMAP.md), [COMMUNITY_METRICS.md](COMMUNITY_METRICS.md) |
+| Practitioner interview guide and kill criteria | [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md), [MVP_ACCEPTANCE_AND_PILOT.md](../validation/MVP_ACCEPTANCE_AND_PILOT.md) |
+| RFC process, recognition policy, community roadmap and metrics | [RFC_PROCESS.md](../community/RFC_PROCESS.md), [CONTRIBUTOR_RECOGNITION.md](../community/CONTRIBUTOR_RECOGNITION.md), [COMMUNITY_ROADMAP.md](../community/COMMUNITY_ROADMAP.md), [COMMUNITY_METRICS.md](../community/COMMUNITY_METRICS.md) |
 | Release rules and security controls | [RELEASE_POLICY.md](../RELEASE_POLICY.md), [SECURITY_RISK_REGISTER.md](../security/SECURITY_RISK_REGISTER.md), [GITHUB_SETTINGS_CHECKLIST.md](../governance/GITHUB_SETTINGS_CHECKLIST.md) |
 | Draft outreach text | Local only and untracked, in the maintainer's private notes; nothing has been posted |
 
 ## Gaps
 
-1. **No outside signal.** No external issue or fork-based pull request exists. The need for the tool is an unvalidated hypothesis ([COMMUNITY_METRICS.md](COMMUNITY_METRICS.md)).
+1. **No outside signal.** No external issue or fork-based pull request exists. The need for the tool is an unvalidated hypothesis ([COMMUNITY_METRICS.md](../community/COMMUNITY_METRICS.md)).
 2. **Good first issues and challenges are documents, not issues.** A visitor browsing the Issues tab sees nothing. Publishing them is a founder action.
 3. **No place for questions.** Discussions are disabled; the issue tracker is for work items.
-4. **Challenges require a Rust build.** [VERIFICATION_CHALLENGES.md](VERIFICATION_CHALLENGES.md) gives commands for the reference tool but not a tool-independent statement of the problem, so a person without Rust cannot attempt one.
+4. **Challenges require a Rust build.** [VERIFICATION_CHALLENGES.md](../community/VERIFICATION_CHALLENGES.md) gives commands for the reference tool but not a tool-independent statement of the problem, so a person without Rust cannot attempt one.
 5. **The challenge set does not cover the two most common product-data defects directly.** Existing challenges are rounding policy, a look-alike character and an unsupported rule. The unit mix-up (kg to g), the lost GTIN leading zero and the scaled amount are fixtures in `examples/supply-chain/` and `examples/finance/` but are not packaged as challenges.
 6. **No sixty-second explanation and no honest comparison page.** The comparison evidence exists in [COMPETITIVE_MATRIX.md](../validation/COMPETITIVE_MATRIX.md) but is written as an evidence log, not as guidance on when to use which tool.
 7. **No `CITATION.cff`, no repository topics, no landing page.**
@@ -50,7 +50,7 @@ These matter because the project rule is one authoritative source per topic.
 
 | Proposed location (from the execution brief) | Existing authoritative location | Recommendation |
 |---|---|---|
-| `docs/challenges/` | [VERIFICATION_CHALLENGES.md](VERIFICATION_CHALLENGES.md) and `examples/challenges/` | Extend the existing document and fixtures. Do not create a second challenge tree. |
+| `docs/challenges/` | [VERIFICATION_CHALLENGES.md](../community/VERIFICATION_CHALLENGES.md) and `examples/challenges/` | Extend the existing document and fixtures. Do not create a second challenge tree. |
 | `research/benchmark/` | `docs/validation/comparison/` and the results section of [COMPETITIVE_MATRIX.md](../validation/COMPETITIVE_MATRIX.md) | Extend the existing comparison. A top-level `research/` directory would be a third location next to `docs/research/`. |
 | A new benchmark dataset | `examples/supply-chain/` (22 cases) and `examples/finance/` (11 targets) | Reuse. Add cases only where a gap is shown. |
 | "SQL detected all 22 cases" as a finding to investigate | Already recorded: SQL and MeaningProof both matched 22 of 22 | Keep as stated. No claim of superiority is supported. |
@@ -66,7 +66,7 @@ None found in the user-facing documents read for this audit. One point needs car
 | Risk | Effect | Mitigation |
 |---|---|---|
 | Launch material overstates maturity | Loss of credibility with the exact audience that can review it | Every draft states experimental status, 0 users, 0 independent reviews, and links to the limits |
-| Posting before practitioner input | The need may not exist; public posts are permanent | Interviews first ([INTERVIEW_GUIDE.md](../validation/INTERVIEW_GUIDE.md)); posts invite criticism, not adoption |
+| Posting before practitioner input | The need may not exist; public posts are permanent | Interviews first ([INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md)); posts invite criticism, not adoption |
 | Community-rule violations (self-promotion) | Removal or bans | Read each community's current rules on the day of posting |
 | Enabling Discussions with nobody to answer | Visible neglect | Enable only when the maintainer commits to a check cadence (see D-02 in the risk register for the single-maintainer risk) |
 | Publishing a challenge whose expected answer is wrong | An external reviewer finds it first | Expected results come from the written rules; challenges are run by tests in CI |
@@ -112,15 +112,15 @@ This section supersedes the audit above where they differ. The goal changed from
 
 ### The gap that matters most
 
-An independent developer who opens the repository on GitHub today sees the previous README, no specification, no case list, no guide and no new issue forms: **none of the work since the last merge is public**. Everything else in this section is secondary to getting the six commits reviewed and merged (the commands are in [the commit readiness report](../design/PHASE_5_COMMIT_READINESS.md)).
+An independent developer who opens the repository on GitHub today sees the previous README, no specification, no case list, no guide and no new issue forms: **none of the work since the last merge is public**. Everything else in this section is secondary to getting the six commits reviewed and merged (the commands are in [the commit readiness report](PHASE_5_COMMIT_READINESS.md)).
 
 ### Public-readiness gaps, and what was done about each
 
 | Gap | State |
 |---|---|
-| A reader cannot see the whole picture and the honest limits quickly | Fixed: README has a "Challenge it" section with what the project does not claim; [FAQ](FAQ.md) added |
+| A reader cannot see the whole picture and the honest limits quickly | Fixed: README has a "Challenge it" section with what the project does not claim; [FAQ](../community/FAQ.md) added |
 | Challenges were prose; an implementer without Rust had nothing machine-readable | Fixed: [`examples/challenges/cases.json`](../../examples/challenges/cases.json), 33 cases in eight themes, kept in step with the reference by a test; labelled experimental and unreviewed |
-| No path for a non-Rust implementation | Fixed: [independent implementations guide](INDEPENDENT_IMPLEMENTATIONS.md) with levels, pitfalls drawn from the decimal and JSON evidence, a stdlib comparison script (run: 33 of 33 agree with the reference) and honest labelling rules; new issue form |
+| No path for a non-Rust implementation | Fixed: [independent implementations guide](../community/INDEPENDENT_IMPLEMENTATIONS.md) with levels, pitfalls drawn from the decimal and JSON evidence, a stdlib comparison script (run: 33 of 33 agree with the reference) and honest labelling rules; new issue form |
 | No form for ambiguity in the written rules | Fixed: issue form **Protocol clarification** |
 | Good first issues partly obsolete | Fixed: re-verified; issue 4 (exponents) was done in Phase 5 and replaced; issue 3 corrected; four technical issues T1 to T4 added (each tied to a stated evidence gap) |
 | Questions have no place | Needs the founder: enable Discussions (below) |
@@ -146,7 +146,7 @@ Issue forms now present (9): bug report, feature proposal, protocol or research 
 
 ### Initial issue set
 
-Ten issues, each from [good first issues](GOOD_FIRST_ISSUES.md): six first issues and four technical ones (T1 verify JavaScript and Go parser behavior, T2 an experimental implementation of levels 1 and 2, T3 re-derive the decimal boundary expectations, T4 run on Windows). Each states the evidence, scope, acceptance and files; none exists to look busy. After the merge, from the repository root:
+Ten issues, each from [good first issues](../community/GOOD_FIRST_ISSUES.md): six first issues and four technical ones (T1 verify JavaScript and Go parser behavior, T2 an experimental implementation of levels 1 and 2, T3 re-derive the decimal boundary expectations, T4 run on Windows). Each states the evidence, scope, acceptance and files; none exists to look busy. After the merge, from the repository root:
 
 ```sh
 section() { awk -v h="$1" '$0 ~ ("^##+ " h) {p=1; next} p && /^##/ {exit} p' docs/community/GOOD_FIRST_ISSUES.md \

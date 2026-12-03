@@ -2,7 +2,7 @@
 
 Status: describes the code as it exists (engine 0.1.0). Boundaries marked "future" do not exist.
 
-Related: [diagrams](../architecture/ARCHITECTURE_DIAGRAMS.md), [decision records](../architecture/decisions/), [technology stack](../architecture/TECHNOLOGY_STACK.md), [source-of-truth map](../architecture/SOURCE_OF_TRUTH_MAP.md).
+Related: [diagrams](../architecture/ARCHITECTURE_DIAGRAMS.md), [decision records](../architecture/decisions), [technology stack](../architecture/TECHNOLOGY_STACK.md), [source-of-truth map](../architecture/SOURCE_OF_TRUTH_MAP.md).
 
 ## Workspace
 

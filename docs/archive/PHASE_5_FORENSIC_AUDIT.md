@@ -80,7 +80,7 @@ No document claims conformance with GS1, UCUM, I-JSON, RFC 8785 or any other sta
 
 ## 6. Security observations
 
-See the [security review](../security/PHASE_5_SECURITY_REVIEW.md). In short: no High or Critical finding in what was reviewed; one low-severity resource finding (memory about 18 times input size), no fuzzing, `cargo-deny` and `cargo-audit` not run locally (the MSRV 1.88 tests did pass locally; an OSV query of all 77 locked crates found no advisory), release workflow never run.
+See the [security review](PHASE_5_SECURITY_REVIEW.md). In short: no High or Critical finding in what was reviewed; one low-severity resource finding (memory about 18 times input size), no fuzzing, `cargo-deny` and `cargo-audit` not run locally (the MSRV 1.88 tests did pass locally; an OSV query of all 77 locked crates found no advisory), release workflow never run.
 
 ## 7. Build and test evidence
 

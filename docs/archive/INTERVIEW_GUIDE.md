@@ -48,4 +48,4 @@ Closing: Who else has seen incidents like this? Is it acceptable to contact them
 
 ## After the interview
 
-Fill the findings template within 24 hours, quoting the participant verbatim where possible. Assign the evidence level (L0 to L5) using the definitions in [MVP_ACCEPTANCE_AND_PILOT.md](MVP_ACCEPTANCE_AND_PILOT.md). Mark every statement as fact (stated by the participant about a specific event), assumption or hypothesis (interviewer's inference).
+Fill the findings template within 24 hours, quoting the participant verbatim where possible. Assign the evidence level (L0 to L5) using the definitions in [MVP_ACCEPTANCE_AND_PILOT.md](../validation/MVP_ACCEPTANCE_AND_PILOT.md). Mark every statement as fact (stated by the participant about a specific event), assumption or hypothesis (interviewer's inference).

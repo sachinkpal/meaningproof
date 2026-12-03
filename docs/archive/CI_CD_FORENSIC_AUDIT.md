@@ -1,8 +1,8 @@
 # CI/CD and pull request forensic audit
 
-> **Historical finding.** This document is a snapshot taken on 2026-12-02 at the audited head. Present-tense statements about settings, workflows and tests describe that moment and are not edited. The current state of each control is in [Current control verification](SECURITY_RISK_REGISTER.md#current-control-verification) in the risk register.
+> **Historical finding.** This document is a snapshot taken on 2026-12-02 at the audited head. Present-tense statements about settings, workflows and tests describe that moment and are not edited. The current state of each control is in [Current control verification](../security/SECURITY_RISK_REGISTER.md#current-control-verification) in the risk register.
 
-Status: audit report. First audited at commit `27e2640`, updated the same day after commit `7b6c3be` was pushed and the first workflow runs became readable. Findings describe the state at that time. The overall verdict and exposure results are in the [public repository audit](PUBLIC_REPOSITORY_FORENSIC_AUDIT.md); open findings and their priorities are in the [risk register](SECURITY_RISK_REGISTER.md), which is the only place the register is kept. Recommendations are proposals (Designed); none is implemented. Companion documents: [PR governance policy](PR_GOVERNANCE_POLICY.md), [contribution security standard](CONTRIBUTION_SECURITY_STANDARD.md), [release security policy](RELEASE_SECURITY_POLICY.md). Settings are tracked in [the GitHub settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md), which stays the single source for settings and their verification status.
+Status: audit report. First audited at commit `27e2640`, updated the same day after commit `7b6c3be` was pushed and the first workflow runs became readable. Findings describe the state at that time. The overall verdict and exposure results are in the [public repository audit](PUBLIC_REPOSITORY_FORENSIC_AUDIT.md); open findings and their priorities are in the [risk register](../security/SECURITY_RISK_REGISTER.md), which is the only place the register is kept. Recommendations are proposals (Designed); none is implemented. Companion documents: [PR governance policy](../security/PR_GOVERNANCE_POLICY.md), [contribution security standard](../security/CONTRIBUTION_SECURITY_STANDARD.md), [release security policy](../security/RELEASE_SECURITY_POLICY.md). Settings are tracked in [the GitHub settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md), which stays the single source for settings and their verification status.
 
 Evidence labels: **[RAN]** a command executed during this audit; **[API]** read from the GitHub API during this audit; **[FILE]** read from a file in the repository; **[NV]** not verified.
 
@@ -44,7 +44,7 @@ The repository is not ready to accept external pull requests as a controlled pro
 
 ### Must be fixed before accepting external pull requests
 
-R-01, R-02, R-03, R-07, R-08, R-09 and R-23 in the [risk register](SECURITY_RISK_REGISTER.md): enforce a ruleset with required checks and code-owner review, confirm Security and CodeQL runs so the required check names are real, add semantic guards and the structured pull request template, and keep workflow, script, policy and dependency files behind code-owner review.
+R-01, R-02, R-03, R-07, R-08, R-09 and R-23 in the [risk register](../security/SECURITY_RISK_REGISTER.md): enforce a ruleset with required checks and code-owner review, confirm Security and CodeQL runs so the required check names are real, add semantic guards and the structured pull request template, and keep workflow, script, policy and dependency files behind code-owner review.
 
 ### Must be fixed before publishing official releases
 
@@ -146,7 +146,7 @@ Expected results in the tests were written by the same author as the rules and t
 
 ### Changes that MUST require Code Owner approval
 
-Any change to: `crates/meaningproof-core/src/` (every file); `crates/meaningproof-cli/src/main.rs` (exit codes, flags); `crates/**/tests/` and `examples/` (expected results); `docs/design/MVP_CONTRACT_AND_REPORT.md`; `Cargo.toml`, `Cargo.lock`, `deny.toml`; `.github/`; `scripts/`; `LICENSE`, `NOTICE`, `SECURITY.md`, `GOVERNANCE.md`, `VERSIONING.md`, `docs/GOVERNANCE.md`, `docs/RELEASE_POLICY.md`, `docs/governance/`, `docs/security/`; and any new `.cargo/`, `rust-toolchain.toml`, `clippy.toml`, `rustfmt.toml`, `build.rs`. Today `CODEOWNERS` already assigns all of these to the founder through `*`. The approval matrix is in the [PR governance policy](PR_GOVERNANCE_POLICY.md).
+Any change to: `crates/meaningproof-core/src/` (every file); `crates/meaningproof-cli/src/main.rs` (exit codes, flags); `crates/**/tests/` and `examples/` (expected results); `docs/design/MVP_CONTRACT_AND_REPORT.md`; `Cargo.toml`, `Cargo.lock`, `deny.toml`; `.github/`; `scripts/`; `LICENSE`, `NOTICE`, `SECURITY.md`, `GOVERNANCE.md`, `VERSIONING.md`, `docs/GOVERNANCE.md`, `docs/RELEASE_POLICY.md`, `docs/governance/`, `docs/security/`; and any new `.cargo/`, `rust-toolchain.toml`, `clippy.toml`, `rustfmt.toml`, `build.rs`. Today `CODEOWNERS` already assigns all of these to the founder through `*`. The approval matrix is in the [PR governance policy](../security/PR_GOVERNANCE_POLICY.md).
 
 ## 6. Architecture and structure check
 
@@ -225,7 +225,7 @@ No SLSA level is claimed or evaluated.
 
 ## 9. Risk register
 
-The register lives in [SECURITY_RISK_REGISTER.md](SECURITY_RISK_REGISTER.md) with IDs R-01 to R-31 and decisions D-01 to D-05. It is not repeated here. Priorities use the implementation scale defined there (P0 immediate, P1 before external contributions at scale, P2 before an alpha release, P3 long-term).
+The register lives in [SECURITY_RISK_REGISTER.md](../security/SECURITY_RISK_REGISTER.md) with IDs R-01 to R-31 and decisions D-01 to D-05. It is not repeated here. Priorities use the implementation scale defined there (P0 immediate, P1 before external contributions at scale, P2 before an alpha release, P3 long-term).
 
 ## 10. Implementation plan (requires founder approval; nothing below is done)
 
@@ -241,8 +241,8 @@ The register lives in [SECURITY_RISK_REGISTER.md](SECURITY_RISK_REGISTER.md) wit
 | S-08 | Release reproducibility and SBOM | `rust-toolchain.toml` or `release.yml`; SBOM step in `release.yml` | Toolchain version recorded in the release; SBOM attached; checksums and attestation verify as described in the release policy |
 | S-09 | Actions allow-list | Settings > Actions > General (checklist item 7) | Only named actions run; an unpinned action in a test branch is rejected |
 | S-10 | Update documents | `docs/governance/GITHUB_SETTINGS_CHECKLIST.md`, `docs/architecture/SOURCE_OF_TRUTH_MAP.md`, `CHANGELOG.md` | Each completed step is recorded with the verification command and date; no setting is described as enabled without verification |
-| S-11 | Pull request and issue templates | `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/config.yml`, `.github/ISSUE_TEMPLATE/*.yml`; labels in Settings > Labels | Template asks every question listed in the [PR governance policy](PR_GOVERNANCE_POLICY.md#pull-request-template); Discussions link removed or Discussions enabled; labels used by templates exist |
+| S-11 | Pull request and issue templates | `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/config.yml`, `.github/ISSUE_TEMPLATE/*.yml`; labels in Settings > Labels | Template asks every question listed in the [PR governance policy](../security/PR_GOVERNANCE_POLICY.md#pull-request-template); Discussions link removed or Discussions enabled; labels used by templates exist |
 | S-12 | Public accuracy | `README.md` (CI statement), repository description and topics (Settings), `docs/ROADMAP.md`, `docs/validation/MVP_ACCEPTANCE_AND_PILOT.md`, `docs/validation/COMPETITIVE_MATRIX.md` | README matches the verified CI state; description does not claim a published protocol; founder-operational content handled per decision D-03; third-party statements reviewed for accuracy |
 | S-13 | Hygiene | `.gitattributes` (new), `crates/meaningproof-core/Cargo.toml` | Line endings normalized; duplicate `serde_json` entry removed with tests and `Cargo.lock` unchanged |
 
-Founder decisions needed: D-01 to D-05 in the [risk register](SECURITY_RISK_REGISTER.md).
+Founder decisions needed: D-01 to D-05 in the [risk register](../security/SECURITY_RISK_REGISTER.md).

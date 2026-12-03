@@ -21,7 +21,7 @@ An RFC is not needed for bug fixes that keep documented behavior, new tests and 
 2. **Draft.** Copy the template below into `docs/rfcs/NNNN-short-title.md` (`NNNN` is the next free number) and open a pull request with status `Draft`. The `docs/rfcs/` directory is created by the first RFC.
 3. **Review period.** The pull request stays open for at least 14 days for comment, unless the RFC only fixes a defect. Anyone may comment. The author answers and revises; the history of changes stays visible in the pull request.
 4. **Decision.** The founder records one of Accepted, Rejected or Withdrawn, with the reasons, in the RFC and in the pull request. A decision is not a vote. No count of comments or reactions decides it.
-5. **After acceptance.** Implementation is a separate pull request that references the RFC and follows the usual rules: tests whose expected results come from the RFC, updated documentation and format registry, a changelog entry, and an [ADR](../architecture/decisions/) if the RFC changes the architecture. The RFC being accepted does not accept any particular implementation.
+5. **After acceptance.** Implementation is a separate pull request that references the RFC and follows the usual rules: tests whose expected results come from the RFC, updated documentation and format registry, a changelog entry, and an [ADR](../architecture/decisions) if the RFC changes the architecture. The RFC being accepted does not accept any particular implementation.
 
 ## Statuses
 

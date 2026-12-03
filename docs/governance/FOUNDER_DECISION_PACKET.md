@@ -16,9 +16,9 @@ Status: 2026-12-03. A single document for the founder to decide every open quest
 | D-6, D-7 (examples), D-9 | Review levels; fate of `examples/`; standards register entries | Section 10 | D-6 blocks mandatory vectors |
 | Unnumbered | Housekeeping and findings that need your approval: section 11 | Section 11 | Commit grouping blocks CI evidence |
 
-Closed since the previous packet (approved on 2026-12-03 and implemented in the working tree, uncommitted): D-1, D-2, D-3 (M2), D-4 (stage model), D-5 (Python runner, future), D-14 (depth 127), D-17 (strict `decimal` and `none`), D-21 (strict reserved rules), D-22 (value-based exact products). Their evidence is in the [Phase 4 report](../design/PHASE_4_IMPLEMENTATION_REPORT.md) and [ADR-0006](../architecture/decisions/ADR-0006-decimal-semantics.md). **D-22 is not open**: it was approved and implemented.
+Closed since the previous packet (approved on 2026-12-03 and implemented in the working tree, uncommitted): D-1, D-2, D-3 (M2), D-4 (stage model), D-5 (Python runner, future), D-14 (depth 127), D-17 (strict `decimal` and `none`), D-21 (strict reserved rules), D-22 (value-based exact products). Their evidence is in the [Phase 4 report](../archive/PHASE_4_IMPLEMENTATION_REPORT.md) and [ADR-0006](../architecture/decisions/ADR-0006-decimal-semantics.md). **D-22 is not open**: it was approved and implemented.
 
-Which of these decisions block the public experimental launch, which block conformance and which block a first release is in the Phase 6 section of the [community readiness audit](../community/COMMUNITY_READINESS_AUDIT.md): none of them has to be answered before an explicitly experimental public challenge programme.
+Which of these decisions block the public experimental launch, which block conformance and which block a first release is in the Phase 6 section of the [community readiness audit](../archive/COMMUNITY_READINESS_AUDIT.md): none of them has to be answered before an explicitly experimental public challenge programme.
 
 ## 2. How to answer
 
@@ -252,7 +252,7 @@ Statuses as of 2026-12-03. "Open" means no decision has been taken.
 
 ## 11. Items that need your approval and have no decision identifier
 
-1. **The commit grouping and the signed commits.** Nothing is committed. The plan is in [Phase 5 commit readiness](../design/PHASE_5_COMMIT_READINESS.md). Without commits, the CI evidence (cargo-deny, cargo-audit, macOS, and the CI repeat of MSRV 1.88, which already passed locally) cannot be obtained.
+1. **The commit grouping and the signed commits.** Nothing is committed. The plan is in [Phase 5 commit readiness](../archive/PHASE_5_COMMIT_READINESS.md). Without commits, the CI evidence (cargo-deny, cargo-audit, macOS, and the CI repeat of MSRV 1.88, which already passed locally) cannot be obtained.
 2. **The proptest regression file** `crates/meaningproof-core/tests/decimal_boundaries.proptest-regressions`. It holds one seed, written when the property test failed against the previous implementation. Recommendation: **track it**. It is small, deterministic and replayed on every run; the failing case it encodes is also written out as an explicit test (`the_case_found_by_the_property_test_against_the_previous_implementation`), so the regression is preserved even if the file is later removed. Removing it needs no proof of obsolescence now because the case is preserved elsewhere, but proptest's own guidance is to keep such files.
-3. **Findings of the security review that need approval to act on** (section F of the [security review](../security/PHASE_5_SECURITY_REVIEW.md)): the memory amplification of about 18 times the input size and the CPU time on adversarial 8 MiB inputs, and whether to lower the default `--max-input-bytes` or document the cost. Not urgent for a local tool; a decision before any embedding in a service.
+3. **Findings of the security review that need approval to act on** (section F of the [security review](../archive/PHASE_5_SECURITY_REVIEW.md)): the memory amplification of about 18 times the input size and the CPU time on adversarial 8 MiB inputs, and whether to lower the default `--max-input-bytes` or document the cost. Not urgent for a local tool; a decision before any embedding in a service.
 4. **The untracked internal draft** `docs/releases/DRAFT-public-alpha.md`: keep it untracked (it was excluded on purpose earlier).

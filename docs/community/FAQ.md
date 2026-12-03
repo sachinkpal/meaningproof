@@ -45,7 +45,7 @@ Everything. In particular: the protocol specification is a draft that nobody has
 
 ## Is it secure?
 
-It is a local tool with no network function, no stored data and no secrets, with size, depth and rule-count limits, and no unsafe code. It has not been audited, it has no fuzzing yet, and its security review was done by its own author. See the [security review](../security/PHASE_5_SECURITY_REVIEW.md). Report vulnerabilities privately as described in [SECURITY.md](../../SECURITY.md).
+It is a local tool with no network function, no stored data and no secrets, with size, depth and rule-count limits, and no unsafe code. It has not been audited, it has no fuzzing yet, and its security review was done by its own author. See the [security review](../archive/PHASE_5_SECURITY_REVIEW.md). Report vulnerabilities privately as described in [SECURITY.md](../../SECURITY.md).
 
 ## Can I use it in production?
 

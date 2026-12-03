@@ -2,7 +2,7 @@
 
 Status: analysis, 2026-12-03. Design input for [RFC 0002](../rfcs/0002-conformance-framework.md). This analysis is a dated snapshot of 2026-12-03 before the implementation work; gaps G-02, G-03, G-05, G-06, G-11 and G-25 have since been resolved by approved decisions (see the register). The proposals that resolve each gap are in the [gap resolution register](../specification/GAP_RESOLUTION_REGISTER.md), which also records one more gap (G-25) found afterwards. Nothing here changes behavior, and nothing is implemented. Evidence labels: **READ** (source or document read), **RAN** (command executed on 2026-12-03 against the debug build of `main` at `fe00984`), **NOT CHECKED**.
 
-Conformance testing needs a statement of required behavior that is independent of the Rust code. This document measures how far [MVP_CONTRACT_AND_REPORT.md](MVP_CONTRACT_AND_REPORT.md) is from that. It is not a published specification (it says so itself), and the file `crates/meaningproof-core/src/contract.rs` describes itself as "the only definition of the contract structure". Where the two disagree, this document records the discrepancy and does not decide which is right.
+Conformance testing needs a statement of required behavior that is independent of the Rust code. This document measures how far [MVP_CONTRACT_AND_REPORT.md](../design/MVP_CONTRACT_AND_REPORT.md) is from that. It is not a published specification (it says so itself), and the file `crates/meaningproof-core/src/contract.rs` describes itself as "the only definition of the contract structure". Where the two disagree, this document records the discrepancy and does not decide which is right.
 
 ## 1. Boundary between protocol and implementation
 
