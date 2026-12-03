@@ -15,9 +15,9 @@ An independent verifier (a stated goal in the [roadmap](../ROADMAP.md)) can only
 | Behavior today (fact) | Where it comes from |
 |---|---|
 | The contract `version` must equal the engine's `CONTRACT_VERSION` (`0.1.0`) exactly. Any other value is an ERROR with `UNSUPPORTED_CONTRACT_VERSION` before any rule runs | `verify.rs`, `contract.rs::version_supported`; `adversarial.rs` |
-| Unknown members in the contract and in `identity`, `monetary` and `quantity` rules are rejected (`INVALID_CONTRACT`) | `#[serde(deny_unknown_fields)]` in `contract.rs` |
+| Unknown members in every object of the contract are rejected (`INVALID_CONTRACT`). **Updated 2026-12-03:** this now includes `rounding` of mode `none`, `representation` of type `decimal` and reserved rules (D-17, D-21); the version is read before the structure (D-4) | `#[serde(deny_unknown_fields)]` in `contract.rs` |
 | An unknown rule kind is rejected (`INVALID_CONTRACT`) | the rule enum in `contract.rs` |
-| The reserved kinds `currency_conversion` and `relationship` are accepted, read only for `id`, ignore other members, and yield INDETERMINATE (`UNSUPPORTED_RULE`) | `contract.rs`, `evaluate/mod.rs` |
+| The reserved kinds `currency_conversion` and `relationship` are accepted and yield INDETERMINATE (`UNSUPPORTED_RULE`). **Updated 2026-12-03:** they accept exactly `kind` and `id`; before decision D-21 they read only `id` and ignored every other member | `contract.rs`, `evaluate/mod.rs` |
 | Reports carry `report_format`, `report_version` and `engine_version`; there is no negotiation of the report version | `report.rs` |
 | Reason codes, error codes and outcomes are stable identifiers; their spelling is pinned by a test | `report_format.rs` |
 | Unsupported or ambiguous semantics never produce PASS | tests listed in the [coverage map](../architecture/VERIFICATION_CASE_CATALOG.md#invariant-coverage-map) |
