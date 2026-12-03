@@ -40,6 +40,7 @@ Note that GitHub's `open_issues_count` also counts open pull requests, so it is 
 ## How it is used
 
 - Reviewed quarterly by the maintainer and summarized in the [community roadmap](COMMUNITY_ROADMAP.md). The summary says which numbers are measured and which are unknown.
+- The six-week experiment in the [community discovery plan](COMMUNITY_DISCOVERY.md) uses these measures and separates traffic, interest, contribution, independent validation and actual usage.
 - Small numbers are reported as counts, never as percentages or trends. With a handful of contributors a percentage means nothing.
 - A measure that cannot be read from public data is not reported. Private messages and personal impressions are not metrics.
 - Metrics are not targets. No pull request, issue or review is encouraged or discouraged to move a number.
