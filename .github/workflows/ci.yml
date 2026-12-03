@@ -55,6 +55,11 @@ jobs:
         run: cargo build --locked --all-targets
       - name: Test
         run: cargo test --locked
+      # Runs the README quick start as written, on this clean runner, and checks the
+      # result the README promises (scripts/check-readme-quickstart.sh). It proves the
+      # commands work on a machine with nothing prepared; it cannot judge readability.
+      - name: README quick start
+        run: sh scripts/check-readme-quickstart.sh
 
   # Not part of CI success: GitHub-hosted macOS runners were short on capacity and
   # cancelled jobs after about 15 minutes (docs/security/SECURITY_RISK_REGISTER.md,

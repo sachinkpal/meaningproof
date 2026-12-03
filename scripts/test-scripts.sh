@@ -1,6 +1,6 @@
 #!/bin/sh
 # Tests for the shell scripts used by the workflows: check-dco.sh,
-# check-release-tag.sh and ci-aggregate.sh. POSIX sh and git only.
+# check-release-tag.sh, ci-aggregate.sh and check-readme-quickstart.sh. POSIX sh and git only.
 # Run from anywhere: sh scripts/test-scripts.sh
 set -u
 
@@ -24,7 +24,7 @@ expect() {
 }
 
 # A missing script exits non-zero and would make every "nonzero" check pass.
-for name in check-release-tag.sh ci-aggregate.sh check-dco.sh; do
+for name in check-release-tag.sh ci-aggregate.sh check-dco.sh check-readme-quickstart.sh; do
   if [ ! -f "$here/$name" ]; then
     echo "FAIL: scripts/$name does not exist"
     failures=$((failures + 1))
@@ -159,6 +159,30 @@ commit "signed
 
 Signed-off-by: Test Author <author@example.com>"
 expect zero "unsigned history before the base is ignored" sh "$dco" "$base" HEAD
+
+# ---- check-readme-quickstart.sh <readme>, with throwaway READMEs
+qs="$here/check-readme-quickstart.sh"
+qdir="$tmp/quickstart"   # inside the throwaway directory removed by the trap above
+mkdir -p "$qdir"
+good_readme() {
+  printf '# T\n\n## Try it\n\n```sh\n%s\n```\n\n## Next\n' "$1" > "$qdir/README.md"
+}
+PROMISE='echo "{ \"outcome\": \"FAIL\" }"; echo "net-weight VALUE_MISMATCH"; echo "exit code: 1"'
+good_readme "$PROMISE"
+expect zero "a README whose block gives the promised result passes" sh "$qs" "$qdir/README.md"
+good_readme 'echo "{ \"outcome\": \"PASS\" }"; echo "net-weight VALUE_MISMATCH"; echo "exit code: 1"'
+expect nonzero "a block whose outcome is not FAIL fails" sh "$qs" "$qdir/README.md"
+good_readme 'echo "{ \"outcome\": \"FAIL\" }"; echo "net-weight VALUE_MISMATCH"; echo "exit code: 0"'
+expect nonzero "a block with another exit code fails" sh "$qs" "$qdir/README.md"
+good_readme 'echo "{ \"outcome\": \"FAIL\" }"; echo "VALUE_MISMATCH"; echo "exit code: 1"'
+expect nonzero "a block that no longer mentions the rule fails" sh "$qs" "$qdir/README.md"
+good_readme 'nonexistent-command-for-the-test'
+expect nonzero "a block whose command does not exist fails" sh "$qs" "$qdir/README.md"
+printf '# T\n\n## Other\n\n```sh\n%s\n```\n' "$PROMISE" > "$qdir/README.md"
+expect nonzero "a README without a Try it section fails" sh "$qs" "$qdir/README.md"
+printf '# T\n\n## Try it\n\nNo code here.\n\n## Next\n\n```sh\n%s\n```\n' "$PROMISE" > "$qdir/README.md"
+expect nonzero "a block outside the Try it section is not used" sh "$qs" "$qdir/README.md"
+expect nonzero "a missing README fails" sh "$qs" "$qdir/missing.md"
 
 echo "$checks checks, $failures failed"
 [ "$failures" -eq 0 ]
