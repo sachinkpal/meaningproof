@@ -93,25 +93,90 @@ pub(crate) fn minor_to_major(minor: Decimal, exponent: u32) -> Result<Decimal, D
 /// Largest number of decimal places a `Decimal` can hold.
 const MAX_SCALE: u32 = 28;
 
+/// A non-negative integer of up to 256 bits, little-endian 64-bit limbs. Large
+/// enough for the product of two 96-bit coefficients (at most 192 bits), so a
+/// product is never truncated or wrapped before it is judged.
+type Wide = [u64; 4];
+
+fn wide_mul(a: u128, b: u128) -> Wide {
+    let a = [a as u64, (a >> 64) as u64];
+    let b = [b as u64, (b >> 64) as u64];
+    let mut out = [0u64; 4];
+    for (i, x) in a.iter().enumerate() {
+        let mut carry: u128 = 0;
+        for (j, y) in b.iter().enumerate() {
+            // At most (2^64 - 1) + (2^64 - 1)^2 + (2^64 - 1) = 2^128 - 1: no overflow.
+            let cell = u128::from(out[i + j]) + u128::from(*x) * u128::from(*y) + carry;
+            out[i + j] = cell as u64;
+            carry = cell >> 64;
+        }
+        out[i + 2] = carry as u64;
+    }
+    out
+}
+
+/// Divides by ten in place and returns the remainder.
+fn wide_div10(value: &mut Wide) -> u64 {
+    let mut remainder: u128 = 0;
+    for limb in value.iter_mut().rev() {
+        let cell = (remainder << 64) | u128::from(*limb);
+        *limb = (cell / 10) as u64;
+        remainder = cell % 10;
+    }
+    remainder as u64
+}
+
+/// The value as a coefficient if it is at most 2^96 - 1, which is the largest
+/// coefficient a `Decimal` holds.
+fn wide_as_coefficient(value: &Wide) -> Option<u128> {
+    if value[3] != 0 || value[2] != 0 || value[1] >> 32 != 0 {
+        return None;
+    }
+    Some((u128::from(value[1]) << 64) | u128::from(value[0]))
+}
+
 /// Multiplies exactly, or returns `None`.
 ///
-/// The `*` operator of `Decimal` rounds silently when the exact product needs
-/// more than 28 decimal places, and `checked_mul` does the same. A verifier
-/// that compares against a rounded product could report PASS for a value that
-/// differs from the exact result, so this function refuses instead: it returns
-/// `None` when the exact product has more than 28 decimal places once trailing
-/// zeros are dropped, or does not fit the 96-bit mantissa.
+/// The result is the exact mathematical product. It is returned if and only if it
+/// is representable: with the trailing zeros of its fraction removed as far as
+/// needed, its scale is at most 28 and its coefficient is at most 2^96 - 1.
+/// Otherwise `None`: the engine never rounds a product, and the `*` operator and
+/// `checked_mul` of `Decimal` are not used because they round silently when the
+/// product needs more than 28 decimal places.
+///
+/// The coefficients are multiplied in 256-bit arithmetic, so the decision does not
+/// depend on the size of an intermediate integer. Trailing zeros of the fraction
+/// are removed only while the scale exceeds 28 or the coefficient exceeds
+/// 2^96 - 1, which keeps the written form of every product that was already
+/// accepted unchanged (for example 2.5 x 1000 is `2500.0`). A representation that
+/// fits exists if and only if the fully reduced one fits, so the decision is
+/// value-based and independent of the form of the operands.
 pub(crate) fn exact_mul(a: Decimal, b: Decimal) -> Option<Decimal> {
     let (a, b) = (a.normalize(), b.normalize());
-    let mut mantissa = a.mantissa().checked_mul(b.mantissa())?;
+    let negative = a.is_sign_negative() != b.is_sign_negative();
+    let mut magnitude = wide_mul(a.mantissa().unsigned_abs(), b.mantissa().unsigned_abs());
     let mut scale = a.scale() + b.scale();
-    while scale > MAX_SCALE {
-        if mantissa % 10 != 0 {
-            return None;
+    // A zero product is zero at any scale; a product that is not zero is reduced.
+    if magnitude == [0u64; 4] {
+        return Some(Decimal::ZERO);
+    }
+    loop {
+        let must_reduce = scale > MAX_SCALE || wide_as_coefficient(&magnitude).is_none();
+        if !must_reduce {
+            break;
         }
-        mantissa /= 10;
+        if scale == 0 {
+            return None; // an integer cannot lose trailing zeros
+        }
+        let mut quotient = magnitude;
+        if wide_div10(&mut quotient) != 0 {
+            return None; // not divisible: the value has no shorter form
+        }
+        magnitude = quotient;
         scale -= 1;
     }
+    let coefficient = i128::try_from(wide_as_coefficient(&magnitude)?).ok()?;
+    let mantissa = if negative { -coefficient } else { coefficient };
     Decimal::try_from_i128_with_scale(mantissa, scale).ok()
 }
 

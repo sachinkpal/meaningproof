@@ -1,4 +1,4 @@
-use crate::contract::Contract;
+use crate::contract::{check_envelope, Contract, EnvelopeError, Invalid};
 use crate::error::{ErrorCode, ErrorInfo, InputRole};
 use crate::evaluate;
 use crate::json::parse_strict;
@@ -52,11 +52,43 @@ pub fn verify(
     verify_inner(contract, source, target, options.limits).with_disclosure(options.disclosure)
 }
 
+/// The report for a contract that failed the envelope or the validation: the
+/// fixed message, and the quoted detail only for full disclosure.
+fn invalid_contract(invalid: Invalid) -> Report {
+    let mut error = ErrorInfo::new(
+        ErrorCode::InvalidContract,
+        InputRole::Contract,
+        invalid.message,
+    );
+    if let Some(detail) = invalid.detail {
+        error = error.with_detail(detail);
+    }
+    Report::failed(None, error)
+}
+
 fn verify_inner(contract: &[u8], source: &[u8], target: &[u8], limits: Limits) -> Report {
     let contract_value = match parse_strict(contract, limits.max_input_bytes, InputRole::Contract) {
         Ok(v) => v,
         Err(e) => return Report::failed(None, e),
     };
+    // Stage S2: the envelope. The supported version identifies the structure that
+    // stage S3 validates, so it is read first.
+    match check_envelope(&contract_value) {
+        Ok(()) => {}
+        Err(EnvelopeError::UnsupportedVersion(version)) => {
+            return Report::failed(
+                None,
+                ErrorInfo::new(
+                    ErrorCode::UnsupportedContractVersion,
+                    InputRole::Contract,
+                    "contract version is not supported by this engine",
+                )
+                .with_detail(format!("contract version is \"{version}\"")),
+            )
+        }
+        Err(EnvelopeError::Invalid(invalid)) => return invalid_contract(invalid),
+    }
+    // Stage S3: structure and validation of the supported version.
     let contract: Contract = match serde_json::from_value(contract_value) {
         Ok(c) => c,
         Err(e) => {
@@ -71,27 +103,8 @@ fn verify_inner(contract: &[u8], source: &[u8], target: &[u8], limits: Limits) -
             )
         }
     };
-    if !contract.version_supported() {
-        return Report::failed(
-            None,
-            ErrorInfo::new(
-                ErrorCode::UnsupportedContractVersion,
-                InputRole::Contract,
-                "contract version is not supported by this engine",
-            )
-            .with_detail(format!("contract version is \"{}\"", contract.version)),
-        );
-    }
     if let Err(invalid) = contract.validate() {
-        let mut error = ErrorInfo::new(
-            ErrorCode::InvalidContract,
-            InputRole::Contract,
-            invalid.message,
-        );
-        if let Some(detail) = invalid.detail {
-            error = error.with_detail(detail);
-        }
-        return Report::failed(None, error);
+        return invalid_contract(invalid);
     }
     let reference = ContractRef {
         id: contract.id.clone(),

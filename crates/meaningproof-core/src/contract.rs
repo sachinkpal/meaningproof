@@ -10,6 +10,7 @@ use crate::decimal::{self, RoundingMode};
 use crate::{CONTRACT_FORMAT, CONTRACT_VERSION};
 use rust_decimal::Decimal;
 use serde::Deserialize;
+use serde_json::Value;
 use std::collections::BTreeSet;
 
 pub(crate) const MAX_RULES: usize = 1000;
@@ -58,8 +59,11 @@ impl Rule {
     }
 }
 
-/// Reserved rule: only the identifier is read; other members are ignored.
+/// Reserved rule: exactly `kind` and `id`. Any other member is rejected: a
+/// reserved rule has no defined body, so nothing in it can be interpreted, and
+/// silently ignoring it would hide a declaration that the verifier cannot honor.
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub(crate) struct ReservedRule {
     pub id: String,
 }
@@ -105,8 +109,11 @@ pub(crate) struct MonetarySide {
 pub(crate) enum Representation {
     /// Integer count of minor units; `exponent` is the number of minor-unit digits.
     MinorUnits { exponent: u32 },
-    /// Decimal string or integer in major units.
-    Decimal,
+    /// Decimal string or integer in major units. Written as an empty struct
+    /// variant, not a unit variant: `deny_unknown_fields` has no effect on a unit
+    /// variant of an internally tagged enum, which would let `{"type":"decimal",
+    /// "exponent":2}` through with the extra member silently ignored.
+    Decimal {},
 }
 
 #[derive(Debug, Deserialize)]
@@ -134,11 +141,12 @@ pub(crate) struct QuantitySide {
     pub expected_unit: String,
 }
 
-#[derive(Clone, Copy, Debug, Default, Deserialize)]
+#[derive(Clone, Copy, Debug, Deserialize)]
 #[serde(tag = "mode", rename_all = "snake_case", deny_unknown_fields)]
 pub(crate) enum Rounding {
-    #[default]
-    None,
+    /// Exact comparison. An empty struct variant for the same reason as
+    /// `Representation::Decimal`.
+    None {},
     HalfEven {
         scale: u32,
     },
@@ -147,10 +155,16 @@ pub(crate) enum Rounding {
     },
 }
 
+impl Default for Rounding {
+    fn default() -> Self {
+        Rounding::None {}
+    }
+}
+
 impl Rounding {
     pub(crate) fn mode(self) -> RoundingMode {
         match self {
-            Rounding::None => RoundingMode::None,
+            Rounding::None {} => RoundingMode::None,
             Rounding::HalfEven { scale } => RoundingMode::HalfEven { scale },
             Rounding::HalfUp { scale } => RoundingMode::HalfUp { scale },
         }
@@ -158,7 +172,7 @@ impl Rounding {
 
     fn scale(self) -> Option<u32> {
         match self {
-            Rounding::None => None,
+            Rounding::None {} => None,
             Rounding::HalfEven { scale } | Rounding::HalfUp { scale } => Some(scale),
         }
     }
@@ -234,9 +248,52 @@ impl Contract {
         }
         Ok(())
     }
+}
 
-    pub(crate) fn version_supported(&self) -> bool {
-        self.version == CONTRACT_VERSION
+/// Why the envelope of a contract (stage S2) was refused.
+pub(crate) enum EnvelopeError {
+    /// The contract is not an object, or `format` or `version` is missing, is not
+    /// a string, or `format` is not the contract format identifier.
+    Invalid(Invalid),
+    /// `version` is a string that this engine does not support. The version-specific
+    /// structure of the contract is not examined: unknown members are defined
+    /// relative to a version, and an unsupported version has no structure here.
+    UnsupportedVersion(String),
+}
+
+/// Stage S2: reads only `format` and `version` from the parsed contract, in that
+/// order, before any other member is examined. A version can only be read from a
+/// document that parsed as JSON, so this runs after stage S1.
+pub(crate) fn check_envelope(contract: &Value) -> Result<(), EnvelopeError> {
+    let Some(object) = contract.as_object() else {
+        return Err(EnvelopeError::Invalid(
+            Invalid::new("contract structure is invalid")
+                .with("the contract must be a JSON object"),
+        ));
+    };
+    match object.get("format") {
+        Some(Value::String(format)) if format == CONTRACT_FORMAT => {}
+        Some(Value::String(format)) => {
+            return Err(EnvelopeError::Invalid(
+                Invalid::new("contract format identifier is not supported").with(format!(
+                    "format is \"{format}\"; expected \"{CONTRACT_FORMAT}\""
+                )),
+            ));
+        }
+        _ => {
+            return Err(EnvelopeError::Invalid(
+                Invalid::new("contract structure is invalid")
+                    .with("member `format` is missing or is not a string"),
+            ));
+        }
+    }
+    match object.get("version") {
+        Some(Value::String(version)) if version == CONTRACT_VERSION => Ok(()),
+        Some(Value::String(version)) => Err(EnvelopeError::UnsupportedVersion(version.clone())),
+        _ => Err(EnvelopeError::Invalid(
+            Invalid::new("contract structure is invalid")
+                .with("member `version` is missing or is not a string"),
+        )),
     }
 }
 

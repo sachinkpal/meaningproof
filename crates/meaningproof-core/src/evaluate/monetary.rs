@@ -95,7 +95,7 @@ pub(super) fn evaluate(rule: &MonetaryRule, source: &Value, target: &Value) -> R
 fn major(value: &Value, representation: Representation) -> Result<Decimal, DecimalError> {
     let parsed = decimal::parse_value(value)?;
     match representation {
-        Representation::Decimal => Ok(parsed),
+        Representation::Decimal {} => Ok(parsed),
         Representation::MinorUnits { exponent } => decimal::minor_to_major(parsed, exponent),
     }
 }
