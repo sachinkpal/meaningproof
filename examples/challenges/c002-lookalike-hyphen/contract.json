@@ -1,0 +1,7 @@
+{
+  "format": "meaningproof.semantic-contract", "version": "0.1.0",
+  "id": "challenge.c002.sku-identity",
+  "rules": [
+    { "kind": "identity", "id": "sku-preserved", "source": "/sku", "target": "/product_id" }
+  ]
+}

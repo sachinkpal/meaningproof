@@ -1,0 +1,12 @@
+{
+  "format": "meaningproof.semantic-contract", "version": "0.1.0",
+  "id": "challenge.c001.width-mm-to-cm.half_up",
+  "rules": [
+    {
+      "kind": "quantity", "id": "width", "factor": "0.1",
+      "rounding": { "mode": "half_up", "scale": 2 },
+      "source": { "value": "/width", "unit": "/width_unit", "expected_unit": "mm" },
+      "target": { "value": "/width_cm", "unit": "/width_unit", "expected_unit": "cm" }
+    }
+  ]
+}

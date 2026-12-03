@@ -14,13 +14,13 @@ Please read [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CON
 | Supply-chain research | Real product-data problems, unit practice, mappings ([scope](docs/validation/SUPPLY_CHAIN_USE_CASE.md)) |
 | AI verification research | Notes and evaluation designs only; no AI component exists ([scope](docs/research/AI_SEMANTIC_VERIFICATION.md)) |
 
-More detail: [community guide](docs/community/COMMUNITY_GUIDE.md).
+First time here? Follow the [contributor journey](docs/community/CONTRIBUTOR_JOURNEY.md) and look at the [good first issues](docs/community/GOOD_FIRST_ISSUES.md). More detail: [community guide](docs/community/COMMUNITY_GUIDE.md).
 
 ## Before you write code
 
 Search the existing issues. For anything larger than a small fix, open an issue first so the scope can be agreed.
 
-A change to behavior needs an accepted issue or protocol proposal before the pull request. Behavior means outcomes, exit codes, reason or error codes, report fields, the contract format, and rule semantics. Such changes also need tests, updated documentation and a changelog entry.
+A change to behavior needs an accepted issue or an [RFC](docs/community/RFC_PROCESS.md) before the pull request. Behavior means outcomes, exit codes, reason or error codes, report fields, the contract format, and rule semantics. Such changes also need tests, updated documentation and a changelog entry.
 
 ## Workflow
 

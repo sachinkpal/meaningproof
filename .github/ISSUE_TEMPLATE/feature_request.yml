@@ -1,6 +1,6 @@
-name: Feature request
+name: Feature proposal
 description: Propose a change to the tool, tests or documentation
-labels: ["enhancement", "needs-triage"]
+labels: ["type:feature", "status:triage"]
 body:
   - type: textarea
     id: problem

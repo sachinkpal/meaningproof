@@ -1,0 +1,46 @@
+name: Integration proposal
+description: Propose connecting MeaningProof to another tool, format or language
+labels: ["type:feature", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The verifier is local and offline, and the core has no dependency on adapters. An integration is proposed as an adapter or a separate implementation, not as a change to the core. Do not describe a planned integration as existing.
+  - type: textarea
+    id: target
+    attributes:
+      label: What would be integrated
+      description: The tool, data format, pipeline step or language, and the concrete situation in which it is used.
+    validations:
+      required: true
+  - type: dropdown
+    id: shape
+    attributes:
+      label: Shape of the integration
+      options:
+        - Adapter that calls the existing command-line tool
+        - Adapter that links the Rust core
+        - Independent implementation in another language
+        - Format converter (input other than JSON)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: boundary
+    attributes:
+      label: Boundary and data flow
+      description: What data crosses the boundary, and where it is stored or sent. Reports can contain business data.
+    validations:
+      required: true
+  - type: textarea
+    id: maintenance
+    attributes:
+      label: Who would build and maintain it
+      description: Say whether you intend to build it yourself.
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Data statement
+      options:
+        - label: This proposal contains no personal data, secrets or confidential information.
+          required: true

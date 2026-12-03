@@ -49,7 +49,7 @@ Rules for `expected`: the expected values must follow from the written contract 
 
 ## Process
 
-1. Open a "Test case submission" issue, or a pull request that adds the directory with a sign-off (see CONTRIBUTING.md).
+1. Open a "Semantic verification case" issue, or a pull request that adds the directory with a sign-off (see CONTRIBUTING.md).
 2. A maintainer checks the data statement, runs the case, and compares with the expectation.
 3. If the tool and the expectation disagree, the maintainer opens an issue to decide whether the rule text, the expectation or the implementation is wrong. Nothing is changed silently.
 4. Accepted cases are merged with a record of the origin and reviewer. A case reviewed only by its author is marked as such.

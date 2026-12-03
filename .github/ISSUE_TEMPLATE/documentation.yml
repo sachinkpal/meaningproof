@@ -1,0 +1,34 @@
+name: Documentation improvement
+description: Something in the documentation is wrong, unclear, missing or out of date
+labels: ["type:documentation", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Documentation must match the code. If a statement contradicts the behavior you observe, say which one you believe is wrong and how you checked.
+  - type: input
+    id: location
+    attributes:
+      label: Where
+      description: File path and section, or a link.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - Incorrect or outdated statement
+        - Unclear or hard to follow
+        - Missing information
+        - Broken link or command
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and suggested wording
+      description: A command that fails, a statement that contradicts the code, or the question you could not answer from the documentation.
+    validations:
+      required: true

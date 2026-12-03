@@ -1,0 +1,8 @@
+{
+  "format": "meaningproof.semantic-contract", "version": "0.1.0",
+  "id": "challenge.c003.net-not-above-gross",
+  "rules": [
+    { "kind": "identity", "id": "sku-preserved", "source": "/sku", "target": "/sku" },
+    { "kind": "relationship", "id": "net-not-above-gross" }
+  ]
+}

@@ -1,6 +1,6 @@
 name: Protocol or research proposal
 description: Propose a change to rule semantics, the contract or report format, or a research direction
-labels: ["protocol", "needs-triage"]
+labels: ["type:research", "area:protocol", "status:triage"]
 body:
   - type: markdown
     attributes:

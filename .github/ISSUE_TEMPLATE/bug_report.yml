@@ -1,6 +1,6 @@
 name: Bug report
 description: The verifier produced a wrong, unstable or confusing result
-labels: ["bug", "needs-triage"]
+labels: ["type:bug", "status:triage"]
 body:
   - type: markdown
     attributes:

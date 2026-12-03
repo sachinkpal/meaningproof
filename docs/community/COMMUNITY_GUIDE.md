@@ -1,46 +1,75 @@
 # Community guide
 
-This guide describes how participation is organized. It does not describe an existing community; none exists yet.
+The MeaningProof community is an open engineering community exploring semantic integrity and verifiable data transformations. The question it works on: how do we preserve and verify meaning when data moves across systems?
 
-## Participation areas and boundaries
+This guide describes how participation is organized. A community does not exist yet: on 2026-12-02 there is one maintainer and no outside contributors ([metrics](COMMUNITY_METRICS.md)). Supply-chain product data is the first application area. The ideas are not limited to it, and no other area is implemented.
 
-| Area | You can | You cannot (without the stated process) |
+## Who is welcome
+
+Rust developers, backend and data engineers, software architects, researchers, supply-chain and enterprise-integration practitioners, students, and anyone who wants to write an independent implementation or challenge the rules. Experience with one of these is enough; you do not need all of them.
+
+## Where to start
+
+| If you want to | Read |
+|---|---|
+| Understand the problem | [README](../../README.md), [supply-chain scope](../validation/SUPPLY_CHAIN_USE_CASE.md) |
+| Build it and make a first change | [Contributor journey](CONTRIBUTOR_JOURNEY.md), then [good first issues](GOOD_FIRST_ISSUES.md) |
+| Try to break the rules | [Verification challenges](VERIFICATION_CHALLENGES.md), [testing program](TESTING_PROGRAM.md) |
+| Propose a change to rules or formats | [RFC process](RFC_PROCESS.md) |
+| Understand how decisions are made | [Governance](../../GOVERNANCE.md), [pull request governance](../security/PR_GOVERNANCE_POLICY.md) |
+| Know how contributions are credited | [Recognition](CONTRIBUTOR_RECOGNITION.md) |
+| See what is planned for the community | [Community roadmap](COMMUNITY_ROADMAP.md) |
+
+## What anyone can do, and what stays controlled
+
+Anyone can read the repository, fork it, open issues and submit pull requests. Contributing does not give write access.
+
+| Area | You can | Needs the stated process first |
 |---|---|---|
-| A. Core development | Fix defects, improve errors, add tests, measure performance | Change outcomes, exit codes or report fields without an accepted issue |
-| B. Open testing and conformance | Submit and review cases, propose adversarial inputs | Merge cases whose expected results come from the tool's own output |
-| C. Semantic protocol research | Write proposals and standards analyses | Change normative rules or formats by pull request alone; proposals need the process in GOVERNANCE.md |
-| D. Supply-chain domain research | Describe real mappings and failures, review use-case assumptions | Contribute confidential data or claim GS1 or UCUM conformance |
-| E. AI semantic verification research | Write research notes, evaluation designs and critiques | Add an AI component to the verifier; none is planned for the current core |
+| Core development | Fix defects, improve errors, add tests, measure performance | Changing outcomes, exit codes, reason codes or report fields: an accepted issue or [RFC](RFC_PROCESS.md) |
+| Testing | Submit and review cases, propose adversarial inputs | Expected results must come from the written rules, not from the tool's output |
+| Rules and format research | Write proposals and standards analyses | Normative changes: [RFC](RFC_PROCESS.md) and the founder's decision |
+| Supply-chain research | Describe real mappings and failures, review use-case assumptions | No confidential data; no GS1 or UCUM conformance claims |
+| AI verification research | Write notes, evaluation designs and critiques | No AI component is part of the verifier |
+| Independent implementations | Build one and test it against the published cases | Interoperability is claimed only after shared test vectors exist and pass |
 
-Duplicate specifications are not accepted. If a document on the same topic exists, extend or correct it.
+Contributors cannot merge, change repository settings, bypass required checks or publish releases. Security reports go through the private process in [SECURITY.md](../../SECURITY.md), never through issues.
 
-## Processes
+## Where each kind of request goes
 
 | Request | Route |
 |---|---|
-| Bug | Bug report issue |
-| Feature | Feature request issue, discussed before implementation |
-| Rule, contract or report change; research direction | Protocol or research proposal issue; at least 14 days open for comment |
-| Test case | Test case submission issue or pull request |
-| Question or idea | Discussions, if the maintainer has enabled them |
-| Security | Private advisory form in SECURITY.md |
+| Something is broken or wrong | Issue form: Bug report |
+| An improvement to the tool or tests | Issue form: Feature proposal |
+| A change to rule semantics, the contract or report format, or a research direction | Issue form: Protocol or research proposal; significant ones follow the [RFC process](RFC_PROCESS.md) |
+| A transformation example that should PASS, FAIL or be INDETERMINATE | Issue form: Semantic verification case |
+| Documentation that is wrong, unclear or missing | Issue form: Documentation improvement |
+| Connecting MeaningProof to another tool, format or language | Issue form: Integration proposal |
+| A question or an idea that is not yet a proposal | GitHub Discussions, once the maintainer enables them. Until then, use the Documentation improvement form if the documentation did not answer it |
+| A security vulnerability | Private advisory form in [SECURITY.md](../../SECURITY.md) |
 
-## Labels (proposed)
+## Labels
 
-`bug`, `enhancement`, `protocol`, `test-case`, `core`, `docs`, `research-supply-chain`, `research-ai`, `good first issue`, `help wanted`, `needs-triage`, `blocked`, `wontfix`. A "good first issue" is a small change with a clear expected outcome and no effect on normative behavior; none are published yet.
+These are the repository's labels. Issue forms apply `type:` and `status:triage` automatically; the maintainer sets the rest.
 
-## Discussion categories (proposed, if enabled)
+| Group | Labels |
+|---|---|
+| Type | `type:bug`, `type:feature`, `type:documentation`, `type:research`, `type:security`, `type:refactor`, `type:testing` |
+| Contribution | `good first issue`, `help wanted`, `community contribution` |
+| Area | `area:core`, `area:cli`, `area:protocol`, `area:architecture`, `area:security`, `area:documentation`, `area:testing` |
+| Priority | `priority:p0` immediate, `priority:p1` before external contributions at scale, `priority:p2` before an alpha release, `priority:p3` long term |
+| Status | `status:triage`, `status:accepted`, `status:in-progress`, `status:blocked`, `status:needs-review` |
 
-Q&A, Ideas, Research, Show and tell, Announcements (maintainer only).
+A `good first issue` is a small change with a clear expected outcome, a named file, and no effect on normative behavior. A change to outcomes, codes, formats or rule semantics is never a good first issue.
+
+## Project board
+
+A board with the columns Backlog, Ready, In Progress, In Review and Done is planned ([community roadmap](COMMUNITY_ROADMAP.md)). It will hold only public work. It does not exist yet.
 
 ## Review
 
-The maintainer reviews pull requests when time allows; there is no response-time commitment. Critical areas (verification logic, protocol definitions, security, CI and release configuration, governance) always need the founder's review via code owners.
-
-## Recognition
-
-Contributors are credited through Git history, release notes and the changelog. The project makes no offer of employment, equity, payment or grants.
+The maintainer reviews pull requests when time allows; there is no response-time commitment. Verification logic, protocol definitions, security, CI and release configuration, and governance always need the founder's review through code owners. With one maintainer, no review is independent of the author of the rules, and the project says so in its documents.
 
 ## Independent challenge
 
-Contributors are encouraged to challenge technical claims, rules and test expectations. A documented, reproducible disagreement is a valued contribution.
+Challenging a rule, a test expectation or a claim is a contribution. A documented, reproducible disagreement is welcome, including one that shows a documented behavior is wrong.

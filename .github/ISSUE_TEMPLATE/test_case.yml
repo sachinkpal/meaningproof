@@ -1,6 +1,6 @@
-name: Test case submission
+name: Semantic verification case
 description: Submit a transformation example for the public testing program
-labels: ["test-case", "needs-triage"]
+labels: ["type:testing", "status:triage"]
 body:
   - type: markdown
     attributes:

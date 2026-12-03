@@ -81,7 +81,7 @@ Contributions, bug reports, test cases and challenges to the rules are welcome. 
 | What is covered | [Use cases](docs/research/USE_CASE_CATALOG.md), [verification cases](docs/architecture/VERIFICATION_CASE_CATALOG.md), [supply-chain scope](docs/validation/SUPPLY_CHAIN_USE_CASE.md) |
 | Evidence and comparisons | [Against hand-written SQL and dbt-audit-helper](docs/validation/COMPETITIVE_MATRIX.md), [acceptance and test integrity](docs/validation/MVP_ACCEPTANCE_AND_PILOT.md) |
 | Direction | [Roadmap](docs/ROADMAP.md), [changelog](CHANGELOG.md) |
-| Taking part | [Contributing](CONTRIBUTING.md), [testing program](docs/community/TESTING_PROGRAM.md), [community guide](docs/community/COMMUNITY_GUIDE.md), [code of conduct](CODE_OF_CONDUCT.md) |
+| Taking part | [Contributing](CONTRIBUTING.md), [contributor journey](docs/community/CONTRIBUTOR_JOURNEY.md), [good first issues](docs/community/GOOD_FIRST_ISSUES.md), [verification challenges](docs/community/VERIFICATION_CHALLENGES.md), [testing program](docs/community/TESTING_PROGRAM.md), [RFC process](docs/community/RFC_PROCESS.md), [community guide](docs/community/COMMUNITY_GUIDE.md), [code of conduct](CODE_OF_CONDUCT.md) |
 | Governance and security | [Governance](GOVERNANCE.md), [security policy](SECURITY.md), [pull request governance](docs/security/PR_GOVERNANCE_POLICY.md), [risk register](docs/security/SECURITY_RISK_REGISTER.md), [audits](docs/security/PUBLIC_REPOSITORY_FORENSIC_AUDIT.md) |
 | Releases | [Versioning](VERSIONING.md), [release policy](docs/RELEASE_POLICY.md) |
 
