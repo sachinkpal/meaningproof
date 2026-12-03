@@ -55,7 +55,7 @@ Facts read from `Cargo.lock`, `cargo metadata` and `cargo tree` on this checkout
 
 | Workflow | Trigger | Jobs | Status |
 |---|---|---|---|
-| `ci.yml` | Pull request, push to `main`, weekly schedule, manual | fmt, clippy, rustdoc, workflow script tests (`scripts/test-scripts.sh`), test (ubuntu), test (macos: push, schedule and manual only), msrv, dco (pull requests; validator taken from the base branch), ci-success (decided by `scripts/ci-aggregate.sh`; does not include macos) | Run on GitHub (pull request 9 and `main` run 24): script tests, aggregation script and the base-branch checkout in the DCO job. The fail-closed DCO validator has not yet judged a pull request |
+| `ci.yml` | Pull request, push to `main`, weekly schedule, manual | fmt, clippy, rustdoc, workflow script tests (`scripts/test-scripts.sh`), test (ubuntu), test (macos: push, schedule and manual only), msrv, dco (pull requests; validator taken from the base branch), ci-success (decided by `scripts/ci-aggregate.sh`; does not include macos) | Run on GitHub (pull request 9 and `main` run 24): script tests, aggregation script and the base-branch checkout in the DCO job. The fail-closed DCO validator judged pull request 10 |
 | `security.yml` | Push, PR, weekly schedule, manual | cargo-audit, cargo-deny, dependency-review (pull requests) | Run on GitHub |
 | `codeql.yml` | Push, PR, weekly | CodeQL rust | Run on GitHub; fork pull request behavior unverified |
 | `release.yml` | Tag `v*` (coarse glob) | tag validation (`scripts/check-release-tag.sh`), test, build (linux, macos), attest, draft-release | Written; never run |
