@@ -9,7 +9,7 @@ A 90-day plan for building the community in the open. It has no calendar dates: 
 | Issue forms (bug, feature, protocol or research, verification case, documentation, integration) and the security link | Written |
 | Label taxonomy | Applied on GitHub on 2026-12-02 (31 labels) |
 | Contributor journey, RFC process, recognition, metrics, this roadmap | Written |
-| Six good first issues | Prepared, not published ([list](GOOD_FIRST_ISSUES.md)) |
+| Good first issues | Published as GitHub issues with the label `good first issue` ([how to choose one](GOOD_FIRST_ISSUES.md)) |
 | Three verification challenges with fixtures and tests | Prepared, not announced ([challenges](VERIFICATION_CHALLENGES.md)) |
 | GitHub Discussions | Disabled. Needs a founder decision |
 | Project board | Not created. Needs a token with the `project` scope, or the web interface |

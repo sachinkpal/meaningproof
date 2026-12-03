@@ -88,7 +88,7 @@ Contributions, bug reports, test cases and challenges to the rules are welcome. 
 |---|---|
 | Understand what it is | [MeaningProof in 60 seconds](docs/community/MEANINGPROOF_IN_60_SECONDS.md), [why, and when not to use it](docs/community/WHY_MEANINGPROOF.md), [FAQ](docs/community/FAQ.md), [use cases](docs/research/USE_CASE_CATALOG.md) |
 | See how it is built | [Architecture overview](docs/design/ARCHITECTURE_OVERVIEW.md), [decision records](docs/architecture/decisions), [specification draft](docs/specification/PROTOCOL_SPECIFICATION.md) |
-| Write a contract | [Contract and report format](docs/design/MVP_CONTRACT_AND_REPORT.md) |
+| Write a contract | [Contract and report format](docs/design/MVP_CONTRACT_AND_REPORT.md), [guide to the examples](examples/README.md) |
 | Take part | [Contributing](CONTRIBUTING.md), [contributor journey](docs/community/CONTRIBUTOR_JOURNEY.md), [good first issues](docs/community/GOOD_FIRST_ISSUES.md), [community guide](docs/community/COMMUNITY_GUIDE.md), [code of conduct](CODE_OF_CONDUCT.md) |
 | Test or challenge it | [Verification challenges](docs/community/VERIFICATION_CHALLENGES.md), [testing program](docs/community/TESTING_PROGRAM.md), [independent implementations](docs/community/INDEPENDENT_IMPLEMENTATIONS.md) |
 | Check the evidence | [Practitioner evidence](docs/community/PRACTITIONER_EVIDENCE.md), [project research](docs/community/PROJECT_RESEARCH.md), [risk register](docs/security/SECURITY_RISK_REGISTER.md), [older audits](docs/archive/README.md) |

@@ -30,7 +30,7 @@ One authoritative document per topic. Link to it; do not duplicate its content. 
 | Individual RFCs (proposals; status is inside each file) | `docs/rfcs/NNNN-title.md` | RFC 0001 (contract and report compatibility) is a Draft; the current behavior it describes is in the contract and report format document |
 | Release tag policy and what the release workflow verifies | `docs/RELEASE_POLICY.md`, enforced by `scripts/check-release-tag.sh` | Naming conventions only point to it |
 | Current verified state of security controls (status vocabulary, evidence) | `docs/security/SECURITY_RISK_REGISTER.md`, section Current control verification | The two audits are historical snapshots and link here |
-| Prepared first tasks | `docs/community/GOOD_FIRST_ISSUES.md` | GitHub issues, once published, link to it |
+| Open first tasks | GitHub issues with the label `good first issue`; `docs/community/GOOD_FIRST_ISSUES.md` explains how to choose one | The guide links to the label filter and holds no copy of the issues |
 | Verification challenges | `docs/community/VERIFICATION_CHALLENGES.md` | Fixtures are in `examples/challenges/`, tested by `challenges.rs` |
 | Contributor credit | `docs/community/CONTRIBUTOR_RECOGNITION.md` | |
 | Community plan and automation decisions | `docs/community/COMMUNITY_ROADMAP.md` | |

@@ -77,7 +77,7 @@ cargo test --locked -p meaningproof-core --test report_format
 
 ## 5. Find something to do
 
-[Good first issues](GOOD_FIRST_ISSUES.md) lists prepared tasks with files and acceptance criteria. On GitHub, look for the labels `good first issue` and `help wanted`. If you are unsure whether a change is wanted, open an issue first.
+[Good first issues](GOOD_FIRST_ISSUES.md) explains how to choose a task. On GitHub, look for the labels `good first issue` and `help wanted`; each issue lists its files and acceptance criteria. If you are unsure whether a change is wanted, open an issue first.
 
 ## 6. Make a change
 
