@@ -56,6 +56,7 @@ The aim is independent scrutiny, not adoption. You can reproduce a result, dispu
 
 - **Reproduce and question results.** [`examples/challenges/cases.json`](examples/challenges/cases.json) lists cases with the files, the question and what the tool reports today. Those results come from the author and have not been independently reviewed. See the [verification challenges](docs/community/VERIFICATION_CHALLENGES.md).
 - **Implement it yourself, in any language.** [Independent implementations](docs/community/INDEPENDENT_IMPLEMENTATIONS.md) explains how. There is no conformance suite yet, so no implementation can be called conformant.
+- **Tried it on your own data?** Send a [field report](https://github.com/sachinkpal/meaningproof/issues/new?template=field-report.yml). "It found nothing" and "I could not make it run" are useful answers.
 - **Questions and honest limits.** [FAQ](docs/community/FAQ.md).
 
 What this project does **not** claim: that data is true; that it beats SQL or schema validation (in our comparison, hand-written SQL gave the same results: [matrix](docs/validation/COMPETITIVE_MATRIX.md)); that anyone needs it; that it is secure beyond what its [review](docs/archive/PHASE_5_SECURITY_REVIEW.md) found; or that it is a standard.
