@@ -63,7 +63,7 @@ Existing open issues (#14 to #22) already cover size and rule-count boundaries, 
 - **Observed behavior:** CH-008 covers a lost leading zero. An identity rule on `"084878490002"` against `"084878490002.0"` gives FAIL `VALUE_MISMATCH`; against `"84878490002"` also FAIL `VALUE_MISMATCH`.
 - **Expected:** both FAIL (identity is exact text equality).
 - **Scope:** add the `.0` case. No engine change.
-- **Acceptance, skills, effort:** as candidate A; about 30 minutes.
+- **Acceptance, skills, effort:** as issue #30; about 30 minutes.
 
 ### Issue #32: unit-of-measure mapping with a fixed factor
 
