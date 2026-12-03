@@ -58,6 +58,24 @@ Branches in forks SHOULD be named `<type>/<short-subject>` with type one of `fix
 
 The reviewer of a fork pull request MUST apply the [reviewer checklist](CONTRIBUTION_SECURITY_STANDARD.md#reviewer-checklist) before approving, MUST NOT run unreviewed pull request code outside a disposable environment, and MUST NOT approve a Class D to G change that lacks the evidence in the matrix.
 
+## Handling speed and automation
+
+Pull requests are handled in three lanes. The lanes group the classes above and do not replace them.
+
+| Lane | Classes | What happens |
+|---|---|---|
+| 1. Automatic | All | The required checks, the sign-off check and the request to the code owner run on every pull request without a person. |
+| 2. Short review | A, B | The reviewer reads the diff, runs the commands the pull request claims to have run, and confirms that the required checks are green. The founder approves. |
+| 3. Full review | C, D, E, F, G | Review as set out in the matrix above. Never merged automatically. |
+
+What is deliberately not automated:
+
+- **Approval of workflow runs from forks.** A fork can change workflows and scripts, so the approval step is the control that stops untrusted code from running on the repository's runners. No workflow in this repository uses `pull_request_target`, and none should be added to run code from a fork. The sign-off check runs the script from the base commit, not from the pull request.
+- **Detection of bots or malware by account properties** such as age or followers. These are weak signals and have wrongly pointed at good contributors. The control is that CI runs with read-only permissions and no secrets for pull requests.
+- **The decision that a change is correct.** A green run shows that the code builds and the tests pass. It does not show that an expected result, a claim in a document or the scope of a change is right (principle 3).
+
+Status: the lanes are Designed. Automatic merge is not enabled in the repository settings.
+
 ## Exceptions and emergencies
 
 An emergency change to `main` (for example a broken required check) uses the owner bypass, is recorded in an issue within 24 hours, and is followed by a normal pull request correcting any bypassed requirement. This policy is changed only by a Class G pull request.
