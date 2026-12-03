@@ -1,6 +1,6 @@
 # Contributor journey
 
-From first read to a merged pull request. Every command below was run against this repository on 2026-12-02 on macOS with Rust stable. Windows is not tested.
+From first read to a merged pull request. Every command below was run against this repository on 2026-12-02 on macOS with Rust stable. Windows is not covered by CI; one external tester reported success with the GNU toolchain and a failed MSVC build for lack of a linker (see the README, Try it).
 
 ## 1. Understand the problem
 

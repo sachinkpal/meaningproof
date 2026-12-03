@@ -33,6 +33,8 @@ cargo build --release --locked
 echo "exit code: $?"
 ```
 
+**Windows.** The commands above are for a POSIX shell (Linux, macOS, WSL, or Git Bash on Windows). Rust on Windows also needs a linker: the default MSVC toolchain needs the Visual Studio Build Tools with the C++ workload (without them the build stops at `link.exe` not found), or you can use the GNU toolchain (`rustup toolchain install stable-x86_64-pc-windows-gnu`, with a MinGW compiler). In PowerShell, write the command on one line, run `.\target\release\meaningproof.exe`, and print `$LASTEXITCODE` instead of `$?`; those PowerShell changes have not been run by the maintainer. Evidence so far: one external tester on Windows 11 built the project with the GNU toolchain, got the result above and passed all 125 tests, and the MSVC build failed for lack of a linker. That is a single self-reported run; Windows is not covered by CI.
+
 The tool runs locally, reads three JSON files, needs no network, and gives the same report for the same input. Exit codes: `0` PASS, `1` FAIL, `2` INDETERMINATE, `3` ERROR, `64` usage error, `66` unreadable input.
 
 By default a report contains no input values, only rule ids, outcomes and reason codes. `--include-values` adds the values. Format details: [contract and report format](docs/design/MVP_CONTRACT_AND_REPORT.md).
@@ -76,7 +78,7 @@ What this project does **not** claim: that data is true, that it beats SQL or sc
 | AI semantic verification | Research only: [notes](docs/research/AI_SEMANTIC_VERIFICATION.md) |
 | Independent implementation | Invited, experimental; none exists; no conformance suite |
 
-Current limits: one record pair per run, JSON only, conversion factors come from the contract and are not checked against a unit registry, decimals with a scale of at most 28 and a coefficient of at most 2^96 - 1, tested on synthetic data only. CI runs the tests on Linux and with the minimum Rust version for every pull request, and on macOS for every push to `main` and weekly. Windows is not tested.
+Current limits: one record pair per run, JSON only, conversion factors come from the contract and are not checked against a unit registry, decimals with a scale of at most 28 and a coefficient of at most 2^96 - 1, tested on synthetic data only. CI runs the tests on Linux and with the minimum Rust version for every pull request, and on macOS for every push to `main` and weekly. Windows is not covered by CI (see the Windows note under Try it).
 
 ## Contribute
 

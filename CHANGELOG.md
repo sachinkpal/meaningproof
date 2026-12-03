@@ -33,6 +33,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - `docs/specification/` (protocol specification draft with numbered requirements, gap resolution register, observed behavior classification, contract strictness review, traceability matrix), ADR-0006 (decimal semantics) and ADR-0007 (JSON input profile, proposed), `docs/standards/STANDARDS_REGISTER.md`, RFC 0002 (conformance framework, draft), `docs/design/CONFORMANCE_READINESS.md`, `docs/governance/SPECIFICATION_LICENSING_AND_REVIEW.md` (proposal; no license selected), community introduction pages and challenges C-004 to C-006. Drafts only; no document is normative until accepted.
 - Tests: `decimal_boundaries.rs` (decimal model and exact products, with a property test against independent exact arithmetic), `strict_contract.rs`, `stages.rs`, `nesting.rs`, `rounding_and_exponent.rs` (ties for both modes with positive and negative values, scale 0 to 28 and 29, minor-unit exponent 0 to 18 and 19); the envelope paths of the default report are tested not to echo contract text.
 
+### Changed (Windows note)
+- README: a Windows note under "Try it" (the commands are for a POSIX shell; the MSVC toolchain needs the Visual Studio Build Tools; the GNU toolchain worked in one external run with all 125 tests passing; PowerShell changes untested by the maintainer). Windows remains outside CI. Source: a tester's report on Windows 11; not independently verified.
+
 ### Added (README quick start check)
 - `scripts/check-readme-quickstart.sh` and a step in the Ubuntu test job of `ci.yml`: the commands of the README "Try it" section are run as written on a clean runner and the promised result (FAIL, `VALUE_MISMATCH` for `net-weight`, exit code 1) is checked on every pull request and push. `scripts/test-scripts.sh` gains 8 checks (60 in total). It shows the commands work; it does not show the README is easy to follow.
 

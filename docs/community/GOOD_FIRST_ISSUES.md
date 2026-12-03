@@ -99,8 +99,8 @@ These need more experience and produce evidence the project lacks. None changes 
 
 ### T4. Run the build and tests on Windows
 
-- **Problem.** Windows is not tested.
-- **Scope.** Build, run `cargo test --locked --workspace`, and run one case from the case list; report the commands, the Rust version and the results, including failures.
+- **Problem.** Windows is not covered by CI. One self-reported run exists: Windows 11, GNU toolchain, build and 125 tests passed; the default MSVC build failed because `link.exe` was not installed. Nobody has reported the MSVC toolchain with the Build Tools installed, PowerShell, or ARM.
+- **Scope.** Build, run `cargo test --locked --workspace`, and run one case from the case list; report the commands, the toolchain (MSVC or GNU), the Rust version and the results, including failures. A report that follows the README as written is most useful.
 - **Acceptance.** A report in the issue.
 - **Labels.** `help wanted`, `type:testing`.
 
