@@ -45,9 +45,9 @@ Participating in those projects means helping them: answering questions, adding 
 
 ## 4. Issue pipeline
 
-Existing open issues (#14 to #22) already cover size and rule-count boundaries, a Windows run, independent re-derivation of decimal boundaries, JavaScript and Go parser behavior, and an implementation in another language. The three below are added only because the research supports them. All three are test additions, not defect hunts: the behavior was probed on 2026-12-03 against the debug build at commit `7c27bb2` and was as expected, so each is a coverage gap. No issue exposing a defect in the current implementation is proposed from this research; the existing issues #19, #20 and #21 are the ones most likely to find one. None of the three has been published.
+Existing open issues (#14 to #22) already cover size and rule-count boundaries, a Windows run, independent re-derivation of decimal boundaries, JavaScript and Go parser behavior, and an implementation in another language. The three below (published on 2026-12-03 as #30, #31 and #32) were added only because the research supports them. All three are test additions, not defect hunts: the behavior was probed on 2026-12-03 against the debug build at commit `7c27bb2` and was as expected, so each is a coverage gap. No issue exposing a defect in the current implementation is proposed from this research; the existing issues #19, #20 and #21 are the ones most likely to find one.
 
-### Candidate A: zero-decimal and three-decimal currency cases
+### Issue #30: zero-decimal and three-decimal currency cases
 
 - **Evidence:** [PRACTITIONER_EVIDENCE](PRACTITIONER_EVIDENCE.md) rows 11 and 12 (class A, charges 100 times too high for JPY), rows 13 and 14 (class B, KWD checked at two decimals).
 - **Observed behavior:** the financial cases in the list (CH-012 to CH-015) use two-decimal amounts. With a `minor_units` source of exponent 0, source 80 JPY: target `"80"` gives PASS; target `"8000"` gives FAIL `VALUE_MISMATCH`. With exponent 3, source 12345 KWD: target `"12.345"` gives PASS; target `"12.35"` gives FAIL `VALUE_MISMATCH`.
@@ -57,7 +57,7 @@ Existing open issues (#14 to #22) already cover size and rule-count boundaries, 
 - **Acceptance:** cases added with an independent reviewer recorded; the case-list tests pass.
 - **Skills:** JSON, ISO 4217. **Effort:** about one hour. **Spec section:** monetary rule, [specification section 5](../specification/PROTOCOL_SPECIFICATION.md).
 
-### Candidate B: identifier with a numeric suffix
+### Issue #31: identifier with a numeric suffix
 
 - **Evidence:** row 1 (class A: GTIN export gains `.0` and loses the leading zero), row 3 (class A).
 - **Observed behavior:** CH-008 covers a lost leading zero. An identity rule on `"084878490002"` against `"084878490002.0"` gives FAIL `VALUE_MISMATCH`; against `"84878490002"` also FAIL `VALUE_MISMATCH`.
@@ -65,7 +65,7 @@ Existing open issues (#14 to #22) already cover size and rule-count boundaries, 
 - **Scope:** add the `.0` case. No engine change.
 - **Acceptance, skills, effort:** as candidate A; about 30 minutes.
 
-### Candidate C: unit-of-measure mapping with a fixed factor
+### Issue #32: unit-of-measure mapping with a fixed factor
 
 - **Evidence:** row 25 (class A: mismatched units in published NHS data, mg versus g and others).
 - **Observed behavior:** with factor `0.001`, source `500 mg` and target `0.5 g` give PASS; target `0.5` labeled `mg` gives FAIL `UNIT_MISMATCH`.
@@ -95,7 +95,7 @@ The experiment tests two things: whether outsiders can reproduce and challenge t
 
 | Week | Objective | Output |
 |---|---|---|
-| 1 | Make participation possible: handle the open outside pull requests, answer Discussions, publish the candidate issues the maintainer approves, set repository topics | Open outside pull requests merged or closed with reasons; 0 unanswered threads |
+| 1 | Make participation possible: handle the open outside pull requests, answer Discussions, the three research issues (#30 to #32) are published; set repository topics | Open outside pull requests merged or closed with reasons; 0 unanswered threads |
 | 2 | Run one clean-machine reproduction by a person who did not write the tool; ask for a short written report | One reproduction report with machine and steps, or a recorded failure to obtain one |
 | 3 | Publish one human-written post in a channel whose rules were read (for example Show HN), with the author present | The post, its date, and the questions it raised |
 | 4 | Answer every technical question publicly; fix or record each defect found | Issues opened by outsiders, answered |
@@ -141,7 +141,7 @@ Not recommended now: a stale-issue bot (nine issues do not need it, and closing 
 ## 9. Recommendation
 
 1. Settle the open outside pull requests first; they are the only evidence of an outside contributor, and how they are handled is visible to every later visitor.
-2. Publish the three candidate issues if approved, and set repository topics.
+2. Set repository topics. The three research issues (#30 to #32) are published.
 3. Run the clean-machine reproduction (week 2) before any post. A reproduction report is a stronger first public artifact than an announcement.
 4. Post once, in a channel whose rules have been read, only on a day the maintainer can stay for the thread.
 5. Treat week 6 as an experiment result, including a null result.
