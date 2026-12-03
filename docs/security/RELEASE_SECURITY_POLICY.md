@@ -8,7 +8,7 @@ Only the founder creates tags, approves the `release` environment and publishes 
 
 ## Preconditions
 
-An official release MUST NOT be made until all of the following are verified and recorded. Status on 2026-12-02: items 1, 2, 4 and 6 are not met; item 3 is met for CI, cargo-audit, cargo-deny and CodeQL on `main` (it must be re-verified on the commit to be tagged); item 5 is met (`crates/meaningproof-core/tests/report_format.rs`). The tag policy is checked by `scripts/check-release-tag.sh` once the change that adds it is merged (see the [risk register](SECURITY_RISK_REGISTER.md)).
+An official release MUST NOT be made until all of the following are verified and recorded. Status on 2026-12-02: items 1, 2, 4 and 6 are not met; item 3 is met for CI, cargo-audit, cargo-deny and CodeQL on `main` (it must be re-verified on the commit to be tagged); item 5 is met (`crates/meaningproof-core/tests/report_format.rs`). The tag policy is checked by `scripts/check-release-tag.sh`, on `main` since `ac90f7c` and tested on GitHub; the release workflow itself has never run (see the [risk register](SECURITY_RISK_REGISTER.md)).
 
 1. The `release` environment exists with the founder as required reviewer and deployment limited to `v*` tags (audit R-04).
 2. A tag ruleset restricts creation, update and deletion of `v*` tags to the founder (R-05).
