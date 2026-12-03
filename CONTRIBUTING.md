@@ -23,17 +23,31 @@ Search the existing issues. For anything larger than a small fix, open an issue 
 
 A change to behavior needs an accepted issue or an [RFC](docs/community/RFC_PROCESS.md) before the pull request. Behavior means outcomes, exit codes, reason or error codes, report fields, the contract format, and rule semantics. Such changes also need tests, updated documentation and a changelog entry.
 
+## Before you start: tools
+
+Any change to code or tests needs a working Rust toolchain, **Rust 1.88 or newer** (install with [rustup](https://rustup.rs)), and `git`. Please do not submit Rust code that you have not compiled and run: the pull request checks will fail, and fixing it costs more time than doing it first. Documentation-only changes need only `git`. On Windows, see the note under "Try it" in the README (the default toolchain needs the Visual Studio Build Tools).
+
 ## Workflow
 
 1. Fork the repository and create a branch from `main`, named `<type>/<short-subject>` (for example `fix/duplicate-key-message`). Types: `fix`, `feat`, `docs`, `test`, `ci`, `deps`.
 2. Make one focused change, with tests. Do not describe planned work as implemented.
 3. Run locally:
    ```sh
-   cargo fmt --all --check
+   cargo fmt --all --check      # to fix formatting instead of checking it: cargo fmt --all
    cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
    cargo test --locked --workspace --all-features
    ```
 4. Commit with a sign-off: `git commit -s`.
+
+   **The two most common failures** of the pull request checks, and the fix for both at once, from your branch:
+   ```sh
+   cargo fmt --all
+   git add -u
+   git commit --amend -s --no-edit     # formats, and adds the missing Signed-off-by line
+   git push --force-with-lease
+   ```
+   (With more than one commit, use `git rebase --signoff HEAD~N` for the sign-off.) A sign-off is your own statement that you may submit the change, so a maintainer cannot add it for you.
+
 5. Open a pull request against `main` and complete the template.
 6. The maintainer reviews. `main` accepts only pull requests that pass the required checks. Contributors never merge or release their own changes.
 

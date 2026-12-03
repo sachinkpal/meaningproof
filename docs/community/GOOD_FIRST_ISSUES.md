@@ -4,7 +4,7 @@ Prepared tasks for new contributors. Each was checked against the code on 2026-1
 
 Six good first issues and four technical issues are the honest count. Several ideas that looked like gaps (a UTF-8 byte-order mark, a duplicate key inside a nested object, empty input) are already tested in `adversarial.rs` and are not listed. Nothing here changes outcomes, codes, formats or rule semantics.
 
-Setup and workflow: [contributor journey](CONTRIBUTOR_JOURNEY.md).
+Setup and workflow: [contributor journey](CONTRIBUTOR_JOURNEY.md). The code and test tasks need Rust 1.88 or newer and `cargo` on your machine; run `cargo fmt --all`, clippy and the tests before opening the pull request, and sign off your commits (`git commit -s`). See "Before you start: tools" in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## 1. Test that every finance fixture is covered
 
