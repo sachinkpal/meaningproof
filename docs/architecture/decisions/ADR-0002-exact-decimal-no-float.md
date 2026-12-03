@@ -14,6 +14,7 @@ For example: `2.5 * 1000 = 2500.0` in f64 is correct, but `0.1 * 3` is not `0.3`
 2. Internally, all arithmetic uses `rust_decimal::Decimal`, a 96-bit fixed-point type with at most 28 significant digits.
 3. Values that exceed 28 significant digits are rejected as a malformed value (`MALFORMED_VALUE`, outcome ERROR), never silently rounded. `NUMERIC_OVERFLOW` is a different condition: a conversion whose product overflows the decimal range (quantity rule).
 4. Negative zero is defined to equal zero (by the library's implementation).
+5. A quantity conversion multiplies exactly or fails. `Decimal`'s own `*` and `checked_mul` round silently when the product needs more than 28 decimal places, so the engine uses `decimal::exact_mul`, which returns no value in that case and the rule reports `NUMERIC_OVERFLOW`. Added 2026-12-03 after a test showed a PASS for a product that differed from the exact result (`crates/meaningproof-core/tests/semantics.rs`).
 
 ## Options considered
 

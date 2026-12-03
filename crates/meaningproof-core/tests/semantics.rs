@@ -199,3 +199,70 @@ fn quantity_overflow_is_an_error() {
         (Outcome::Error, ReasonCode::NumericOverflow)
     );
 }
+
+fn quantity_with_factor(factor: &str) -> String {
+    format!(
+        r#"{{"format":"meaningproof.semantic-contract","version":"0.1.0","id":"t","rules":[{{
+      "kind":"quantity","id":"w","factor":"{factor}",
+      "source":{{"value":"/w","unit":"/u","expected_unit":"a"}},
+      "target":{{"value":"/w","unit":"/u","expected_unit":"b"}}}}]}}"#
+    )
+}
+
+// 1.5 x 0.0000000000000000000000000001 is exactly 1.5e-28, which needs 29 decimal
+// places; the supported maximum is 28. The engine must not round the product and
+// compare against the rounded value. A silent rounding here would turn 2e-28 into a PASS.
+#[test]
+fn a_product_that_cannot_be_represented_exactly_is_an_error_not_a_rounded_pass() {
+    let contract = quantity_with_factor("0.0000000000000000000000000001");
+    for target in [
+        "0.0000000000000000000000000002",
+        "0.0000000000000000000000000001",
+    ] {
+        let r = run(
+            &contract,
+            r#"{"w":"1.5","u":"a"}"#,
+            &format!(r#"{{"w":"{target}","u":"b"}}"#),
+        );
+        assert_eq!(
+            (r.outcome, r.results[0].code),
+            (Outcome::Error, ReasonCode::NumericOverflow),
+            "target {target}"
+        );
+    }
+}
+
+// Products that are exact within the supported range keep working, including
+// operands that carry trailing zeros (scale 28 and scale 1 here).
+#[test]
+fn exact_products_inside_the_range_are_unchanged() {
+    let tiny = quantity_with_factor("0.0000000000000000000000000001");
+    let r = run(
+        &tiny,
+        r#"{"w":"1","u":"a"}"#,
+        r#"{"w":"0.0000000000000000000000000001","u":"b"}"#,
+    );
+    assert_eq!(
+        (r.outcome, r.results[0].code),
+        (Outcome::Pass, ReasonCode::Ok)
+    );
+    let zeros = quantity_with_factor("1.0");
+    let r = run(
+        &zeros,
+        r#"{"w":"1.0000000000000000000000000000","u":"a"}"#,
+        r#"{"w":"1","u":"b"}"#,
+    );
+    assert_eq!(
+        (r.outcome, r.results[0].code),
+        (Outcome::Pass, ReasonCode::Ok)
+    );
+    let r = run(
+        &zeros,
+        r#"{"w":"1.0000000000000000000000000000","u":"a"}"#,
+        r#"{"w":"2","u":"b"}"#,
+    );
+    assert_eq!(
+        (r.outcome, r.results[0].code),
+        (Outcome::Fail, ReasonCode::ValueMismatch)
+    );
+}

@@ -3,6 +3,8 @@
 //! This module is the only definition of the contract structure. Structural
 //! problems (unknown fields, wrong types, unknown rule kinds) are rejected by
 //! deserialization; value-level problems are rejected by [`Contract::validate`].
+//! Validation messages are fixed text; anything quoted from the contract goes
+//! into `Invalid::detail`, which only full disclosure shows.
 
 use crate::decimal::{self, RoundingMode};
 use crate::{CONTRACT_FORMAT, CONTRACT_VERSION};
@@ -162,31 +164,73 @@ impl Rounding {
     }
 }
 
+/// A contract problem. `message` is fixed text; `detail` may quote the
+/// contract and is shown only with full disclosure.
+#[derive(Debug)]
+pub(crate) struct Invalid {
+    pub message: &'static str,
+    pub detail: Option<String>,
+}
+
+impl Invalid {
+    fn new(message: &'static str) -> Self {
+        Self {
+            message,
+            detail: None,
+        }
+    }
+
+    fn with(mut self, detail: impl Into<String>) -> Self {
+        self.detail = Some(detail.into());
+        self
+    }
+
+    fn in_rule(mut self, id: &str) -> Self {
+        let prefix = format!("rule \"{id}\"");
+        self.detail = Some(match self.detail {
+            Some(d) => format!("{prefix}: {d}"),
+            None => prefix,
+        });
+        self
+    }
+}
+
 impl Contract {
     /// Validates version, identifiers, pointers and numeric parameters.
-    pub(crate) fn validate(&self) -> Result<(), String> {
+    pub(crate) fn validate(&self) -> Result<(), Invalid> {
         if self.format != CONTRACT_FORMAT {
-            return Err(format!("format must be \"{CONTRACT_FORMAT}\""));
+            return Err(
+                Invalid::new("contract format identifier is not supported").with(format!(
+                    "format is \"{}\"; expected \"{CONTRACT_FORMAT}\"",
+                    self.format
+                )),
+            );
         }
         if self.id.is_empty() {
-            return Err("contract id must not be empty".into());
+            return Err(Invalid::new("contract id must not be empty"));
         }
         if self.rules.is_empty() {
-            return Err("a contract must declare at least one rule".into());
+            return Err(Invalid::new("a contract must declare at least one rule"));
         }
         if self.rules.len() > MAX_RULES {
-            return Err(format!("a contract may declare at most {MAX_RULES} rules"));
+            return Err(
+                Invalid::new("a contract declares more rules than the limit allows").with(format!(
+                    "{} rules; the limit is {MAX_RULES}",
+                    self.rules.len()
+                )),
+            );
         }
         let mut seen = BTreeSet::new();
         for rule in &self.rules {
             let id = rule.id();
             if id.is_empty() {
-                return Err("rule id must not be empty".into());
+                return Err(Invalid::new("rule id must not be empty"));
             }
             if !seen.insert(id) {
-                return Err(format!("duplicate rule id \"{id}\""));
+                return Err(Invalid::new("two rules share an id")
+                    .with(format!("duplicate rule id \"{id}\"")));
             }
-            validate_rule(rule).map_err(|e| format!("rule \"{id}\": {e}"))?;
+            validate_rule(rule).map_err(|e| e.in_rule(id))?;
         }
         Ok(())
     }
@@ -196,7 +240,7 @@ impl Contract {
     }
 }
 
-fn validate_rule(rule: &Rule) -> Result<(), String> {
+fn validate_rule(rule: &Rule) -> Result<(), Invalid> {
     match rule {
         Rule::Identity(r) => {
             pointer(&r.source)?;
@@ -208,7 +252,10 @@ fn validate_rule(rule: &Rule) -> Result<(), String> {
                 pointer(&side.currency)?;
                 if let Representation::MinorUnits { exponent } = side.representation {
                     if exponent > MAX_MINOR_EXPONENT {
-                        return Err(format!("exponent must not exceed {MAX_MINOR_EXPONENT}"));
+                        return Err(Invalid::new(
+                            "minor-unit exponent is above the supported maximum",
+                        )
+                        .with(format!("the limit is {MAX_MINOR_EXPONENT}")));
                     }
                 }
             }
@@ -219,13 +266,18 @@ fn validate_rule(rule: &Rule) -> Result<(), String> {
                 pointer(&side.value)?;
                 pointer(&side.unit)?;
                 if side.expected_unit.is_empty() {
-                    return Err("expected_unit must not be empty".into());
+                    return Err(Invalid::new("expected_unit must not be empty"));
                 }
             }
-            let factor: Decimal = decimal::parse_literal(&r.factor)
-                .map_err(|e| format!("factor: {}", e.describe()))?;
+            let factor: Decimal = decimal::parse_literal(&r.factor).map_err(|e| {
+                Invalid::new("factor is not a valid decimal").with(format!(
+                    "factor \"{}\": {}",
+                    r.factor,
+                    e.describe()
+                ))
+            })?;
             if factor <= Decimal::ZERO {
-                return Err("factor must be greater than zero".into());
+                return Err(Invalid::new("factor must be greater than zero"));
             }
             rounding(r.rounding)
         }
@@ -233,24 +285,26 @@ fn validate_rule(rule: &Rule) -> Result<(), String> {
     }
 }
 
-fn rounding(r: Rounding) -> Result<(), String> {
+fn rounding(r: Rounding) -> Result<(), Invalid> {
     match r.scale() {
-        Some(s) if s > MAX_ROUND_SCALE => {
-            Err(format!("rounding scale must not exceed {MAX_ROUND_SCALE}"))
-        }
+        Some(s) if s > MAX_ROUND_SCALE => Err(Invalid::new(
+            "rounding scale is above the supported maximum",
+        )
+        .with(format!("the limit is {MAX_ROUND_SCALE}"))),
         _ => Ok(()),
     }
 }
 
 /// Checks RFC 6901 syntax: empty, or starts with `/`, with `~` followed by `0` or `1`.
-fn pointer(p: &str) -> Result<(), String> {
+fn pointer(p: &str) -> Result<(), Invalid> {
+    let bad = || Invalid::new("a location is not a valid JSON Pointer").with(format!("\"{p}\""));
     if !p.is_empty() && !p.starts_with('/') {
-        return Err(format!("\"{p}\" is not a valid JSON Pointer"));
+        return Err(bad());
     }
     let mut chars = p.chars();
     while let Some(c) = chars.next() {
         if c == '~' && !matches!(chars.next(), Some('0' | '1')) {
-            return Err(format!("\"{p}\" is not a valid JSON Pointer"));
+            return Err(bad());
         }
     }
     Ok(())

@@ -102,19 +102,25 @@ pub(crate) fn parse_strict(
         return Err(ErrorInfo::new(
             ErrorCode::InputTooLarge,
             role,
-            format!("input is {} bytes; the limit is {max_bytes}", bytes.len()),
-        ));
+            "input exceeds the size limit",
+        )
+        .with_detail(format!(
+            "input is {} bytes; the limit is {max_bytes}",
+            bytes.len()
+        )));
     }
     let text = std::str::from_utf8(bytes).map_err(|_| {
         ErrorInfo::new(ErrorCode::InvalidEncoding, role, "input is not valid UTF-8")
     })?;
     match serde_json::from_str::<Strict>(text) {
         Ok(Strict(value)) => Ok(value),
-        Err(err) => Err(classify(&err.to_string(), role)),
+        Err(err) => Err(classify(&err, role)),
     }
 }
 
-fn classify(message: &str, role: InputRole) -> ErrorInfo {
+fn classify(err: &serde_json::Error, role: InputRole) -> ErrorInfo {
+    let text = err.to_string();
+    let message = text.as_str();
     if let Some(rest) = message.strip_prefix(TAG_DUPLICATE) {
         let key = rest.trim_start_matches(':');
         let key = key.split(" at line ").next().unwrap_or(key);
@@ -138,6 +144,11 @@ fn classify(message: &str, role: InputRole) -> ErrorInfo {
     ErrorInfo::new(
         ErrorCode::InvalidJson,
         role,
-        format!("invalid JSON: {message}"),
+        format!(
+            "input is not valid JSON (line {}, column {})",
+            err.line(),
+            err.column()
+        ),
     )
+    .with_detail(text)
 }

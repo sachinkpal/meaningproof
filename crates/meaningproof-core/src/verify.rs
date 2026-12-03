@@ -65,8 +65,9 @@ fn verify_inner(contract: &[u8], source: &[u8], target: &[u8], limits: Limits) -
                 ErrorInfo::new(
                     ErrorCode::InvalidContract,
                     InputRole::Contract,
-                    e.to_string(),
-                ),
+                    "contract structure is invalid",
+                )
+                .with_detail(e.to_string()),
             )
         }
     };
@@ -76,15 +77,21 @@ fn verify_inner(contract: &[u8], source: &[u8], target: &[u8], limits: Limits) -
             ErrorInfo::new(
                 ErrorCode::UnsupportedContractVersion,
                 InputRole::Contract,
-                format!("contract version \"{}\" is not supported", contract.version),
-            ),
+                "contract version is not supported by this engine",
+            )
+            .with_detail(format!("contract version is \"{}\"", contract.version)),
         );
     }
-    if let Err(message) = contract.validate() {
-        return Report::failed(
-            None,
-            ErrorInfo::new(ErrorCode::InvalidContract, InputRole::Contract, message),
+    if let Err(invalid) = contract.validate() {
+        let mut error = ErrorInfo::new(
+            ErrorCode::InvalidContract,
+            InputRole::Contract,
+            invalid.message,
         );
+        if let Some(detail) = invalid.detail {
+            error = error.with_detail(detail);
+        }
+        return Report::failed(None, error);
     }
     let reference = ContractRef {
         id: contract.id.clone(),

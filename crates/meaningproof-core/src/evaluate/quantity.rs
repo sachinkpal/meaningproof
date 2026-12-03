@@ -100,11 +100,11 @@ pub(super) fn evaluate(rule: &QuantityRule, source: &Value, target: &Value) -> R
         }
     }
 
-    let Some(scaled) = src.checked_mul(factor) else {
+    let Some(scaled) = decimal::exact_mul(src, factor) else {
         return result(
             Outcome::Error,
             ReasonCode::NumericOverflow,
-            "conversion overflows the supported range".into(),
+            "the exact product is outside the supported range or precision".into(),
         );
     };
     let expected = decimal::apply_rounding(scaled, rule.rounding.mode());

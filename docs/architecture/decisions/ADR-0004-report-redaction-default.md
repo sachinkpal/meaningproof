@@ -32,6 +32,7 @@ Full disclosure (`--include-values` on the CLI, or `Disclosure::Full` in the lib
 - The CLI requires an explicit flag for full disclosure, which is visible in shell history and scripts.
 - Reason codes still disclose which attribute class failed (e.g., `UNIT_MISMATCH` on `net-weight` reveals that the net weight had a unit problem). This is unavoidable for a usable report and is documented as a limitation.
 - Redaction does not make reports anonymous and is not a claim of compliance with any privacy regulation.
+- Error messages are fixed text per cause. Anything quoted from an input (an unknown contract member, a rule id, a pointer, a version, a duplicate key, a size) goes into `detail`, which only full disclosure shows. Before 2026-12-03 contract errors put serde's text into `message` and leaked contract text in the default report; the change is covered by `crates/meaningproof-core/tests/error_disclosure.rs`. The contract's own `id` and `version` and the rule ids are still shown in evaluated reports, because contract content is treated as non-sensitive.
 
 ## Security implications
 

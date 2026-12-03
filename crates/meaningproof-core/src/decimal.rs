@@ -3,7 +3,8 @@
 //! Decimals are accepted only as JSON strings matching
 //! `-?(0|[1-9][0-9]*)(\.[0-9]+)?` or as JSON integers. At most 28 significant
 //! digits are supported (the range of `rust_decimal`); anything larger is
-//! rejected, never rounded. Negative zero compares equal to zero.
+//! rejected, never rounded. Products are exact or refused (`exact_mul`).
+//! Negative zero compares equal to zero.
 
 use rust_decimal::prelude::ToPrimitive;
 use rust_decimal::{Decimal, RoundingStrategy};
@@ -87,6 +88,31 @@ pub(crate) fn minor_to_major(minor: Decimal, exponent: u32) -> Result<Decimal, D
     }
     let mantissa = minor.to_i128().ok_or(DecimalError::OutOfRange)?;
     Decimal::try_from_i128_with_scale(mantissa, exponent).map_err(|_| DecimalError::OutOfRange)
+}
+
+/// Largest number of decimal places a `Decimal` can hold.
+const MAX_SCALE: u32 = 28;
+
+/// Multiplies exactly, or returns `None`.
+///
+/// The `*` operator of `Decimal` rounds silently when the exact product needs
+/// more than 28 decimal places, and `checked_mul` does the same. A verifier
+/// that compares against a rounded product could report PASS for a value that
+/// differs from the exact result, so this function refuses instead: it returns
+/// `None` when the exact product has more than 28 decimal places once trailing
+/// zeros are dropped, or does not fit the 96-bit mantissa.
+pub(crate) fn exact_mul(a: Decimal, b: Decimal) -> Option<Decimal> {
+    let (a, b) = (a.normalize(), b.normalize());
+    let mut mantissa = a.mantissa().checked_mul(b.mantissa())?;
+    let mut scale = a.scale() + b.scale();
+    while scale > MAX_SCALE {
+        if mantissa % 10 != 0 {
+            return None;
+        }
+        mantissa /= 10;
+        scale -= 1;
+    }
+    Decimal::try_from_i128_with_scale(mantissa, scale).ok()
 }
 
 /// Rounding policy applied to the expected target value.
