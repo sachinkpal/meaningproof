@@ -1,5 +1,7 @@
 # CI/CD and pull request forensic audit
 
+> **Historical finding.** This document is a snapshot taken on 2026-12-02 at the audited head. Present-tense statements about settings, workflows and tests describe that moment and are not edited. The current state of each control is in [Current control verification](SECURITY_RISK_REGISTER.md#current-control-verification) in the risk register.
+
 Status: audit report. First audited at commit `27e2640`, updated the same day after commit `7b6c3be` was pushed and the first workflow runs became readable. Findings describe the state at that time. The overall verdict and exposure results are in the [public repository audit](PUBLIC_REPOSITORY_FORENSIC_AUDIT.md); open findings and their priorities are in the [risk register](SECURITY_RISK_REGISTER.md), which is the only place the register is kept. Recommendations are proposals (Designed); none is implemented. Companion documents: [PR governance policy](PR_GOVERNANCE_POLICY.md), [contribution security standard](CONTRIBUTION_SECURITY_STANDARD.md), [release security policy](RELEASE_SECURITY_POLICY.md). Settings are tracked in [the GitHub settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md), which stays the single source for settings and their verification status.
 
 Evidence labels: **[RAN]** a command executed during this audit; **[API]** read from the GitHub API during this audit; **[FILE]** read from a file in the repository; **[NV]** not verified.

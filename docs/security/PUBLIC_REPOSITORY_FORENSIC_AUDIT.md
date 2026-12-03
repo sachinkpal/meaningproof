@@ -1,5 +1,7 @@
 # Public repository forensic audit
 
+> **Historical finding.** This document is a snapshot taken on 2026-12-02 at the audited head. Present-tense statements about settings, workflows and tests describe that moment and are not edited. The current state of each control is in [Current control verification](SECURITY_RISK_REGISTER.md#current-control-verification) in the risk register.
+
 **PUBLIC REPOSITORY: SECURITY GAPS FOUND**
 
 Audit date 2026-12-02, repository `sachinkpal/meaningproof` (public since 2026-12-02), audited head `7b6c3be`. This is the entry point to the audit set. It is a snapshot taken at the audited head: the current state of each finding is in the remediation log of the [risk register](SECURITY_RISK_REGISTER.md). Detailed CI/CD findings are in the [CI/CD audit](CI_CD_FORENSIC_AUDIT.md); open findings with priorities are in the [risk register](SECURITY_RISK_REGISTER.md); policies are in the [PR governance policy](PR_GOVERNANCE_POLICY.md), [contribution security standard](CONTRIBUTION_SECURITY_STANDARD.md) and [release security policy](RELEASE_SECURITY_POLICY.md). Settings stay in [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md).

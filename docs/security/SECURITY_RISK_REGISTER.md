@@ -13,22 +13,72 @@ Evidence labels: [RAN] command executed in this audit; [API] GitHub API read in 
 
 Exploitability today is stated separately because only one collaborator (the founder) has write access [API]; most P0 and P1 items are not exploitable by an outsider now and become so as soon as another collaborator is added or a ruleset is expected to protect `main`.
 
+## Status vocabulary
+
+Used in the verification table and in the documents that link to it.
+
+| Word | Meaning |
+|---|---|
+| Verified | Read or run by a person or tool on the stated date, with the evidence named |
+| Not verified | No evidence was obtained, or the check could not run |
+| Not configured | The control does not exist |
+| Partially configured | Some of the control exists |
+| Not applicable | Cannot apply yet (for example, no release exists) |
+| Historical finding | True when an audit was taken; kept as a record and not edited |
+| Remediated | A finding was fixed and the fix is merged and verified |
+| Accepted residual risk | Known, not fixed, and the founder accepted it in writing |
+| Prepared (local, not merged) | A fix exists in a working tree or branch that is not merged; nothing in this state is counted as remediated |
+
+## Current control verification
+
+Read 2026-12-02 18:30 UTC (2026-12-03 in IST) from the GitHub API and from the local checkout, unless another date is given. The audits ([public repository](PUBLIC_REPOSITORY_FORENSIC_AUDIT.md), [CI/CD](CI_CD_FORENSIC_AUDIT.md)) are historical snapshots; this table is the current state.
+
+| Control | Status | Evidence |
+|---|---|---|
+| Ruleset `main-checks`: no deletion, no non-fast-forward update, four required checks (`CI success`, `Dependency advisories (cargo-audit)`, `Licenses, sources and bans (cargo-deny)`, `Dependency review`), no bypass actor | Verified | `GET /rulesets`, `GET /rules/branches/main`, `current_user_can_bypass: never` |
+| Ruleset `main-protection`: pull request, 1 approval, code-owner review, stale-review dismissal, resolved conversations, squash merge; admin role may bypass the review in pull-request mode | Verified | Same reads; a direct push to `main` was rejected by GitHub on 2026-12-02 |
+| CI, Security and CodeQL on `main` (`5383a32`) | Verified | Runs 20: all `success` (CI after a rerun of a macOS capacity cancellation) |
+| `cargo audit` and `cargo deny` | Verified in CI only | Security run 20 on `main`; not installed locally, not executed locally |
+| CodeQL | Verified for this repository's branches; Not verified for pull requests from forks | Runs on `main` and pull requests; no fork pull request exists |
+| Dependency review | Verified on pull requests | Passed on pull requests 1 to 7; skipped on push by design |
+| `actionlint` | Not verified | Not installed, never run |
+| OpenSSF Scorecard | Not configured | No workflow |
+| Secret scanning, push protection | Verified | `security_and_analysis`: enabled; 0 alerts |
+| Dependabot security updates | Verified | `security_and_analysis`: enabled |
+| Private vulnerability reporting | Verified | `GET /private-vulnerability-reporting`: `enabled: true` |
+| Workflow token default read-only; Actions cannot approve pull requests | Verified | `GET /actions/permissions/workflow` |
+| Approval before workflows run for outside contributors | Verified | `approval_policy: all_external_contributors` |
+| Allowed actions limited and SHA pinning required | Not configured | `allowed_actions: all`, `sha_pinning_required: false`; every action in the workflows is pinned by SHA in the files |
+| `release` environment with required reviewers | Not configured | `GET /environments`: 0. `release.yml` names the environment; GitHub creates a missing environment without reviewers when a job first uses it, so the approval pause would not happen |
+| Tag ruleset for `v*` | Not configured | No ruleset targets tags; 0 tags |
+| Release workflow, provenance attestation, checksums | Not applicable | Never run: 0 tags, 0 releases. Declared in `release.yml` only |
+| SBOM, signed release tags | Not configured | Not in the workflow; no release |
+| Discussions, project board | Not configured | Founder decisions D-02 to D-05 and the community roadmap |
+| Release tag validation (`scripts/check-release-tag.sh`, used by `release.yml`) | Prepared (local, not merged) | 52 script checks pass locally under `sh` and `dash`; whether GitHub's tag filter starts the workflow for each tag is Not verified |
+| DCO validator taken from the base branch, fail-closed (`scripts/check-dco.sh`, `ci.yml`) | Prepared (local, not merged) | Script tests pass locally; the workflow was not run on GitHub |
+| `CI success` aggregation per event (`scripts/ci-aggregate.sh`, `ci.yml`) | Prepared (local, not merged) | Script tests pass locally; the workflow was not run on GitHub |
+| Error messages free of input-derived text in default reports | Prepared (local, not merged) | `error_disclosure.rs`; 74 tests pass locally |
+| Exact quantity products | Prepared (local, not merged) | `semantics.rs`; 74 tests pass locally |
+
 ## Register
 
 | ID | Pri | Finding | Evidence | Risk if left unresolved | Plan |
 |---|---|---|---|---|---|
 | R-01 | P0 | `main` had no branch protection and no ruleset. Remediated 2026-12-02, see the remediation log; required status checks are still missing (R-02) | [API] `protected: false`, rulesets `[]` at audit time | Owner mistake or account compromise can rewrite or delete history and release source without review. No outsider can exploit it today. | S-02 |
 | R-02 | P1 | No required status checks at audit time. Remediated 2026-12-02: CI, Security and CodeQL are green on `main` (`5223f03`) and four checks are required, see the remediation log | [API] | Required check names cannot be fixed safely until Security and CodeQL runs are confirmed | S-01, S-02 |
-| R-03 | P1 | A pull request runs the workflow files, `deny.toml` and `scripts/check-dco.sh` from its own merge commit and can weaken its own checks | [FILE] | A passing check proves little for a pull request that edits the checks; relies on code-owner review that is not yet enforced | S-02, S-05 |
+| R-03 | P1 | Prepared (local, not merged): the DCO validator now comes from the base branch and the pull request still controls the workflow files, so code-owner review of `.github/` stays the control. A pull request runs the workflow files, `deny.toml` and `scripts/check-dco.sh` from its own merge commit and can weaken its own checks | [FILE] | A passing check proves little for a pull request that edits the checks; relies on code-owner review that is not yet enforced | S-02, S-05 |
 | R-07 | P1 | `cargo-audit` and `cargo-deny` had never run to a verified result at audit time; both now pass in CI on `main` (`5223f03`). `actionlint` has still never run; none of the three is installed locally | [RAN] | Known-vulnerable or disallowed dependencies, or a workflow error, could go unnoticed | S-01 |
 | R-08 | P1 | Code scanning had no analysis at audit time; CodeQL now passes on `main` and on pull requests from branches of this repository; default setup stays `not-configured`; behavior on fork pull requests is unverified (R-14) | [API] | No static analysis result; unexplained workflow registration state | S-06 |
 | R-09 | P1 | Remediated by the change recorded in the remediation log. At audit time no test pinned the format constants (`CONTRACT_FORMAT`, `CONTRACT_VERSION`, `REPORT_FORMAT`, `REPORT_VERSION`) or exact report bytes; `NULL_NOT_ALLOWED` is never asserted | [FILE], [RAN] grep | A silent change to a format version, field order or reason code would pass CI | S-04 |
 | R-23 | P1 | Remediated by the change recorded in the remediation log. At audit time the pull request template lacked required declarations: affected components, protocol and semantic impact, dependencies, regression risks, security and architecture impact, backward compatibility | [FILE] | Reviewers receive no structured evidence for risky changes | S-11 |
-| R-04 | P2 | `environment: release` is referenced but the environment does not exist, so the approval pause would not occur | [API] 0 environments | A release job could run without a reviewer gate | S-07 |
+| R-34 | P1 | Contract errors put serde's and the validator's text, including contract members, rule ids, pointers and versions, into `error.message`, so the default report disclosed text from the contract; the format document said messages are fixed. Found 2026-12-03: 6 of 17 probe cases leaked a marker. Prepared (local, not merged) | [RAN] probe; `error_disclosure.rs` failed before the change | A default report could carry contract text (source and target text did not leak) | Stage A |
+| R-35 | P1 | A quantity conversion rounded its product silently when it needed more than 28 decimal places (`1.5 x 1e-28` expected `2e-28`), so a value that differed from the exact product could PASS. Prepared (local, not merged) | [RAN] probe; `semantics.rs` failed before the change | A false PASS at extreme precision | Stage A |
+| R-36 | P1 | `check-dco.sh` failed open: when the commit range could not be listed it printed git's error and still reported success (exit 0). Prepared (local, not merged) | [RAN] probe; `test-scripts.sh` failed before the change | A pull request could pass the DCO check when the checkout lacked the base commit | Stage A |
+| R-04 | P2 | Not configured; documented in the [release security policy](RELEASE_SECURITY_POLICY.md). `environment: release` is referenced but the environment does not exist, so the approval pause would not occur | [API] 0 environments | A release job could run without a reviewer gate | S-07 |
 | R-05 | P2 | No tag ruleset; only the founder can push tags because no one else has write access | [API] | Adding a collaborator later would silently grant release triggering | S-07 |
 | R-06 | P2 | Release builds use floating `stable`; no SBOM; no reproducibility test | [FILE] | Release binaries cannot be reproduced or inventoried | S-08 |
-| R-10 | P2 | `CI success` treats `skipped` as success on pull requests | [FILE] | A skipped required job would not fail the aggregate | S-03 |
-| R-11 | P2 | DCO script is judged by the pull request's own copy | [FILE] | DCO check can be altered by the pull request it checks | S-05 |
+| R-10 | P2 | Prepared (local, not merged): `scripts/ci-aggregate.sh` accepts a skipped `dco` only outside pull requests. `CI success` treats `skipped` as success on pull requests | [FILE] | A skipped required job would not fail the aggregate | S-03 |
+| R-11 | P2 | Prepared (local, not merged): the validator is taken from the base branch. DCO script is judged by the pull request's own copy | [FILE] | DCO check can be altered by the pull request it checks | S-05 |
 | R-12 | P2 | Allowed actions "all"; SHA pinning not enforced by settings | [API] | A new unpinned or unreviewed action could be added in a pull request and run | S-09 |
 | R-13 | P2 | One maintainer holds every role; self-approval impossible; no continuity | [API] 1 collaborator | Review cannot be independent; founder unavailability stops integration | S-02, decision D-02 |
 | R-14 | P2 | CodeQL job requests `security-events: write` on fork pull requests; behavior unverified | [FILE], [NV] | A required check could fail for fork contributors for permission reasons | S-06 |
@@ -43,7 +93,7 @@ Exploitability today is stated separately because only one collaborator (the fou
 | R-17 | P3 | Merge commits allowed at repository level (the ruleset allows squash only for pull requests into `main`); branches were not deleted after merge. Branch deletion on merge enabled 2026-12-02, see the remediation log | [API] | Non-linear history, stale branches | S-02 |
 | R-18 | P3 | Audit tools are compiled with `cargo install` on every run | [FILE] | Slow runs; extra crates.io fetch per run | S-03 |
 | R-19 | P3 | CI clippy omits `--all-features` (no features exist) | [FILE] | Becomes a gap when a feature is added | S-03 |
-| R-20 | P3 | Tag glob `v1.2.3*` also matches `v1.2.3abc` | [FILE] | Odd tags start the release workflow (owner-only) | S-07 |
+| R-20 | P3 | Prepared (local, not merged): `scripts/check-release-tag.sh` decides; the glob stays a coarse filter. Tag glob `v1.2.3*` also matches `v1.2.3abc` | [FILE] | Odd tags start the release workflow (owner-only) | S-07 |
 | R-21 | P3 | `*-latest` runner labels change over time | [FILE] | Build environment drift | S-03 |
 | R-22 | P3 | No fuzzing, no extended conformance suite, no independent review of rule semantics or security | [RAN], [FILE] | Parser and semantic defects may remain; all expected results share one author | later |
 | R-28 | P3 | No `.gitattributes` | [FILE] | Line-ending and diff-attribute drift; none present today (0 CRLF files) | S-13 |
@@ -74,3 +124,4 @@ Exploitability today is stated separately because only one collaborator (the fou
 | 2026-12-02 | R-17 (partly), R-32 | The six branches of merged pull requests #1 to #6 were deleted on GitHub and locally, and the repository setting "delete head branches after merge" was enabled. Approved by the founder. R-32 updated with a third capacity cancellation | Pull request states read through the API before each deletion (all MERGED); remaining branches read back (`main` only); setting read back (`delete_branch_on_merge: true`). Merge commits remain allowed at repository level |
 | 2026-12-02 | R-33, R-32 (corrected) | The ruleset was split. `main-checks` (id 28581291): blocks deletion and non-fast-forward updates and requires `CI success`, `Dependency advisories (cargo-audit)`, `Licenses, sources and bans (cargo-deny)` and `Dependency review`, with **no bypass actor**. `main-protection` (id 28565700) now holds only the pull request rule (1 approval, code-owner review, stale approval dismissal, resolved conversations, squash merge) and keeps the repository admin role as bypass in pull-request-only mode, so the review requirement can be bypassed by the maintainer and the checks cannot. The new ruleset was created and verified before the old one was reduced, so protection never lapsed. R-32 was corrected from three recorded cancellations to nine verified attempts, and D-06 was reopened. Approved by the founder | `GET /rules/branches/main` lists deletion, non_fast_forward and required_status_checks from ruleset 28581291 and pull_request from ruleset 28565700; `current_user_can_bypass` reads `never` for `main-checks` and `pull_requests_only` for `main-protection`; a direct push to `main` was rejected by GitHub (message: "4 of 4 required status checks are expected"). Not tested: merging a pull request with a failing check (would require a failing pull request) |
 | 2026-12-02 | R-32, D-06 | `ci.yml`: the macOS test moved to its own job `test-macos` that runs on pushes to `main`, a weekly schedule and manual runs, and is no longer a pull request job or part of `CI success`; the ubuntu test is a plain job; `schedule` and `workflow_dispatch` triggers added. The required check names are unchanged (`CI success` and the three security checks), so the rulesets did not change. Decision by the founder | The workflow YAML parses and `ci-success` still needs `lint`, `test`, `msrv`, `dco`; the pull request that carries this change runs the new workflow and shows no macOS job. Not verified until merged: the `test-macos` job on a push to `main` and on the weekly schedule; `actionlint` was not run |
+| 2026-12-03 | R-34, R-35, R-36; R-03, R-04, R-10, R-11, R-20 | Prepared locally, not merged, nothing pushed: error messages are fixed text and input-derived text moved to `detail` (`contract.rs`, `verify.rs`, `json.rs`); quantity products are exact or an ERROR (`decimal::exact_mul`); `check-dco.sh` fails closed, requires an email address in the sign-off, and runs from the base branch; `scripts/ci-aggregate.sh` and `scripts/check-release-tag.sh` replace inline shell; `scripts/test-scripts.sh` (52 checks) runs in the lint job; documentation of the `release` environment | Failing tests were written first and confirmed to fail on the old code, then pass: 74 tests in the workspace, 52 script checks under `sh` and `dash`; fmt, clippy and rustdoc clean. Not verified: the workflows on GitHub (none was run), `actionlint`, GitHub's tag-filter matching, `cargo audit` and `cargo deny` locally. Each item stays "Prepared" until merged and checked on `main` |

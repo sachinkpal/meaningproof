@@ -14,6 +14,30 @@ This is the single authoritative record of every technology decision. Update it 
 | JSON serialization | `serde` 1.0.229 + `serde_json` 1.0.154 | Locked | Contract deserialization, report serialization | De-facto Rust standard; `deny_unknown_fields` enforced; custom visitor detects duplicate keys and rejects floats | `simd-json` (not needed at current scale), `json5` (not standard) | Decided at project start |
 | Property testing | `proptest` (requirement 1.8.0; 1.12.0 in Cargo.lock) | Dev-only | Randomized testing of parsers and aggregation | Shrinkable counterexamples; deterministic seeds; pure Rust | `quickcheck` (less ergonomic shrinking), manual fuzz corpus | Decided at project start |
 
+## Dependency review (2026-12-03)
+
+Facts read from `Cargo.lock`, `cargo metadata` and `cargo tree` on this checkout. "Not verified" marks what could not be checked offline.
+
+| Direct dependency | Version (locked) | License | Used for | Alternative | Removal |
+|---|---|---|---|---|---|
+| `rust_decimal` | 1.43.0 | MIT | Exact decimal numbers; 3 source files | `bigdecimal` (arbitrary precision, heavier); custom code (not worth the risk) | Not recommended: it is the core of exactness. Its operators round silently, so the engine uses `decimal::exact_mul` instead |
+| `serde` | 1.0.229 | MIT OR Apache-2.0 | Contract deserialization and report serialization; 12 source files | None sensible | Not recommended |
+| `serde_json` | 1.0.154 | MIT OR Apache-2.0 | JSON parsing (behind a strict visitor) and report output; 9 source files | `simd-json` (not needed at this size) | Not recommended |
+| `proptest` (dev only) | 1.12.0 | MIT OR Apache-2.0 | Property tests | `quickcheck` | Possible, with loss of shrinking |
+
+- Runtime dependency packages of the core crate: 14 (`arrayvec`, `itoa`, `memchr`, `num-traits`, `proc-macro2`, `quote`, `rust_decimal`, `serde`, `serde_core`, `serde_derive`, `serde_json`, `syn`, `unicode-ident`, `zmij`; the three macro crates are compile-time only). The lockfile holds 77 external packages; the other 63 are in the `proptest` tree and are not shipped.
+- The CLI crate depends only on the core crate. The core crate does not depend on the CLI (`cargo tree -p meaningproof-core -e normal` lists no `meaningproof-cli`).
+- Advisories: no advisory for any of the 77 packages in the OSV database on 2026-12-03 (a different tool and data source from `cargo audit`). `cargo audit` and `cargo deny` pass in CI on `main`; they are not installed locally.
+- Licenses: no package outside the `deny.toml` allowlist, by a local check of `cargo metadata`; `cargo deny` checks the same in CI.
+- Maintenance status, release cadence and bus factor of each crate: Not verified.
+- Removed on 2026-12-03: the duplicate `serde_json` entry in the core crate's `[dev-dependencies]` (it is already a normal dependency). `Cargo.lock` did not change. No dependency was added or updated.
+
+### Toolchain and reproducibility
+
+- Declared minimum supported Rust version: 1.88 (`rust-version` in `Cargo.toml`). The CI job `Test (minimum supported Rust)` runs the tests with it; that is the evidence, and it was not repeated locally.
+- Toolchain used for the local checks recorded in this repository on 2026-12-03: stable `cargo 1.100.1`, `rustc 1.100.1`, `clippy 0.1.100`, `rustfmt 1.11.0` on macOS x86_64.
+- `Cargo.lock` is committed and every CI command uses `--locked`. There is no `rust-toolchain.toml`, so CI and release builds use the `stable` channel as it is on the day (decision D-05 in the [risk register](../security/SECURITY_RISK_REGISTER.md)). Build reproducibility has not been tested and is not claimed.
+
 ## Build and developer tooling
 
 | Tool | Purpose | Enforcement | Notes |
@@ -31,10 +55,10 @@ This is the single authoritative record of every technology decision. Update it 
 
 | Workflow | Trigger | Jobs | Status |
 |---|---|---|---|
-| `ci.yml` | Pull request, push to `main`, weekly schedule, manual | fmt, clippy, rustdoc, test (ubuntu), test (macos: push, schedule and manual only), msrv, dco (pull requests), ci-success (does not include macos) | Run on GitHub |
+| `ci.yml` | Pull request, push to `main`, weekly schedule, manual | fmt, clippy, rustdoc, workflow script tests (`scripts/test-scripts.sh`), test (ubuntu), test (macos: push, schedule and manual only), msrv, dco (pull requests; validator taken from the base branch), ci-success (decided by `scripts/ci-aggregate.sh`; does not include macos) | Run on GitHub; the script tests, base-branch DCO validator and aggregation script are Prepared (local, not merged) and not yet run on GitHub |
 | `security.yml` | Push, PR, weekly schedule, manual | cargo-audit, cargo-deny, dependency-review (pull requests) | Run on GitHub |
 | `codeql.yml` | Push, PR, weekly | CodeQL rust | Run on GitHub; fork pull request behavior unverified |
-| `release.yml` | Tag `v*` | version-check, test, build (linux, macos), attest, draft-release | Written; never run |
+| `release.yml` | Tag `v*` (coarse glob) | tag validation (`scripts/check-release-tag.sh`), test, build (linux, macos), attest, draft-release | Written; never run |
 
 Workflow token permissions and other repository settings: see [the settings checklist](../governance/GITHUB_SETTINGS_CHECKLIST.md) and the [CI/CD audit](../security/CI_CD_FORENSIC_AUDIT.md).
 
