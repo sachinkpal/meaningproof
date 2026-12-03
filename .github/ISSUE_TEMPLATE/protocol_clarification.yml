@@ -1,0 +1,45 @@
+name: Protocol clarification
+description: Ask what the written rules say, or report a place where they are ambiguous, missing or contradictory
+labels: ["type:documentation", "area:protocol", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this when the specification draft, the contract and report format document, the reference implementation or the public cases disagree with each other, or when a rule does not say what should happen. It is not a request to change behavior: for that use "Protocol or research proposal". The specification is a draft and unreviewed, so a clear report of an ambiguity is a valuable contribution.
+  - type: textarea
+    id: question
+    attributes:
+      label: The question or the ambiguity
+      description: What is unclear, in one or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: What the documents say
+      description: Quote the requirement id (for example MPR-DEC-002) or the section, and the second place that disagrees or is silent.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: A minimal example
+      description: A small contract, source and target as JSON (synthetic data only), and the two results that readers could reasonably expect.
+      render: json
+  - type: dropdown
+    id: observed
+    attributes:
+      label: What the reference implementation does
+      options:
+        - I ran it and it agrees with one reading (say which below)
+        - I ran it and it agrees with none of the readings
+        - I did not run it
+    validations:
+      required: true
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Data statement
+      options:
+        - label: This report contains no personal data, secrets or confidential information.
+          required: true

@@ -1,0 +1,57 @@
+name: Independent implementation submission
+description: Report an experimental implementation of MeaningProof in another language, and how it compares with the public cases
+labels: ["type:testing", "area:protocol", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read docs/community/INDEPENDENT_IMPLEMENTATIONS.md first. No permission is needed to build an implementation. This form records one. It is not a conformance claim: no conformance suite exists, and the project does not certify or endorse implementations. Do not write "conformant", "compatible" or "certified" below.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository or location of the code
+      description: A public link. Your code stays yours; nothing here transfers it.
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language and version
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level implemented
+      options:
+        - 1. Strict JSON parsing and the identity rule
+        - 2. Exact decimals, quantity and monetary rules, rounding
+        - 3. Contract validation, version check, error reports and reserved kinds
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Result against the public cases
+      description: How many of the 33 cases in examples/challenges/cases.json agree with the reference result, the command you used, and the ids of the cases that differ.
+    validations:
+      required: true
+  - type: textarea
+    id: unclear
+    attributes:
+      label: Where the written rules were unclear or missing
+      description: Every place you had to guess. Quote the requirement or the document section, and say what you decided.
+  - type: textarea
+    id: disagreement
+    attributes:
+      label: Cases where you believe the reference or the case list is wrong
+      description: The case id, your reasoning, and the rule or document text it rests on.
+  - type: checkboxes
+    id: attest
+    attributes:
+      label: Statement
+      options:
+        - label: I describe this implementation as experimental and do not claim conformance, compatibility or certification.
+          required: true
+        - label: This submission contains no personal data, secrets or confidential information.
+          required: true

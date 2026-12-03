@@ -12,9 +12,9 @@ Rust developers, backend and data engineers, software architects, researchers, s
 
 | If you want to | Read |
 |---|---|
-| Understand the problem | [README](../../README.md), [supply-chain scope](../validation/SUPPLY_CHAIN_USE_CASE.md) |
+| Understand the problem | [FAQ](FAQ.md), [In 60 seconds](MEANINGPROOF_IN_60_SECONDS.md), [why and when not](WHY_MEANINGPROOF.md), [README](../../README.md), [supply-chain scope](../validation/SUPPLY_CHAIN_USE_CASE.md) |
 | Build it and make a first change | [Contributor journey](CONTRIBUTOR_JOURNEY.md), then [good first issues](GOOD_FIRST_ISSUES.md) |
-| Try to break the rules | [Verification challenges](VERIFICATION_CHALLENGES.md), [testing program](TESTING_PROGRAM.md) |
+| Try to break the rules | [Verification challenges](VERIFICATION_CHALLENGES.md) (33 public cases), [independent implementations](INDEPENDENT_IMPLEMENTATIONS.md), [testing program](TESTING_PROGRAM.md) |
 | Propose a change to rules or formats | [RFC process](RFC_PROCESS.md) |
 | Understand how decisions are made | [Governance](../../GOVERNANCE.md), [pull request governance](../security/PR_GOVERNANCE_POLICY.md) |
 | Know how contributions are credited | [Recognition](CONTRIBUTOR_RECOGNITION.md) |
@@ -43,6 +43,8 @@ Contributors cannot merge, change repository settings, bypass required checks or
 | An improvement to the tool or tests | Issue form: Feature proposal |
 | A change to rule semantics, the contract or report format, or a research direction | Issue form: Protocol or research proposal; significant ones follow the [RFC process](RFC_PROCESS.md) |
 | A transformation example that should PASS, FAIL or be INDETERMINATE | Issue form: Semantic verification case |
+| An experimental implementation in another language | Issue form: Independent implementation submission ([guide](INDEPENDENT_IMPLEMENTATIONS.md)) |
+| A rule that is ambiguous, missing or contradictory in the documents | Issue form: Protocol clarification |
 | Documentation that is wrong, unclear or missing | Issue form: Documentation improvement |
 | Connecting MeaningProof to another tool, format or language | Issue form: Integration proposal |
 | A question or an idea that is not yet a proposal | GitHub Discussions, once the maintainer enables them. Until then, use the Documentation improvement form if the documentation did not answer it |

@@ -1,8 +1,8 @@
 # Good first issues
 
-Prepared tasks for new contributors. Each was checked against the code on 2026-12-02: the gap exists, and the expected behavior was observed by running the tool. They are **not yet published as GitHub issues**; the maintainer publishes them with the labels `good first issue`, `status:accepted` and the matching `type:` and `area:` labels. Until then, comment on an issue or open one that links to the task you want.
+Prepared tasks for new contributors. Each was checked against the code on 2026-12-03 (re-checked after the decimal, strictness, stage and rounding work): the gap exists, and the expected behavior was observed by running the tool. They are **not yet published as GitHub issues**; the maintainer publishes them with the labels `good first issue`, `status:accepted` and the matching `type:` and `area:` labels. Until then, comment on an issue or open one that links to the task you want.
 
-Six tasks is the honest count. Several ideas that looked like gaps (a UTF-8 byte-order mark, a duplicate key inside a nested object, empty input) are already tested in `adversarial.rs` and are not listed. Nothing here changes outcomes, codes, formats or rule semantics.
+Six good first issues and four technical issues are the honest count. Several ideas that looked like gaps (a UTF-8 byte-order mark, a duplicate key inside a nested object, empty input) are already tested in `adversarial.rs` and are not listed. Nothing here changes outcomes, codes, formats or rule semantics.
 
 Setup and workflow: [contributor journey](CONTRIBUTOR_JOURNEY.md).
 
@@ -21,7 +21,7 @@ Setup and workflow: [contributor journey](CONTRIBUTOR_JOURNEY.md).
 
 - **Problem.** The `examples/` directory has no explanation. A newcomer has to infer what `pass-`, `fail-` and `error-` mean and which contract goes with which target.
 - **Why it matters.** Examples are the fastest way to learn what the tool checks.
-- **Scope.** Describe each directory (`finance`, `supply-chain`, `challenges`), the file naming (`pass-`, `fail-`, `error-` targets, `contract-unsupported.json`), and how to run one case.
+- **Scope.** Describe each directory (`finance`, `supply-chain`, `challenges`, and the case list `challenges/cases.json`), the file naming (`pass-`, `fail-`, `error-` targets, `contract-unsupported.json`), and how to run one case.
 - **Files.** New `examples/README.md`; sources of truth: [supply-chain scope](../validation/SUPPLY_CHAIN_USE_CASE.md), the [verification case catalogue](../architecture/VERIFICATION_CASE_CATALOG.md).
 - **Acceptance.** Every directory and file-name pattern is described. Every command in it was run and works. It links to the documents above instead of copying their tables. All fixtures stay marked synthetic.
 - **Testing.** Run each command; check relative links.
@@ -30,7 +30,7 @@ Setup and workflow: [contributor journey](CONTRIBUTOR_JOURNEY.md).
 
 ## 3. Test the input size limit at the exact boundary
 
-- **Problem.** `adversarial.rs` checks that an input larger than the limit is rejected. No test checks the boundary: an input exactly `max_input_bytes` long must be accepted, and one byte more rejected. Observed with the CLI: a limit equal to the largest file's size gives PASS, one byte less gives `INPUT_TOO_LARGE`.
+- **Problem.** `adversarial.rs` checks that an input larger than the limit is rejected, and `stages.rs` shows incidentally that a contract of exactly the limit is accepted and a source one byte longer is not. No test checks the boundary for each of the three inputs: an input exactly `max_input_bytes` long must be accepted, and one byte more rejected, for the contract, the source and the target. Observed with the CLI: a limit equal to the largest file's size gives PASS, one byte less gives `INPUT_TOO_LARGE`.
 - **Why it matters.** Off-by-one errors in limits are a classic defect, and the limit is part of the trust boundary.
 - **Scope.** For each of the three inputs (contract, source, target) build a valid document padded with trailing spaces to the exact length and check both sides of the limit.
 - **Files.** `crates/meaningproof-core/tests/adversarial.rs`; limit defined in `crates/meaningproof-core/src/verify.rs` and applied in `json.rs`.
@@ -39,15 +39,15 @@ Setup and workflow: [contributor journey](CONTRIBUTOR_JOURNEY.md).
 - **Difficulty.** Easy to medium. **Needs.** Rust, reading the format document.
 - **Labels.** `type:testing`, `area:core`.
 
-## 4. Test that minor-unit exponents 0 and 18 are accepted
+## 4. Test that exactly 1000 rules are accepted
 
-- **Problem.** The contract allows a minor-unit exponent up to 18, and `adversarial.rs` checks that 19 is rejected. Nothing checks that the valid ends, 0 and 18, work. Observed: both give PASS with matching data (for example `amount_cents` 1999 and `"amount": "0.000000000000001999"` at exponent 18).
-- **Why it matters.** The documented limit should hold from both sides.
-- **Scope.** Add tests with exponent 0 and 18 using the existing monetary helper in `tests/common.rs`.
-- **Files.** `crates/meaningproof-core/tests/semantics.rs` or `adversarial.rs`; `common.rs`; limit in `contract.rs` (`MAX_MINOR_EXPONENT`).
-- **Acceptance.** Exponent 0 and 18 PASS for correct data and FAIL for a wrong amount. 19 stays rejected with `INVALID_CONTRACT`. Expected values are computed by hand, not by the engine.
-- **Testing.** `cargo test --locked -p meaningproof-core`.
-- **Difficulty.** Easy to medium. **Needs.** Rust, decimal arithmetic.
+- **Problem.** `adversarial.rs::contract_with_too_many_rules_is_rejected` checks 1001 rules. No test checks that 1000 rules, the documented maximum, are accepted. Observed with the CLI: a contract of 1000 identity rules gives PASS; 1001 gives `INVALID_CONTRACT`.
+- **Why it matters.** A limit should hold from both sides, and the rule count is part of the trust boundary.
+- **Scope.** Add one test that builds contracts with 1000 and 1001 rules, with distinct ids, and checks both outcomes.
+- **Files.** `crates/meaningproof-core/tests/adversarial.rs`; limit `MAX_RULES` in `crates/meaningproof-core/src/contract.rs`; documented in the [format document](../design/MVP_CONTRACT_AND_REPORT.md).
+- **Acceptance.** 1000 rules: no `INVALID_CONTRACT`. 1001: `INVALID_CONTRACT`. The expectation comes from the documented limit, not from the code.
+- **Testing.** `cargo test --locked -p meaningproof-core --test adversarial`; fmt and clippy clean.
+- **Difficulty.** Easy. **Needs.** Basic Rust.
 - **Labels.** `type:testing`, `area:core`.
 
 ## 5. Test the README example
@@ -72,9 +72,40 @@ Setup and workflow: [contributor journey](CONTRIBUTOR_JOURNEY.md).
 - **Difficulty.** Easy to medium. **Needs.** Reading JSON, careful checking.
 - **Labels.** `type:documentation`, `area:documentation`.
 
+## Technical issues (not first issues)
+
+These need more experience and produce evidence the project lacks. None changes behavior.
+
+### T1. Verify the parser behavior recorded for JavaScript and Go
+
+- **Problem.** [ADR-0007](../architecture/decisions/ADR-0007-json-input-profile.md) lists how standard JSON parsers behave on duplicate names, lone surrogates, a byte order mark, large integers, `-0` and `1.0`. Python was run; the JavaScript and Go cells were **not verified** because the tools were not available.
+- **Scope.** For one of the two languages: a small script (kept in your own repository or attached to the issue) that exercises each behavior in the table with the language's standard parser, and the results with the language and tool versions.
+- **Acceptance.** A table of observed behavior for every row marked "not verified", reproducible from the commands you give. Corrections to the ADR are proposed as a pull request.
+- **Labels.** `help wanted`, `type:research`, `area:protocol`.
+
+### T2. An experimental implementation of the first two levels
+
+- **Problem.** No independent implementation exists. The specification draft cannot be tested for ambiguity without one.
+- **Scope.** Levels 1 and 2 of the [independent implementations guide](INDEPENDENT_IMPLEMENTATIONS.md) in any language other than Rust, compared with the 33 public cases. It does not need to live in this repository.
+- **Acceptance.** The comparison result, and a list of every place the written rules left you guessing.
+- **Labels.** `help wanted`, `type:testing`, `area:protocol`.
+
+### T3. Re-derive the decimal boundary expectations
+
+- **Problem.** The accept and reject results for 25 boundary literals in `tests/decimal_boundaries.rs` and the product examples in [ADR-0006](../architecture/decisions/ADR-0006-decimal-semantics.md) were computed by the author. Nobody else has checked them.
+- **Scope.** Recompute them from the definition in ADR-0006 (scale at most 28, coefficient at most 2^96 - 1; the exact product rule) with your own arithmetic. This check is **not blind** (the expected values are visible), so it does not count as independent review, but it is still useful.
+- **Acceptance.** A table of the values you derived and every difference, with reasoning.
+- **Labels.** `help wanted`, `type:testing`, `area:core`.
+
+### T4. Run the build and tests on Windows
+
+- **Problem.** Windows is not tested.
+- **Scope.** Build, run `cargo test --locked --workspace`, and run one case from the case list; report the commands, the Rust version and the results, including failures.
+- **Acceptance.** A report in the issue.
+- **Labels.** `help wanted`, `type:testing`.
+
 ## Help wanted (not first issues)
 
-- **Try it on Windows and report.** Windows is not tested. A report with the exact commands, the results and the Rust version is useful even if everything fails.
 - **Review the rule semantics and expected results.** The largest gap: every rule, test and expectation comes from one author. Reviewers with product-data or financial-data experience are most needed. See [acceptance and test integrity](../validation/MVP_ACCEPTANCE_AND_PILOT.md).
 - **Check the supply-chain terminology.** If you work with product data, tell us where the [use-case document](../validation/SUPPLY_CHAIN_USE_CASE.md) uses a term differently from practice.
 

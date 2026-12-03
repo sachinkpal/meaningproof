@@ -11,6 +11,7 @@ Please read [GOVERNANCE.md](GOVERNANCE.md) and the [Code of Conduct](CODE_OF_CON
 | Core development | Bug fixes, better errors, performance measurements |
 | Testing | Test cases, adversarial inputs, review of expected results ([testing program](docs/community/TESTING_PROGRAM.md)) |
 | Rules and format | Rule semantics, standards analysis, format proposals |
+| Challenges and independent implementations | Reproduce or dispute a [verification challenge](docs/community/VERIFICATION_CHALLENGES.md), submit a counterexample, write your own implementation in any language ([guide](docs/community/INDEPENDENT_IMPLEMENTATIONS.md)). No permission needed |
 | Supply-chain research | Real product-data problems, unit practice, mappings ([scope](docs/validation/SUPPLY_CHAIN_USE_CASE.md)) |
 | AI verification research | Notes and evaluation designs only; no AI component exists ([scope](docs/research/AI_SEMANTIC_VERIFICATION.md)) |
 
