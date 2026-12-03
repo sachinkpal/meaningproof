@@ -8,7 +8,7 @@ Only the founder creates tags, approves the `release` environment and publishes 
 
 ## Preconditions
 
-An official release MUST NOT be made until all of the following are verified and recorded. Status on 2026-12-02: items 1, 2, 4 and 6 are not met; item 3 is met for CI, cargo-audit, cargo-deny and CodeQL on `main` (it must be re-verified on the commit to be tagged); item 5 is met (`crates/meaningproof-core/tests/report_format.rs`).
+An official release MUST NOT be made until all of the following are verified and recorded. Status on 2026-12-02: items 1, 2, 4 and 6 are not met; item 3 is met for CI, cargo-audit, cargo-deny and CodeQL on `main` (it must be re-verified on the commit to be tagged); item 5 is met (`crates/meaningproof-core/tests/report_format.rs`). The tag policy is checked by `scripts/check-release-tag.sh` once the change that adds it is merged (see the [risk register](SECURITY_RISK_REGISTER.md)).
 
 1. The `release` environment exists with the founder as required reviewer and deployment limited to `v*` tags (audit R-04).
 2. A tag ruleset restricts creation, update and deletion of `v*` tags to the founder (R-05).
@@ -31,6 +31,18 @@ An official release MUST NOT be made until all of the following are verified and
 | Approval | The publishing job MUST pause at the `release` environment until the founder approves. The release is created as a draft; the founder verifies artifacts, notes and attestations, then publishes manually. |
 | Permissions | `contents: write`, `id-token: write` and `attestations: write` only on the publishing job. No other job writes. |
 | Secrets | No long-lived secrets in the repository. The workflow uses the job token only. |
+
+## The `release` environment: configured, required and verified
+
+| Question | Answer |
+|---|---|
+| What does `release.yml` configure? | The publishing job names `environment: release`. That is all the file does. |
+| What must exist in GitHub settings? | An environment called `release` with the founder as the only required reviewer, and deployment limited to `v*` tags. |
+| What happens if it does not exist? | GitHub creates a missing environment, without reviewers, the first time a job uses it. The job then runs with no approval pause. The workflow declaration alone proves nothing about protection. |
+| What was verified? | `GET /repos/sachinkpal/meaningproof/environments` returned 0 environments on 2026-12-02 18:30 UTC. The environment does not exist, and no reviewer enforcement is verified. |
+| What remains manual? | Creating the environment, setting the required reviewer and the tag restriction, then reading them back before the first tag. A tag ruleset is also manual. |
+
+No release or tag was created, and no setting was changed, while preparing this table.
 
 ## Package registries
 

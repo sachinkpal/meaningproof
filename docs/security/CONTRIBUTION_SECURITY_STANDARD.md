@@ -9,7 +9,7 @@ Status: Designed. This standard states what contributors and reviewers must do s
 3. Test fixtures MUST be synthetic, or sanitized data the contributor is authorized to share, with the origin stated. A synthetic case MUST NOT be described as a customer incident.
 4. Expected results in tests MUST follow from the written contract rules and aggregation policy, with the rule cited. They MUST NOT be produced by running the tool and copying its output.
 5. A test MUST NOT be weakened, skipped or deleted to make a change pass. A change to an existing expectation is a Class D change.
-6. Every commit MUST carry `Signed-off-by` (DCO). Signed commits are welcome and not required.
+6. Every commit MUST carry `Signed-off-by` (DCO). Signed commits are welcome and not required. The sign-off is a declaration by the contributor, not proof of identity. The CI check uses the validator from the base branch, so a pull request cannot change the script that judges it, and it fails when the commit range cannot be listed. A pull request can still edit the workflow file itself; code-owner review of `.github/` and `scripts/` covers that.
 7. Contributors MUST state the status of what they add accurately (Implemented, Experimental, Designed, Planned, Unsupported) and MUST NOT claim conformance, certification or security properties that no test or review supports.
 8. Use of automated code generation is allowed if the contributor has reviewed the result, understands it and can make the sign-off statement personally.
 

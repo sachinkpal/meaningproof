@@ -30,21 +30,21 @@ jobs:
           persist-credentials: false
       - name: Install stable toolchain
         run: rustup toolchain install stable --profile minimal
-      - name: Tag must match the workspace version and be reachable from main
+      # The tag filter above is only a coarse glob. This step decides: the tag
+      # must follow the release policy (scripts/check-release-tag.sh), equal the
+      # workspace version, and point at a commit that is on main.
+      - name: Tag must follow the policy, match the workspace version and be on main
         id: check
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          version="${TAG#v}"
           declared="$(awk '/^\[workspace.package\]/{f=1;next} /^\[/{f=0} f && /^version = /{gsub(/"/,"",$3); print $3}' Cargo.toml)"
-          if [ "$version" != "$declared" ]; then
-            echo "Tag $TAG does not match workspace version $declared"; exit 1
-          fi
+          sh scripts/check-release-tag.sh "$TAG" "$declared"
           git fetch --no-tags origin main
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
             echo "Tagged commit is not on main"; exit 1
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
       - name: Test the tagged commit
         run: cargo test --locked
 

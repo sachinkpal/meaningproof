@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Test the workflow scripts
+        run: sh scripts/test-scripts.sh
       - name: Install stable toolchain
         run: rustup toolchain install stable --profile minimal --component clippy,rustfmt
       - name: rustfmt
@@ -102,15 +104,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The validator comes from the base branch, so a pull request cannot change
+      # the script that judges it. Changing this workflow file is still possible
+      # in a pull request and is covered by code-owner review of .github/.
+      - name: Check out the base branch (trusted scripts)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+      - name: Check out the pull request (full history)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          path: pr
           persist-credentials: false
       - name: Require a Signed-off-by line on every commit
+        working-directory: pr
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: ./scripts/check-dco.sh "$BASE_SHA" "$HEAD_SHA"
+        run: sh ../trusted/scripts/check-dco.sh "$BASE_SHA" "$HEAD_SHA"
 
   ci-success:
     name: CI success
@@ -119,13 +133,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require all jobs to pass or be skipped by design
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # dco runs only for pull requests, so it may be skipped for other events.
+      # Every other job must succeed; failed, cancelled and abandoned jobs fail.
+      - name: Require the mandatory jobs to succeed
         env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: |
-          for r in $RESULTS; do
-            case "$r" in
-              success|skipped) ;;
-              *) echo "A required job finished with: $r"; exit 1 ;;
-            esac
-          done
+          EVENT: ${{ github.event_name }}
+          LINT: ${{ needs.lint.result }}
+          TEST: ${{ needs.test.result }}
+          MSRV: ${{ needs.msrv.result }}
+          DCO: ${{ needs.dco.result }}
+        run: sh scripts/ci-aggregate.sh "$EVENT" "$LINT" "$TEST" "$MSRV" "$DCO"

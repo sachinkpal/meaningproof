@@ -83,7 +83,7 @@ Do not abbreviate flag names unless the abbreviation is unambiguous and document
 | Dimension | Format | Example |
 |---|---|---|
 | Crate / platform version | Semantic version 2.0.0 | `0.1.0` |
-| Pre-release tag | `vX.Y.Z-alpha.N` or `-beta.N` | `v0.1.0-alpha.1` |
+| Pre-release tag | `vX.Y.Z-alpha.N` or `-beta.N`, enforced by `scripts/check-release-tag.sh` ([release policy](../RELEASE_POLICY.md)) | `v0.1.0-alpha.1` |
 | Contract format version | Semantic version string | `"0.1.0"` |
 | Report format version | Semantic version string | `"0.1.0"` |
 | Test suite version | Semantic version | (not yet assigned) |

@@ -21,8 +21,8 @@ Before any release, each item must be verified and recorded in a release-readine
 
 Defined by `.github/workflows/release.yml`. No release has been made, and the workflow has not been run.
 
-1. The owner merges the version bump and changelog through a pull request, then pushes a signed tag `vX.Y.Z` (or `vX.Y.Z-alpha.N`). Tag creation is restricted to the owner by a repository setting.
-2. The workflow checks that the tag equals the workspace version and that the tagged commit is on `main`, then runs the tests.
+1. The owner merges the version bump and changelog through a pull request, then pushes a signed tag. Tag creation is meant to be restricted to the owner by a repository tag ruleset, which is not configured yet.
+2. The workflow's `verify` job checks the tag with `scripts/check-release-tag.sh` and that the tagged commit is on `main`, then runs the tests. Every later job needs `verify`, so a tag that fails the checks produces no build and no release.
 3. It builds Linux and macOS binaries, writes SHA-256 checksums and requests build provenance attestations, then creates a **draft** release. The `release` environment pauses the publishing job until the owner approves.
 4. The owner verifies the artifacts and publishes the draft manually.
 
