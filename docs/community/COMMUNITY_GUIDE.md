@@ -14,7 +14,7 @@ Rust developers, backend and data engineers, software architects, researchers, s
 |---|---|
 | Understand the problem | [FAQ](FAQ.md), [In 60 seconds](MEANINGPROOF_IN_60_SECONDS.md), [why and when not](WHY_MEANINGPROOF.md), [README](../../README.md), [supply-chain scope](../validation/SUPPLY_CHAIN_USE_CASE.md) |
 | Build it and make a first change | [Contributor journey](CONTRIBUTOR_JOURNEY.md), then [good first issues](GOOD_FIRST_ISSUES.md) |
-| Try to break the rules | [Verification challenges](VERIFICATION_CHALLENGES.md) (33 public cases), [independent implementations](INDEPENDENT_IMPLEMENTATIONS.md), [testing program](TESTING_PROGRAM.md) |
+| Try to break the rules | [Verification challenges](VERIFICATION_CHALLENGES.md) (public cases), [independent implementations](INDEPENDENT_IMPLEMENTATIONS.md), [testing program](TESTING_PROGRAM.md) |
 | Propose a change to rules or formats | [RFC process](RFC_PROCESS.md) |
 | Understand how decisions are made | [Governance](../../GOVERNANCE.md), [pull request governance](../security/PR_GOVERNANCE_POLICY.md) |
 | Know how contributions are credited | [Recognition](CONTRIBUTOR_RECOGNITION.md) |

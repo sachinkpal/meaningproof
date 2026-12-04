@@ -38,7 +38,7 @@ Everything. In particular: the protocol specification is a draft that nobody has
 
 ## How can I challenge it?
 
-1. Build it and run a case: [verification challenges](VERIFICATION_CHALLENGES.md). There are 33 public cases in [`examples/challenges/cases.json`](../../examples/challenges/cases.json), each with a question, the files and what the reference reports.
+1. Build it and run a case: [verification challenges](VERIFICATION_CHALLENGES.md). The public cases are in [`examples/challenges/cases.json`](../../examples/challenges/cases.json), each with a question, the files and what the reference reports.
 2. If you think a result is wrong, open a **Semantic verification case** issue with your reasoning. A documented disagreement is a contribution.
 3. Write your own implementation in any language and compare ([independent implementations](INDEPENDENT_IMPLEMENTATIONS.md)). Where the written rules left you guessing, tell us.
 4. Find a transformation defect that the tool cannot see: that is the most valuable report.
