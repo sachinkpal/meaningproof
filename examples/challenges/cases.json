@@ -1350,6 +1350,31 @@
       "limitation": "None."
     },
     {
+      "id": "CH-034",
+      "theme": "identifier-preservation",
+      "title": "Identifier gained a numeric suffix",
+      "files": {
+        "contract": "supply-chain/contract.json",
+        "source": "supply-chain/source.json",
+        "target": "supply-chain/targets/fail-numeric-suffix.json"
+      },
+      "question": "Does an identifier remain exact when a numeric suffix is appended?",
+      "expectation_basis": "Identity is exact text equality; a suffix changes the value.",
+      "reference_result": {
+        "outcome": "FAIL",
+        "rules": [
+          { "rule_id": "sku-preserved", "outcome": "PASS", "code": "OK" },
+          { "rule_id": "gtin-preserved", "outcome": "FAIL", "code": "VALUE_MISMATCH" },
+          { "rule_id": "net-weight", "outcome": "PASS", "code": "OK" },
+          { "rule_id": "gross-weight", "outcome": "PASS", "code": "OK" },
+          { "rule_id": "width", "outcome": "PASS", "code": "OK" },
+          { "rule_id": "units-per-case", "outcome": "PASS", "code": "OK" },
+          { "rule_id": "category-code", "outcome": "PASS", "code": "OK" }
+        ]
+      },
+      "limitation": "None."
+    },
+    {
       "id": "CH-035",
       "theme": "financial-scaling",
       "title": "Zero-decimal currency keeps its minor unit value",

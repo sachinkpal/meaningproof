@@ -52,6 +52,11 @@ const CASES: &[Expected] = &[
         Outcome::Fail,
     ),
     (
+        "fail-numeric-suffix.json",
+        &[("gtin-preserved", Outcome::Fail, ReasonCode::ValueMismatch)],
+        Outcome::Fail,
+    ),
+    (
         "fail-gtin-digits-transposed.json",
         &[("gtin-preserved", Outcome::Fail, ReasonCode::ValueMismatch)],
         Outcome::Fail,
