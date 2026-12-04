@@ -2,7 +2,7 @@
 
 A MeaningProof Verification Challenge is a small, reproducible data-transformation problem. You get a contract, a source and a target, and you work out what a careful verifier should say and why. The point is to find disagreements between the written rules, the tool's behavior and your expectation, in the open.
 
-Status: six detailed challenges (C-001 to C-006) and a list of 33 cases are prepared. They have not been announced; announcing them is a founder decision. C-001 to C-003 have fixtures in `examples/challenges/`, kept reproducible by `crates/meaningproof-core/tests/challenges.rs`. C-004 to C-006 are [tool-independent](#tool-independent-challenges-c-004-to-c-006) and reuse the fixtures in `examples/supply-chain/` and `examples/finance/`, which `supply_chain.rs` and `finance_examples.rs` test. A challenge never presents an unimplemented feature as supported; where the tool cannot decide, the challenge says so.
+Status: six detailed challenges (C-001 to C-006) and a list of cases are published in this repository. C-001 to C-003 have fixtures in `examples/challenges/`, kept reproducible by `crates/meaningproof-core/tests/challenges.rs`. C-004 to C-006 are [tool-independent](#tool-independent-challenges-c-004-to-c-006) and reuse the fixtures in `examples/supply-chain/` and `examples/finance/`, which `supply_chain.rs` and `finance_examples.rs` test. A challenge never presents an unimplemented feature as supported; where the tool cannot decide, the challenge says so.
 
 ## How to take part
 
@@ -15,7 +15,7 @@ Discussion questions are for the issue tracker or, when the maintainer enables t
 
 ## The public case list
 
-All challenges below, and the examples in `examples/`, are collected in one machine-readable file, [`examples/challenges/cases.json`](../../examples/challenges/cases.json): 33 cases, each with the three files, the semantic question, the author's reading of the rule that decides it, the result the reference implementation reports today, and a limitation. It is **experimental**. It is not a conformance suite, the expected results have had no independent review, and a test in the repository only keeps the list in step with the reference implementation. The question for every case is the same: is the result right, and why?
+All challenges below, and the examples in `examples/`, are collected in one machine-readable file, [`examples/challenges/cases.json`](../../examples/challenges/cases.json): each case has the three files, the semantic question, the author's reading of the rule that decides it, the result the reference implementation reports today, and a limitation. It is **experimental**. It is not a conformance suite, the expected results have had no independent review, and a test in the repository only keeps the list in step with the reference implementation. The question for every case is the same: is the result right, and why?
 
 | Theme | Cases | What it asks |
 |---|---|---|

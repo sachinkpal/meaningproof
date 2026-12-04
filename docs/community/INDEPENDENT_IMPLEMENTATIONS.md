@@ -20,14 +20,14 @@ A program that reads three JSON files (a contract, a source record and a target 
 |---|---|---|
 | [Protocol specification draft](../specification/PROTOCOL_SPECIFICATION.md) | Numbered requirements, with a column saying where each came from | A draft. Not accepted, not independently reviewed. It is meant to become the authority |
 | [Contract and report format](../design/MVP_CONTRACT_AND_REPORT.md) | What the reference implementation does, in prose, with the reason and error code registry | Describes the implementation |
-| [Public case list](../../examples/challenges/cases.json) | 33 cases: files, the question, the result the reference reports today | Experimental; not independently reviewed |
+| [Public case list](../../examples/challenges/cases.json) | Cases: files, the question, the result the reference reports today | Experimental; not independently reviewed |
 | The Rust source | The reference implementation | Evidence of behavior, not the authority |
 
 When these disagree, the disagreement is a finding. Please report it.
 
 ## Test your implementation against the public cases
 
-`examples/challenges/cases.json` lists 33 cases. Each has a contract, a source and a target (paths relative to `examples/`), a semantic question, the author's reading of the rule that decides it, and the result the reference implementation reports today. Compare **the outcome, the per-rule `rule_id`, `outcome` and `code`, and, for rejected input, the error `code` and `input`**. Do not compare messages, values or report bytes: those are implementation details.
+`examples/challenges/cases.json` lists the public cases. Each has a contract, a source and a target (paths relative to `examples/`), a semantic question, the author's reading of the rule that decides it, and the result the reference implementation reports today. Compare **the outcome, the per-rule `rule_id`, `outcome` and `code`, and, for rejected input, the error `code` and `input`**. Do not compare messages, values or report bytes: those are implementation details.
 
 Your program must accept `verify --contract <file> --source <file> --target <file>` and print the report as JSON on standard output with the members `outcome`, `results` (each with `rule_id`, `outcome`, `code`) and, for rejected input, `error` (`code`, `input`). The report format is in the [format document](../design/MVP_CONTRACT_AND_REPORT.md). This comparison script uses only the Python standard library; run it from the repository root (it is shown here as documentation, not as a tool the project supports):
 
@@ -51,7 +51,7 @@ for case in manifest["cases"]:
 print(len(manifest["cases"]) - different, "of", len(manifest["cases"]), "cases agree with the reference result")
 ```
 
-With the reference built (`cargo build --locked`), `python3 compare.py ./target/debug/meaningproof` printed `33 of 33 cases agree with the reference result` on 2026-12-03. A different result for your program is interesting, not a failure. Three explanations are possible: your implementation has a bug, the written rule is ambiguous, or the reference is wrong. Which one it is should be decided in the open.
+With the reference built (`cargo build --locked`), `python3 compare.py ./target/debug/meaningproof` printed `33 of 33 cases agree with the reference result` on 2026-12-03, when the list had 33 cases. Run it yourself for the current count. A different result for your program is interesting, not a failure. Three explanations are possible: your implementation has a bug, the written rule is ambiguous, or the reference is wrong. Which one it is should be decided in the open.
 
 ## Things that will trip you up
 
@@ -70,7 +70,7 @@ These are the places where the rules differ from what a general-purpose library 
 
 ## How to describe your implementation
 
-Use words like these: "Experimental implementation of the MeaningProof 0.1.0 draft. Agrees with the reference result on N of 33 public cases. Not reviewed; not a conformance claim." Please do **not** write "conformant", "compatible", "certified", "interoperable" or "100% compatible": no suite exists that could justify those words, and this project will not endorse them.
+Use words like these: "Experimental implementation of the MeaningProof 0.1.0 draft. Agrees with the reference result on N of M public cases (M is the number of cases in the list you ran). Not reviewed; not a conformance claim." Please do **not** write "conformant", "compatible", "certified", "interoperable" or "100% compatible": no suite exists that could justify those words, and this project will not endorse them.
 
 ## Submit it
 
@@ -98,4 +98,4 @@ None yet.
 4. A runner independent of Rust and a documented evaluation model ([RFC 0002](../rfcs/0002-conformance-framework.md)).
 5. At least one second implementation that agrees with the reference on those vectors.
 
-Until then, the 33 public cases are the shared material, and your disagreements are what move the rules forward. Your code is yours; the example data in this repository is under the Apache License 2.0. The license of the specification text is not yet decided.
+Until then, the public cases are the shared material, and your disagreements are what move the rules forward. Your code is yours; the example data in this repository is under the Apache License 2.0. The license of the specification text is not yet decided.

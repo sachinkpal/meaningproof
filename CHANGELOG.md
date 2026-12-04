@@ -46,7 +46,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Version
 - CONTRIBUTING.md: a "Before you start: tools" section (Rust 1.88 or newer is needed for any code or test change; do not submit code you have not compiled), the `cargo fmt --all` command to fix formatting, and the one-command fix for the two most common pull request check failures (formatting and the missing sign-off). The good first issues page repeats the requirement. Prompted by the first outside pull requests, which were sent without Rust installed.
 
 ### Added (public participation)
-- `examples/challenges/cases.json`: 33 public challenge cases in eight themes with the files, the question, the author's reading of the rule and the result the reference reports today; tests keep it in step with the reference. Experimental; not a conformance suite; no independent review.
+- `examples/challenges/cases.json`: public challenge cases in eight themes with the files, the question, the author's reading of the rule and the result the reference reports today; tests keep it in step with the reference. Experimental; not a conformance suite; no independent review.
 - `docs/community/INDEPENDENT_IMPLEMENTATIONS.md` (how to implement in any language and compare), `docs/community/FAQ.md`; two issue forms (independent implementation submission, protocol clarification); the README gains a "Challenge it" section; good first issues re-verified (issue 4 replaced, four technical issues added).
 
 ### Fixed (decisions D-3, D-4, D-14, D-17, D-21, D-22; incompatible changes under the 0.x policy)
