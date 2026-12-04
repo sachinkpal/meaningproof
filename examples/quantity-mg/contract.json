@@ -1,0 +1,1 @@
+{"format":"meaningproof.semantic-contract","version":"0.1.0","id":"example.quantity.mg-g","rules":[{"kind":"quantity","id":"mass","factor":"0.001","source":{"value":"/amount","unit":"/unit","expected_unit":"mg"},"target":{"value":"/converted","unit":"/converted_unit","expected_unit":"g"}}]}

@@ -1369,5 +1369,24 @@
       "reference_result": {"outcome":"FAIL","rules":[{"rule_id":"payment-amount","outcome":"FAIL","code":"VALUE_MISMATCH"}]},
       "limitation": "None."
     }
+    ,{
+      "id": "CH-037",
+      "theme":"quantity-conversion",
+      "title":"Milligrams converted to grams",
+      "files":{"contract":"quantity-mg/contract.json","source":"quantity-mg/source.json","target":"quantity-mg/targets/pass.json"},
+      "question":"Does 500 mg equal 0.5 g?",
+      "expectation_basis":"The contract declares a fixed factor of 0.001 from mg to g.",
+      "reference_result":{"outcome":"PASS","rules":[{"rule_id":"mass","outcome":"PASS","code":"OK"}]},
+      "limitation":"The factor is contract data; substance-dependent conversions are out of scope."
+    },{
+      "id": "CH-038",
+      "theme":"unit-label-and-scale",
+      "title":"Milligram value with gram result mislabeled",
+      "files":{"contract":"quantity-mg/contract.json","source":"quantity-mg/source.json","target":"quantity-mg/targets/fail.json"},
+      "question":"Does a correct numeric conversion with the wrong unit label pass?",
+      "expectation_basis":"The target unit must be g; mg is a unit mismatch.",
+      "reference_result":{"outcome":"FAIL","rules":[{"rule_id":"mass","outcome":"FAIL","code":"UNIT_MISMATCH"}]},
+      "limitation":"None."
+    }
   ]
 }
