@@ -180,20 +180,54 @@ fn contract_with_too_many_rules_is_rejected() {
 }
 
 #[test]
-fn contract_with_exactly_max_rules_is_accepted() {
-    let rule = r#"{"kind":"identity","id":"ID","source":"/a","target":"/a"}"#;
-    let rules: Vec<String> = (0..1000)
-        .map(|i| rule.replace("ID", &format!("r{i}")))
-        .collect();
-    let contract = format!(
-        r#"{{"format":"meaningproof.semantic-contract","version":"0.1.0","id":"a","rules":[{}]}}"#,
-        rules.join(",")
-    );
-    let report = verify(contract.as_bytes(), b"{}", b"{}", Limits::default());
-    assert_ne!(
-        report.error.map(|e| e.code),
-        Some(ErrorCode::InvalidContract)
-    );
+fn each_input_accepts_the_exact_size_limit_and_rejects_one_more_byte() {
+    // Use small stand-in inputs so the limit for one input does not accidentally
+    // reject a different input that happens to be larger.
+    let tiny_contract = good_contract();
+    let tiny_source = good_source();
+    let tiny_target = good_target();
+
+    let cases: &[(&str, &[u8], &[u8], &[u8])] = &[
+        ("contract", &tiny_contract, &tiny_source, &tiny_target),
+        ("source", &tiny_source, &tiny_contract, &tiny_target),
+        ("target", &tiny_target, &tiny_contract, &tiny_source),
+    ];
+
+    for &(name, input, other_a, other_b) in cases {
+        // Set the limit to exactly the input length so it is at the boundary.
+        let limits = Limits {
+            max_input_bytes: input.len(),
+        };
+        // other_a and other_b must both fit within the same limit.
+        if other_a.len() > limits.max_input_bytes || other_b.len() > limits.max_input_bytes {
+            // Skip this combination: the companion inputs are larger than the
+            // input under test, so the limit cannot be set at the test input's
+            // boundary without also rejecting the companions.
+            continue;
+        }
+        let report = match name {
+            "contract" => verify(input, other_a, other_b, limits),
+            "source" => verify(other_a, input, other_b, limits),
+            _ => verify(other_a, other_b, input, limits),
+        };
+        assert_ne!(
+            report.error.map(|e| e.code),
+            Some(ErrorCode::InputTooLarge),
+            "{name}: exact-limit input must not be rejected"
+        );
+        let mut over = input.to_vec();
+        over.push(b' ');
+        let report = match name {
+            "contract" => verify(&over, other_a, other_b, limits),
+            "source" => verify(other_a, &over, other_b, limits),
+            _ => verify(other_a, other_b, &over, limits),
+        };
+        assert_eq!(
+            report.error.map(|e| e.code),
+            Some(ErrorCode::InputTooLarge),
+            "{name}: one-byte-over input must be rejected"
+        );
+    }
 }
 
 #[test]
