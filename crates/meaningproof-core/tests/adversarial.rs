@@ -187,13 +187,28 @@ fn each_input_accepts_the_exact_size_limit_and_rejects_one_more_byte() {
     let tiny_source = good_source();
     let tiny_target = good_target();
 
-    let cases: &[(&str, &[u8], &[u8], &[u8])] = &[
-        ("contract", &tiny_contract, &tiny_source, &tiny_target),
-        ("source", &tiny_source, &tiny_contract, &tiny_target),
-        ("target", &tiny_target, &tiny_contract, &tiny_source),
+    let cases = [
+        (
+            "contract",
+            tiny_contract.as_slice(),
+            tiny_source.as_slice(),
+            tiny_target.as_slice(),
+        ),
+        (
+            "source",
+            tiny_source.as_slice(),
+            tiny_contract.as_slice(),
+            tiny_target.as_slice(),
+        ),
+        (
+            "target",
+            tiny_target.as_slice(),
+            tiny_contract.as_slice(),
+            tiny_source.as_slice(),
+        ),
     ];
 
-    for &(name, input, other_a, other_b) in cases {
+    for (name, input, other_a, other_b) in cases {
         // Set the limit to exactly the input length so it is at the boundary.
         let limits = Limits {
             max_input_bytes: input.len(),
